@@ -1,0 +1,41 @@
+{
+  "map_frame": "map",
+  "base_frame": "selene/base_link",
+  "amcl_topic": "/amcl_pose",
+  "odom_topic": "/selene/slam/odom",
+  "target_pose_enu": [
+    -1.745126,
+    11.5,
+    -1.5707963267948966
+  ],
+  "approach_waypoints_enu": [
+    [
+      8.0,
+      16.5
+    ],
+    [
+      -1.745126,
+      16.5
+    ]
+  ],
+  "safe_clearance_m": 0.8,
+  "hull_half_length_m": 0.656283,
+  "hull_half_width_m": 0.445126,
+  "approach_speed_mps": 0.18,
+  "final_speed_mps": 0.08,
+  "waypoint_tolerance_m": 0.25,
+  "position_tolerance_m": 0.12,
+  "yaw_tolerance_deg": 5.0,
+  "hold_speed_mps": 0.035,
+  "hold_duration_s": 10.0,
+  "hold_clearance_tolerance_m": 0.3,
+  "abort_clearance_m": 0.35,
+  "max_position_std_m": 0.4,
+  "max_yaw_std_deg": 15.0,
+  "localization_max_age_s": 1.5,
+  "sensor_wall_timeout_s": 3.0,
+  "startup_grace_s": 30.0,
+  "startup_settle_s": 10.0,
+  "runtime_timeout_s": 300.0,
+  "wall_timeout_s": 600.0
+}

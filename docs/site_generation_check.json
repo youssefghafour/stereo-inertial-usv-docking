@@ -1,0 +1,111 @@
+{
+  "custom_site_generated": true,
+  "stereo_topics_preserved": true,
+  "report": {
+    "roof_half_span": 3.35,
+    "roof_angle_deg": 30.837831944687245,
+    "roof_slope_length": 3.901602234979881,
+    "roof_panel_length": 8.7,
+    "roof_thickness": 0.15,
+    "gable_height": 1.791044776119403,
+    "gable_thickness": 0.15,
+    "roof_vertical_thickness": 0.17469860753641256,
+    "gangway_horizontal_run": 3.2889241727506793,
+    "gangway_drop": 1.1970705016398404,
+    "shore_height": 1.6970705016398404,
+    "pier_deck_elevation": 0.5,
+    "road_elevation": 1.6980705016398403,
+    "gangway_shore_endpoint": [
+      -3.2889241727506793,
+      0.0,
+      -1.6970705016398404
+    ],
+    "gangway_pier_endpoint": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "finger_centers": [
+      1.0,
+      2.5,
+      4.0,
+      5.5,
+      7.0,
+      8.5,
+      10.0,
+      11.5,
+      13.0
+    ],
+    "static_count": 24,
+    "water_datum": {
+      "mean_water_level_rise_m": 0.1,
+      "fixed_site_ned_z_shift_m": 0.1,
+      "mean_water_to_deck_top_m": 0.4,
+      "mean_water_to_deck_underside_m": 0.1
+    },
+    "sun_angles_deg": {
+      "azimuth": 110.0,
+      "elevation": 30.0
+    },
+    "selene_spawn_ned": [
+      8.0,
+      10.0,
+      0.15,
+      -1.3962634015954636
+    ],
+    "stereo": {
+      "baseline_m": 0.12,
+      "x_m": 0.596,
+      "y_center_m": 0.0,
+      "z_m": -0.23
+    },
+    "runtime": {
+      "physics_rate_hz": 100,
+      "inspection_cameras": false,
+      "graphics_quality": "minimal",
+      "window_width": 1100,
+      "window_height": 700,
+      "onboard_camera_profile": "benchmark",
+      "camera_profiles": {
+        "original": {
+          "width": 1280,
+          "height": 720,
+          "rate_hz": 60
+        },
+        "benchmark": {
+          "width": 640,
+          "height": 480,
+          "rate_hz": 20
+        },
+        "slam_accuracy": {
+          "width": 1920,
+          "height": 1440,
+          "rate_hz": 20
+        }
+      },
+      "ocean_state": 1.0,
+      "notes": "Irregular spectral waves: target is approximate observed crest-to-trough range, not a guarantee for every wave. Native state is not metres. Native left/right RGB stereo pair; no aligned depth stream. Boat-free site remains calm.",
+      "render_rate_hz": 60.0,
+      "wave_amplitude_scale": 0.76,
+      "engine_library_dir": "reference/stonefish_performance_install/lib",
+      "sensor_reliability": "reliable",
+      "stereo": {
+        "baseline_m": 0.12,
+        "x_m": 0.596,
+        "y_center_m": 0.0,
+        "z_m": -0.23
+      },
+      "sun_azimuth_deg": 110.0,
+      "sun_elevation_deg": 30.0,
+      "realtime_factor": 0.1,
+      "stereo_start_disabled": true,
+      "presentation_centre": [
+        8.0,
+        5.0,
+        -0.5
+      ],
+      "mean_water_level_rise_m": 0.1
+    }
+  },
+  "simulator_started": false
+}

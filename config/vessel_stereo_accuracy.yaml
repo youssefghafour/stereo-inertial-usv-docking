@@ -1,0 +1,81 @@
+# High-resolution stereo: fx=1321.3266 px, baseline=0.12 m.
+# 640 px retains sparse matches down to optical Z=0.248 m.
+# The old 128 px cap excluded all optical Z < 1.239 m.
+/selene/slam/stereo_sync:
+  ros__parameters:
+    use_sim_time: true
+    approx_sync: false
+    topic_queue_size: 10
+    sync_queue_size: 10
+    qos: 1
+    qos_camera_info: 1
+/selene/slam/stereo_odometry:
+  ros__parameters:
+    use_sim_time: true
+    frame_id: selene/base_link
+    odom_frame_id: odom
+    publish_tf: true
+    subscribe_rgbd: true
+    wait_imu_to_init: true
+    always_check_imu_tf: false
+    always_process_most_recent_frame: true
+    qos: 1
+    qos_imu: 2
+    sync_queue_size: 20
+    wait_for_transform: 0.2
+    publish_null_when_lost: true
+    guess_frame_id: ''
+    ground_truth_frame_id: ''
+    Odom/Strategy: '0'
+    OdomF2M/BundleAdjustment: '0'
+    Odom/ResetCountdown: '0'
+    Odom/GuessMotion: 'false'
+    Vis/FeatureType: '8'
+    Vis/CorType: '0'
+    Vis/MaxFeatures: '1200'
+    Vis/MinInliers: '15'
+    Vis/MaxDepth: '30.0'
+    Vis/RoiRatios: 0 0 0 0.52
+    Stereo/WinWidth: '21'
+    Stereo/WinHeight: '9'
+    Stereo/MaxLevel: '3'
+    Stereo/MaxDisparity: '640.0'
+/selene/slam/rtabmap:
+  ros__parameters:
+    use_sim_time: true
+    frame_id: selene/base_link
+    map_frame_id: map
+    odom_frame_id: ''
+    publish_tf: true
+    subscribe_rgbd: true
+    subscribe_depth: false
+    subscribe_rgb: false
+    subscribe_stereo: false
+    subscribe_odom_info: true
+    approx_sync: false
+    topic_queue_size: 20
+    sync_queue_size: 100
+    qos_image: 1
+    qos_camera_info: 1
+    qos_odom: 1
+    qos_imu: 2
+    wait_for_transform: 0.2
+    Rtabmap/DetectionRate: '1.0'
+    RGBD/LinearUpdate: '0.1'
+    RGBD/AngularUpdate: '0.1'
+    RGBD/ProximityBySpace: 'true'
+    Mem/IncrementalMemory: 'true'
+    Vis/FeatureType: '8'
+    Kp/DetectorStrategy: '8'
+    Vis/MinInliers: '15'
+    Vis/MaxFeatures: '1200'
+    Vis/RoiRatios: 0 0 0 0.52
+    Kp/RoiRatios: 0 0 0 0.52
+    Stereo/WinWidth: '21'
+    Stereo/WinHeight: '9'
+    Stereo/MaxLevel: '3'
+    Grid/Sensor: '1'
+    Grid/RangeMax: '20.0'
+    Optimizer/GravitySigma: '0.3'
+    approx_sync_max_interval: 0.05
+    Stereo/MaxDisparity: '640.0'

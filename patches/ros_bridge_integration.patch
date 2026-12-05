@@ -1,0 +1,478 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d44f578..d1882a1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -10,6 +10,7 @@ set(CMAKE_CXX_STANDARD 20)
+ # find dependencies
+ find_package(ament_cmake REQUIRED)
+ find_package(rclcpp REQUIRED)
++find_package(std_msgs REQUIRED)
+ find_package(ament_index_cpp REQUIRED)
+ find_package(std_srvs REQUIRED)
+ find_package(geometry_msgs REQUIRED)
+@@ -75,9 +76,12 @@ ament_export_libraries(stonefish_ros2_interface)
+ ament_export_include_directories(include)
+ 
+ # define exacutables
+-add_executable(stonefish_simulator src/stonefish_simulator.cpp)
++add_executable(stonefish_simulator
++  src/stonefish_simulator.cpp
++  src/${PROJECT_NAME}/KeyboardControl.cpp
++)
+ target_link_libraries(stonefish_simulator stonefish_ros2_interface)
+-ament_target_dependencies(stonefish_simulator rclcpp)
++ament_target_dependencies(stonefish_simulator rclcpp std_msgs sensor_msgs nav_msgs)
+ 
+ add_executable(stonefish_simulator_nogpu src/stonefish_simulator_nogpu.cpp)
+ target_link_libraries(stonefish_simulator_nogpu stonefish_ros2_interface)
+diff --git a/include/stonefish_ros2/ROS2GraphicalSimulationApp.h b/include/stonefish_ros2/ROS2GraphicalSimulationApp.h
+index 9f65be2..c034440 100644
+--- a/include/stonefish_ros2/ROS2GraphicalSimulationApp.h
++++ b/include/stonefish_ros2/ROS2GraphicalSimulationApp.h
+@@ -38,6 +38,7 @@ namespace sf
+         ROS2GraphicalSimulationApp(std::string title, std::string dataPath, RenderSettings s, HelperSettings h, ROS2SimulationManager* sim);
+         void Startup();
+         void Tick();
++        void StepSimulation() override;
+     };
+ }
+ 
+diff --git a/package.xml b/package.xml
+index 7fec7c0..6f5b11b 100644
+--- a/package.xml
++++ b/package.xml
+@@ -12,6 +12,7 @@
+   <buildtool_depend>rosidl_default_generators</buildtool_depend>
+   
+   <depend>rclcpp</depend>
++  <depend>std_msgs</depend>
+   <depend>ament_index_cpp</depend>
+   <depend>std_srvs</depend>
+   <depend>geometry_msgs</depend>
+diff --git a/src/stonefish_ros2/ROS2GraphicalSimulationApp.cpp b/src/stonefish_ros2/ROS2GraphicalSimulationApp.cpp
+index 41fcb84..1ea0cef 100644
+--- a/src/stonefish_ros2/ROS2GraphicalSimulationApp.cpp
++++ b/src/stonefish_ros2/ROS2GraphicalSimulationApp.cpp
+@@ -25,6 +25,9 @@
+ 
+ #include "stonefish_ros2/ROS2SimulationManager.h"
+ #include "stonefish_ros2/ROS2GraphicalSimulationApp.h"
++#include "stonefish_ros2/TimingTrace.h"
++#include <Stonefish/graphics/OpenGLPipeline.h>
++#include <Stonefish/utils/PerformanceMonitor.h>
+ 
+ namespace sf
+ {
+@@ -36,12 +39,34 @@ ROS2GraphicalSimulationApp::ROS2GraphicalSimulationApp(std::string title, std::s
+ 
+ void ROS2GraphicalSimulationApp::Startup()
+ {
++    TimingScope timing("startup",0);
+     Init();
+     StartSimulation();
+ }
+ 
++void ROS2GraphicalSimulationApp::StepSimulation()
++{
++    auto* sim=getSimulationManager();
++    double start=timingWall();
++    SimulationApp::StepSimulation();
++    timingRecord("advance",start,timingWall()-start,sim->getSimulationTime(),
++        sim->getSimulationTime()>0 ? sim->getPerformanceMonitor().getPhysicsTime()*1e-6 : 0,
++        sim->getSimulationTime()>0 ? sim->getPerformanceMonitor().getHydrodynamicsTime()*1e-6 : 0);
++    if(getGLPipeline()->isDrawingQueueEmpty())
++    {
++        start=timingWall();
++        SDL_LockMutex(getGLPipeline()->getDrawingQueueMutex());
++        timingRecord("drawing_lock",start,timingWall()-start,sim->getSimulationTime());
++        start=timingWall();
++        sim->UpdateDrawingQueue();
++        SDL_UnlockMutex(getGLPipeline()->getDrawingQueueMutex());
++        timingRecord("drawing_update",start,timingWall()-start,sim->getSimulationTime());
++    }
++}
++
+ void ROS2GraphicalSimulationApp::Tick()
+ {
++    TimingScope timing("render_tick",getSimulationManager()->getSimulationTime());
+     LoopInternal();
+     if(state_ == SimulationState::FINISHED)
+     {
+diff --git a/src/stonefish_ros2/ROS2Interface.cpp b/src/stonefish_ros2/ROS2Interface.cpp
+index 82c9628..4527161 100644
+--- a/src/stonefish_ros2/ROS2Interface.cpp
++++ b/src/stonefish_ros2/ROS2Interface.cpp
+@@ -158,7 +158,8 @@ void ROS2Interface::PublishIMU(rclcpp::PublisherBase::SharedPtr pub, IMU* imu) c
+                                         imu->getSensorChannelDescription(8).stdDev);
+     //Variance is sigma^2!
+     sensor_msgs::msg::Imu msg;
+-    msg.header.stamp = nh_->get_clock()->now();    
++    msg.header.stamp = nh_->get_parameter_or<bool>("sensor_simulation_timestamps", false)
++        ? rclcpp::Time(static_cast<int64_t>(s.getTimestamp()*1e9)) : nh_->get_clock()->now();    
+     msg.header.frame_id = imu->getName();
+     msg.orientation.x = quat.x();
+     msg.orientation.y = quat.y();
+@@ -270,7 +271,8 @@ void ROS2Interface::PublishOdometry(rclcpp::PublisherBase::SharedPtr pub, Odomet
+ {
+     Sample s = odom->getLastSample();
+     nav_msgs::msg::Odometry msg;
+-    msg.header.stamp = nh_->get_clock()->now();
++    msg.header.stamp = nh_->get_parameter_or<bool>("sensor_simulation_timestamps", false)
++        ? rclcpp::Time(static_cast<int64_t>(s.getTimestamp()*1e9)) : nh_->get_clock()->now();
+     msg.header.frame_id = "world_ned";
+     msg.child_frame_id = odom->getName();
+     msg.pose.pose.position.x = s.getValue(0);
+diff --git a/src/stonefish_ros2/ROS2ScenarioParser.cpp b/src/stonefish_ros2/ROS2ScenarioParser.cpp
+index 3b6c91f..3e61303 100644
+--- a/src/stonefish_ros2/ROS2ScenarioParser.cpp
++++ b/src/stonefish_ros2/ROS2ScenarioParser.cpp
+@@ -313,6 +313,29 @@ bool ROS2ScenarioParser::ParseRobot(XMLElement* element)
+     //Generate subscribers
+     if((item = element->FirstChildElement("ros_subscriber")) != nullptr)
+     {
++        // Optional scenario-level actuator initialization. This is applied by the
++        // first simulation update, before the first physics integration step.
++        double initialThrusterSetpoint = 0.0;
++        if(nThrusters > 0 && item->QueryDoubleAttribute("initial_thruster_setpoint", &initialThrusterSetpoint) == XML_SUCCESS)
++        {
++            rosRobot->thrusterSetpoints_.assign(nThrusters, Scalar(initialThrusterSetpoint));
++            rosRobot->thrusterSetpointsChanged_ = true;
++            // Set the engine actuators immediately as well as the ROS-side cache.
++            // SimulationStepCompleted publishes state before the first update loop,
++            // so this prevents a transient zero-setpoint/reverse-thrust state.
++            unsigned int initialActuatorID = 0;
++            unsigned int initialThrusterID = 0;
++            Actuator* initialActuator = nullptr;
++            while((initialActuator = robot->getActuator(initialActuatorID++)) != nullptr)
++            {
++                if(initialActuator->getType() == ActuatorType::THRUSTER)
++                    ((Thruster*)initialActuator)->setSetpoint(Scalar(initialThrusterSetpoint));
++                else if(initialActuator->getType() == ActuatorType::SIMPLE_THRUSTER)
++                    ((SimpleThruster*)initialActuator)->setSetpoint(Scalar(initialThrusterSetpoint), Scalar(0));
++                if(initialActuator->getType() == ActuatorType::THRUSTER || initialActuator->getType() == ActuatorType::SIMPLE_THRUSTER)
++                    ++initialThrusterID;
++            }
++        }
+         const char* topicThrust = nullptr;
+         const char* topicProp = nullptr;
+         const char* topicRudder = nullptr;
+@@ -734,7 +757,9 @@ Sensor* ROS2ScenarioParser::ParseSensor(XMLElement* element, const std::string&
+             sens->setEnabled(false); // Sensor with an enable service starts as disabled
+         }
+ 
+-        unsigned int queueSize = (unsigned int)ceil(sens->getUpdateFrequency());
++        // A negative frequency means continuous rendering, not an unbounded queue.
++        const auto frequency = sens->getUpdateFrequency();
++        unsigned int queueSize = frequency > 0 ? (unsigned int)ceil(frequency) : 10u;
+ 
+         //Generate publishers for different sensor types
+         switch(sens->getType())
+diff --git a/src/stonefish_ros2/ROS2SimulationManager.cpp b/src/stonefish_ros2/ROS2SimulationManager.cpp
+index f1b0539..97c35f1 100644
+--- a/src/stonefish_ros2/ROS2SimulationManager.cpp
++++ b/src/stonefish_ros2/ROS2SimulationManager.cpp
+@@ -24,6 +24,7 @@
+ //
+ 
+ #include "stonefish_ros2/ROS2SimulationManager.h"
++#include "stonefish_ros2/TimingTrace.h"
+ #include "stonefish_ros2/ROS2ScenarioParser.h"
+ #include "stonefish_ros2/ROS2Interface.h"
+ 
+@@ -81,6 +82,9 @@ namespace sf
+ ROS2SimulationManager::ROS2SimulationManager(Scalar stepsPerSecond, std::string scenarioFilePath, const std::shared_ptr<rclcpp::Node>& nh)
+ 	: SimulationManager(stepsPerSecond, Solver::SI, CollisionFilter::EXCLUSIVE), scenarioPath_(scenarioFilePath), nh_(nh)
+ {
++    if (!nh_->has_parameter("sensor_simulation_timestamps"))
++        nh_->declare_parameter<bool>("sensor_simulation_timestamps", false);
++
+     it_ = std::make_shared<image_transport::ImageTransport>(nh_);
+     interface_ = std::make_shared<ROS2Interface>(nh_);
+     tf_ = std::make_unique<tf2_ros::TransformBroadcaster>(nh_);
+@@ -205,6 +209,7 @@ void ROS2SimulationManager::DestroyScenario()
+ 	
+ void ROS2SimulationManager::SimulationStepCompleted(Scalar timeStep)
+ {
++    TimingScope timing("ros_step",getSimulationTime());
+     (void)timeStep; // Suppress warning
+ 
+     ////////////////////////////////////////SENSORS//////////////////////////////////////////////
+@@ -830,6 +835,7 @@ void ROS2SimulationManager::SimulationStepCompleted(Scalar timeStep)
+ 
+ void ROS2SimulationManager::ColorCameraImageReady(ColorCamera* cam)
+ {
++    TimingScope timing("rgb_publish",getSimulationTime());
+     //Fill in the image message
+     sensor_msgs::msg::Image::SharedPtr img = cameraMsgPrototypes_[cam->getName()].first;
+     img->header.stamp = nh_->get_clock()->now();
+@@ -846,6 +852,7 @@ void ROS2SimulationManager::ColorCameraImageReady(ColorCamera* cam)
+ 
+ void ROS2SimulationManager::DepthCameraImageReady(DepthCamera* cam)
+ {
++    TimingScope timing("depth_publish",getSimulationTime());
+     //Fill in the image message
+     sensor_msgs::msg::Image::SharedPtr img = cameraMsgPrototypes_[cam->getName()].first;
+     img->header.stamp = nh_->get_clock()->now();
+diff --git a/src/stonefish_simulator.cpp b/src/stonefish_simulator.cpp
+index e18257e..fc599cb 100644
+--- a/src/stonefish_simulator.cpp
++++ b/src/stonefish_simulator.cpp
+@@ -27,6 +27,7 @@
+ #include <Stonefish/utils/SystemUtil.hpp>
+ #include "stonefish_ros2/ROS2SimulationManager.h"
+ #include "stonefish_ros2/ROS2GraphicalSimulationApp.h"
++#include "stonefish_ros2/KeyboardControl.h"
+ 
+ using namespace std::chrono_literals;
+ 
+@@ -44,11 +45,27 @@ public:
+         app_ = std::shared_ptr<sf::ROS2GraphicalSimulationApp>(new sf::ROS2GraphicalSimulationApp("Stonefish Simulator", 
+                                                                                                  dataPath, s, h, manager));
+         app_->Startup();
+-        tickTimer_ = this->create_wall_timer(16667us, std::bind(&sf::ROS2GraphicalSimulationApp::Tick, app_));
++        const bool keyboardControl = this->declare_parameter<bool>("youssef_keyboard_control", false);
++        if(keyboardControl)
++            keyboardControl_ = std::make_unique<sf::KeyboardControl>(this);
++        const double renderRate=this->declare_parameter<double>("render_rate_hz",60.0);
++        if(!std::isfinite(renderRate) || renderRate<1 || renderRate>240)
++            throw std::invalid_argument("render_rate_hz must be in [1,240]");
++        tickTimer_ = this->create_wall_timer(
++            std::chrono::microseconds(static_cast<int64_t>(1e6/renderRate)),
++            std::bind(&StonefishNode::Tick, this));
+     };
+ 
+ private:
++    void Tick()
++    {
++        app_->Tick();
++        if(keyboardControl_ && rclcpp::ok())
++            keyboardControl_->Update();
++    }
++
+     std::shared_ptr<sf::ROS2GraphicalSimulationApp> app_;
++    std::unique_ptr<sf::KeyboardControl> keyboardControl_;
+     rclcpp::TimerBase::SharedPtr tickTimer_;
+ };
+ 
+@@ -73,7 +90,17 @@ int main(int argc, char **argv)
+     s.windowH = atoi(argv[5]);
+ 
+     std::string quality(argv[6]);
+-    if(quality == "low")
++    if(quality == "minimal")
++    {
++        // Optional camera benchmark quality; materials/geometry/physics unchanged.
++        s.shadows = sf::RenderQuality::DISABLED;
++        s.ao = sf::RenderQuality::DISABLED;
++        s.atmosphere = sf::RenderQuality::LOW;
++        s.ocean = sf::RenderQuality::LOW;
++        s.aa = sf::RenderQuality::LOW;
++        s.ssr = sf::RenderQuality::DISABLED;
++    }
++    else if(quality == "low")
+     {
+         s.shadows = sf::RenderQuality::LOW;
+         s.ao = sf::RenderQuality::DISABLED;
+--- /dev/null
++++ b/include/stonefish_ros2/TimingTrace.h
+@@ -0,0 +1,21 @@
++#pragma once
++// Optional buffered monotonic timing only; no simulation or sensor parameters.
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
++namespace sf {
++inline double timingWall() {
++    return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++inline void timingRecord(const char* event, double start, double duration, double sim,
++                         double extra1=0, double extra2=0) {
++    static FILE* file=[](){ const char* p=std::getenv("SELENE_TIMING_TRACE"); return p ? std::fopen(p,"w") : nullptr; }();
++    if(file) std::fprintf(file,"%s,%.9f,%.9f,%.9f,%.9f,%.9f\n",event,start,duration,sim,extra1,extra2);
++}
++class TimingScope {
++    const char* event_; double start_,sim_;
++public:
++    TimingScope(const char* event,double sim):event_(event),start_(timingWall()),sim_(sim) {}
++    ~TimingScope(){timingRecord(event_,start_,timingWall()-start_,sim_);}
++};
++}
+--- /dev/null
++++ b/include/stonefish_ros2/KeyboardControl.h
+@@ -0,0 +1,39 @@
++#ifndef STONEFISH_ROS2_YOUSSEF_KEYBOARD_CONTROL_H
++#define STONEFISH_ROS2_YOUSSEF_KEYBOARD_CONTROL_H
++
++#include <array>
++#include <chrono>
++#include <memory>
++
++#include <nav_msgs/msg/odometry.hpp>
++#include <rclcpp/rclcpp.hpp>
++#include <sensor_msgs/msg/joint_state.hpp>
++#include <std_msgs/msg/float64_multi_array.hpp>
++
++namespace sf
++{
++
++class KeyboardControl
++{
++public:
++    explicit KeyboardControl(rclcpp::Node* node);
++    void Update();
++
++private:
++    void OdometryCallback(const nav_msgs::msg::Odometry::SharedPtr msg);
++    void Publish(const std::array<double, 4>& pwm);
++    void UpdateWindowTitle(const std::array<double, 4>& pwm);
++
++    rclcpp::Node* node_;
++    rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr thrustPublisher_;
++    rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr servoPublisher_;
++    rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odometrySubscription_;
++
++    nav_msgs::msg::Odometry latestOdometry_;
++    bool haveOdometry_ = false;
++    std::chrono::steady_clock::time_point lastTitleUpdate_;
++};
++
++} // namespace sf
++
++#endif
+--- /dev/null
++++ b/src/stonefish_ros2/KeyboardControl.cpp
+@@ -0,0 +1,134 @@
++#include "stonefish_ros2/KeyboardControl.h"
++
++#include <cmath>
++#include <functional>
++#include <iomanip>
++#include <sstream>
++#include <string>
++
++#include <SDL2/SDL.h>
++
++namespace sf
++{
++
++namespace
++{
++constexpr double kNeutralPwm = 1500.0;
++constexpr double kForwardPwm = 1650.0;
++constexpr double kReversePwm = 1300.0;
++constexpr double kTurnLowPwm = 1400.0;
++constexpr double kTurnHighPwm = 1600.0;
++constexpr double kStraightAzimuth = 3.1415;
++
++bool IsPressed(const Uint8* keys, SDL_Scancode key)
++{
++    return keys != nullptr && keys[key] != 0;
++}
++} // namespace
++
++KeyboardControl::KeyboardControl(rclcpp::Node* node)
++    : node_(node), lastTitleUpdate_(std::chrono::steady_clock::now())
++{
++    thrustPublisher_ = node_->create_publisher<std_msgs::msg::Float64MultiArray>(
++        "/selene/manual/thruster_setpoints", 10);
++    servoPublisher_ = node_->create_publisher<sensor_msgs::msg::JointState>(
++        "/selene/manual/servo_setpoints", 10);
++    odometrySubscription_ = node_->create_subscription<nav_msgs::msg::Odometry>(
++        "/sensors/odometry", rclcpp::SensorDataQoS(),
++        std::bind(&KeyboardControl::OdometryCallback, this, std::placeholders::_1));
++
++    RCLCPP_INFO(
++        node_->get_logger(),
++        "Youssef keyboard control enabled: arrows drive, Q left, R right, SPACE stop");
++}
++
++void KeyboardControl::OdometryCallback(const nav_msgs::msg::Odometry::SharedPtr msg)
++{
++    latestOdometry_ = *msg;
++    haveOdometry_ = true;
++}
++
++void KeyboardControl::Update()
++{
++    std::array<double, 4> pwm{kNeutralPwm, kNeutralPwm, kNeutralPwm, kNeutralPwm};
++
++    // Commands are accepted only while the Stonefish window has keyboard focus.
++    // Losing focus or releasing every key immediately requests neutral PWM.
++    if(SDL_GetKeyboardFocus() != nullptr)
++    {
++        const Uint8* keys = SDL_GetKeyboardState(nullptr);
++        if(IsPressed(keys, SDL_SCANCODE_SPACE))
++        {
++            pwm = {kNeutralPwm, kNeutralPwm, kNeutralPwm, kNeutralPwm};
++        }
++        else if(IsPressed(keys, SDL_SCANCODE_UP))
++        {
++            pwm = {kForwardPwm, kForwardPwm, kForwardPwm, kForwardPwm};
++        }
++        else if(IsPressed(keys, SDL_SCANCODE_DOWN))
++        {
++            pwm = {kReversePwm, kReversePwm, kReversePwm, kReversePwm};
++        }
++        else if(IsPressed(keys, SDL_SCANCODE_LEFT) || IsPressed(keys, SDL_SCANCODE_Q))
++        {
++            pwm = {kTurnLowPwm, kTurnLowPwm, kTurnHighPwm, kTurnHighPwm};
++        }
++        else if(IsPressed(keys, SDL_SCANCODE_RIGHT) || IsPressed(keys, SDL_SCANCODE_R))
++        {
++            pwm = {kTurnHighPwm, kTurnHighPwm, kTurnLowPwm, kTurnLowPwm};
++        }
++    }
++
++    Publish(pwm);
++    UpdateWindowTitle(pwm);
++}
++
++void KeyboardControl::Publish(const std::array<double, 4>& pwm)
++{
++    std_msgs::msg::Float64MultiArray thrust;
++    thrust.data.assign(pwm.begin(), pwm.end());
++    thrustPublisher_->publish(thrust);
++
++    sensor_msgs::msg::JointState servo;
++    servo.header.stamp = node_->get_clock()->now();
++    servo.name = {"selene/Joint1", "selene/Joint2", "selene/Joint3", "selene/Joint4"};
++    servo.position = {kStraightAzimuth, kStraightAzimuth, kStraightAzimuth, kStraightAzimuth};
++    servoPublisher_->publish(servo);
++}
++
++void KeyboardControl::UpdateWindowTitle(const std::array<double, 4>& pwm)
++{
++    const auto now = std::chrono::steady_clock::now();
++    if(now - lastTitleUpdate_ < std::chrono::milliseconds(200))
++        return;
++    lastTitleUpdate_ = now;
++
++    std::string motion = "STOP";
++    if(pwm[0] == kForwardPwm && pwm[2] == kForwardPwm) motion = "FORWARD";
++    else if(pwm[0] == kReversePwm && pwm[2] == kReversePwm) motion = "REVERSE";
++    else if(pwm[0] < pwm[2]) motion = "LEFT";
++    else if(pwm[0] > pwm[2]) motion = "RIGHT";
++
++    std::ostringstream title;
++    title << std::fixed << std::setprecision(2) << "Youssef USV | ";
++    if(haveOdometry_)
++    {
++        const auto& position = latestOdometry_.pose.pose.position;
++        const auto& q = latestOdometry_.pose.pose.orientation;
++        const double yaw = std::atan2(
++            2.0 * (q.w * q.z + q.x * q.y),
++            1.0 - 2.0 * (q.y * q.y + q.z * q.z));
++        title << "X " << position.x << "  Y " << position.y << "  Z " << position.z
++              << "  Heading " << yaw * 180.0 / 3.14159265358979323846 << " deg | ";
++    }
++    else
++    {
++        title << "waiting for odometry | ";
++    }
++    title << motion << " | ARROWS drive  Q/R turn  SPACE stop";
++
++    if(SDL_Window* window = SDL_GetKeyboardFocus())
++        SDL_SetWindowTitle(window, title.str().c_str());
++}
++
++} // namespace sf

@@ -1,0 +1,9 @@
+{
+  "motion_overrides": {
+    "maximum_force_per_thruster_n": 4.0
+  },
+  "drift_overrides": {
+    "recovery_surge_mps": 0.1
+  },
+  "note": "Opt-in first recovery adjustment after the 2026-12-02 baseline. Existing PID gains, 1.0/0.2 m entry/exit thresholds, zero dwell, 0.30 m/s normal approach, 0.10 m/s sway/reverse and 0.15 rad/s yaw cap remain unchanged. GPS retains its 5 N cap. This profile is not a docking-success claim."
+}

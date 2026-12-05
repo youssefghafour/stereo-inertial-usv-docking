@@ -1,0 +1,8 @@
+{
+  "numerical_epsilon_resolution_fraction": 0.01,
+  "numerical_epsilon_cap_m": 0.001,
+  "planner_target_clearance_m": 0.2,
+  "similar_path_length_m": 0.1,
+  "prearm_validation_timeout_s": 3.0,
+  "prearm_required_results": 3
+}

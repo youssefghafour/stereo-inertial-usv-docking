@@ -1,0 +1,66 @@
+{
+  "label": "Continuous planning and control using incrementally revealed Mock SLAM mapping with ideal simulated pose.",
+  "spawn_ned": [
+    8.0,
+    18.5,
+    0.07
+  ],
+  "spawn_heading_deg": 270.0,
+  "coarse_region_site_xy": [
+    8.0,
+    2.5
+  ],
+  "gps_wait_pose_site_xy": [
+    8.0,
+    5.5
+  ],
+  "gps_trigger_distance_m": 15.0,
+  "resolution_m": 0.1,
+  "map_origin_xy": [
+    -10.0,
+    -15.0
+  ],
+  "map_size_xy_m": [
+    45.0,
+    45.0
+  ],
+  "mapping_period_s": 0.3,
+  "detection_period_s": 1.0,
+  "replan_period_s": 0.67,
+  "planner_curvature_per_m": 0.45,
+  "controller_curvature_per_m": 0.5,
+  "maximum_reverse_distance_m": 2.0,
+  "minimum_reverse_clearance_m": 0.25,
+  "forward_clearance_m": 0.15,
+  "numerical_epsilon_m": 0.0005,
+  "predock_standoff_m": 3.0,
+  "landmark_confirmations": 3,
+  "landmark_match_distance_m": 0.7,
+  "line_inlier_distance_m": 0.15,
+  "minimum_line_span_m": 3.0,
+  "minimum_gap_width_m": 1.0,
+  "maximum_gap_width_m": 3.5,
+  "maximum_runtime_sim_s": 240.0,
+  "maximum_runtime_wall_s": 650.0,
+  "goal_hold_s": 10.0,
+  "ideal_position_variance_m2": 0.0001,
+  "ideal_angle_variance_rad2": 0.0001,
+  "predock_hold_s": 2.0,
+  "entry_mapping_hold_s": 2.0,
+  "entry_mapping_observations": 4,
+  "desired_final_bow_gap_m": 0.35,
+  "internal_entry_depth_m": 0.9937170000000001,
+  "gate_crossing_depth_m": 0.25,
+  "internal_speed_mps": 0.08,
+  "map_png_period_s": 10.0,
+  "configured_depth_basis": {
+    "berth_corridor_length_m": 2.0,
+    "selene_length_m": 1.312566,
+    "derivation": "finger_length - Selene length / 2 - desired_final_bow_gap; dimensions only, no site position or map"
+  },
+  "gap_search_radius_m": 4.0,
+  "gap_parallelism_deg": 15.0,
+  "gap_boundary_update_distance_m": 0.35,
+  "predock_lateral_tolerance_m": 0.2,
+  "predock_heading_tolerance_deg": 3.0
+}

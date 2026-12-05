@@ -1,0 +1,21 @@
+# Downloaded dependencies, trained models, and generated output are not source.
+/data/vehicle_assets
+/models/*
+!/models/README.md
+/validation/
+/build/
+/install/
+/log/
+/.cache/
+COLCON_IGNORE
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.so
+*.pt
+*.pth
+*.onnx
+*.db3
+*.mcap
+*.db
+.env

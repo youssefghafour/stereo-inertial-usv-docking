@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "simulator_started": false,
+  "actuator_commands": 0,
+  "planner_seconds": 0.2300424409995685,
+  "length_m": 4.3471147300808815,
+  "clearance_m": 2.439941769135661,
+  "directions": [
+    "FORWARD"
+  ],
+  "start": [
+    2.3896450656602206,
+    0.7257829672391903,
+    -0.16179890318087028
+  ],
+  "goal": [
+    6.704244284439166,
+    0.1950852587475295,
+    -0.0073073246280857575
+  ],
+  "depth_anything_loaded": false,
+  "semantic_seconds": 0.24954188599986082,
+  "measured_depth_pixels": 5190,
+  "inferred_depth_pixels": 0,
+  "original_files_unchanged": 39,
+  "historical_live_source_changes": [],
+  "frozen_baseline_files_verified": 0,
+  "current_source_snapshot_verified": 39,
+  "plan": {
+    "length_m": 4.3471147300808815,
+    "clearance_m": 2.439941769135661,
+    "curvature_per_m": null,
+    "reverse_distance_m": 0.0,
+    "direction_sequence": [
+      "FORWARD"
+    ],
+    "segments": [
+      {
+        "start_index": 0,
+        "end_index": 894,
+        "direction": 1
+      }
+    ],
+    "gear_changes": 0,
+    "planner": "holonomic_direct",
+    "cost": 4.424360519357274,
+    "map_generation": 110
+  }
+}

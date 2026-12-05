@@ -1,0 +1,1970 @@
+{
+  "scope": "Public export; self excluded from hashes",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "0d1ab121edd86e505482373fae06a3db2609f45eacd703d71c5060a7368938c4",
+      "bytes": 274,
+      "symlink": false
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "86e875be74b73d2fc59f01a3f89acec3a5ccef108433bebf248632a52581f5ef",
+      "bytes": 3945,
+      "symlink": false
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1412173f3bf4b40b8ac5d5750a7e1912fd41d3e0f5898881fc5e71ff9efedb5d",
+      "bytes": 438,
+      "symlink": false
+    },
+    {
+      "path": "README.md",
+      "sha256": "bae988dc6c610de573bcf18fc60cd8d4d66e54b1e96238e2ef68eced65e04d51",
+      "bytes": 5228,
+      "symlink": false
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "681ff25983047d77effd9598a95d19c02c51d728ef8d8294cb74a7156f6bbf15",
+      "bytes": 3489,
+      "symlink": false
+    },
+    {
+      "path": "config/autonomous_berth_approach.json",
+      "sha256": "2d5f921fbbd1bd2a563404deb32e14ba1e798296fbf8c295a6950bf50e8c3c3d",
+      "bytes": 706,
+      "symlink": false
+    },
+    {
+      "path": "config/berth_path_demo.json",
+      "sha256": "344518648b431d8b7ac6a095fc05a8589089a97f661fbe40610c2d5a6e163ade",
+      "bytes": 1000,
+      "symlink": false
+    },
+    {
+      "path": "config/continuous_mock_mapping.json",
+      "sha256": "a1aac9b835108b2d7a888f48a77cb8d42730967693c2065d9799828a7bfa94d1",
+      "bytes": 1141,
+      "symlink": false
+    },
+    {
+      "path": "config/docking_profile.json",
+      "sha256": "1d60f009600f2df40c7f8fa63b8d272ab8fbf0b4d01e616b1651cbe25c45f722",
+      "bytes": 5166,
+      "symlink": false
+    },
+    {
+      "path": "config/full_mock_slam_internal_docking.json",
+      "sha256": "879c969e0b3c3b155bd677efb5891759cd0dfc2ffb8aaa6f0be7b977535b4290",
+      "bytes": 1810,
+      "symlink": false
+    },
+    {
+      "path": "config/fusion_profile.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "config/mapped_berth_approach.json",
+      "sha256": "72d2142829cbe931596e0d20192ac641d03dee06d142af2f19c2820fe23f519a",
+      "bytes": 705,
+      "symlink": false
+    },
+    {
+      "path": "config/mapped_berth_clearance.json",
+      "sha256": "6d3aa747e0f97e5e1837fa7b34fab16fe0a53728a8eaf41cb2b14248e13ee74f",
+      "bytes": 227,
+      "symlink": false
+    },
+    {
+      "path": "config/mapped_berth_curvature.json",
+      "sha256": "2c74ea57c89370ea7692b8cac15e6c5f8abca2ffb02a0d8616745ecfd098ab30",
+      "bytes": 250,
+      "symlink": false
+    },
+    {
+      "path": "config/mapped_berth_search.json",
+      "sha256": "d89ea5ba987a9bf262b0aae5fd098bbf5918da178a7431a53684f27142e6877d",
+      "bytes": 260,
+      "symlink": false
+    },
+    {
+      "path": "config/mapped_reverse_alignment.json",
+      "sha256": "64383241c0e3348d09bbc6f38626a96fda7847453f9a5de32eb855bc747c9266",
+      "bytes": 705,
+      "symlink": false
+    },
+    {
+      "path": "config/runtime_profile.json",
+      "sha256": "d05d76d13824d8ec60ecd2b7143fc0c70dce8ec915ac7dc9475fab10d2fbbc29",
+      "bytes": 1216,
+      "symlink": false
+    },
+    {
+      "path": "config/semantic_profile.json",
+      "sha256": "4569aca91ee8da2eb7974348b700ee752617bee8c080c172308d037300919bad",
+      "bytes": 1043,
+      "symlink": false
+    },
+    {
+      "path": "config/site_asset_provenance.json",
+      "sha256": "48d8fc99d59e7fbf200b4838bf426c3267dc8ff8f78a38a74808fc366458ec0e",
+      "bytes": 187,
+      "symlink": false
+    },
+    {
+      "path": "config/site_environment.json",
+      "sha256": "59717318db73740ba31f1f4479377dd3e7951ad9b10abf2826a0b9c2732abd26",
+      "bytes": 844,
+      "symlink": false
+    },
+    {
+      "path": "config/slam_profile.yaml",
+      "sha256": "7f2e549d62de64f75cd6073bec38d202e259722eda9cede9026a758149fa1e34",
+      "bytes": 2195,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_post_pair_docking.json",
+      "sha256": "0b5ffb2dd8d033bd7a54aba3c18dbd5efb8dc01e161b8942c406ec2715a24d29",
+      "bytes": 1321,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_runtime.json",
+      "sha256": "019d8a10779de66fa2385011d87caf8b865c16e993f6700b50809da966f3fa57",
+      "bytes": 947,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_semantic_depth.json",
+      "sha256": "e3f89e0cd2851e186369b2f60d2a698d6129c6323f02be25bc2d6ecbc99a07ae",
+      "bytes": 509,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_semantic_requirements.txt",
+      "sha256": "4e6a56bcce47fd8219ea381837ffb6e7910e74d76b05105832fe591e53980df8",
+      "bytes": 261,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_spawn.json",
+      "sha256": "d8a1eb51c7a98a15e5f9b75be52c290b004fcfe976fed61f6dd3fc4edb0dde09",
+      "bytes": 65,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_accuracy.yaml",
+      "sha256": "917699ad551718eda64a894334a415153a781764374de80c42e6f5ca8a7069b0",
+      "bytes": 2185,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_depth.yaml",
+      "sha256": "6733f3e84d10b5e3a9f4d65c5d4295767c8f0b4e4b931882995ee032b0722c0f",
+      "bytes": 1331,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_imu_fusion.yaml",
+      "sha256": "f5a6c85acd24ab1087def99e6c26b5ad49656349c23486869589d2a6f73d5919",
+      "bytes": 1574,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_slam.yaml",
+      "sha256": "802c4a759bc3a9648a3f7faf416ace99207526cd9bfda0f71cb6648243aeafa6",
+      "bytes": 1995,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_waves.yaml",
+      "sha256": "0c3375606b2ac577084958979cf025c2ef73fcbbac059a81fa16f5a2977b876d",
+      "bytes": 2618,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_stereo_waves_fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_temporal_depth.json",
+      "sha256": "d939183ba2880ec6d801cf6b3a159f5d73590e633f2bd3c9ca34589a7a31cdc8",
+      "bytes": 364,
+      "symlink": false
+    },
+    {
+      "path": "config/vessel_terminal_docking.json",
+      "sha256": "69823205eceddc6d2155dcfb312cc2028a7ee5d38bdaec8be1cd9d5336a5784f",
+      "bytes": 911,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_gable_end.obj",
+      "sha256": "53de1f85ac811c0da214bdcf55b51c174a9db0cf41a8f9a2288ea1e34693d773",
+      "bytes": 1415,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_house_cladding.obj",
+      "sha256": "a1e2920196a1f90c2a8765206c20a13b6d225030529e9578b54482266fed1e00",
+      "bytes": 1769,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_house_door.obj",
+      "sha256": "f14770ded534e61965877b1c5d4aac6a78ac50d9ab4c7085f372b61b1338260f",
+      "bytes": 2606,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_house_glass.obj",
+      "sha256": "5af4c391f0db928e54de4123e51985d46ad464cf29fb0cbd035c5eebc7046351",
+      "bytes": 31957,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_house_trim.obj",
+      "sha256": "3af46664daeed267d943b9299dfaa05029e6408ebf54309c66b88d720f5e8170",
+      "bytes": 308995,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_roof_negative.obj",
+      "sha256": "cf432348a7394e963a4b7b774de6ad4afb80151beac4b434bc1509b68a4d1164",
+      "bytes": 1861,
+      "symlink": false
+    },
+    {
+      "path": "data/meshes/site/site_roof_positive.obj",
+      "sha256": "9dfff962651267de75d7a9f5b1f217d71d4e9d460b1f51fde1dfcfbb55f5f290",
+      "bytes": 1861,
+      "symlink": false
+    },
+    {
+      "path": "data/textures/site/README.md",
+      "sha256": "2610e0c983cc874155de8bcde37fea6da1a9cbc6d1ef5ff6ab9faff682bb6de2",
+      "bytes": 907,
+      "symlink": false
+    },
+    {
+      "path": "data/textures/site/site_painted_timber.png",
+      "sha256": "6735d1767089383efef516ec3af548e7b44335c0dc6ef5659cedbecba15d0679",
+      "bytes": 1991112,
+      "symlink": false
+    },
+    {
+      "path": "data/textures/site/site_roof_tiles_normal.png",
+      "sha256": "13c7b93c28adba1a60f2c8de324cb543b7aef4dec838bd54474a026cc71b2ad5",
+      "bytes": 1085101,
+      "symlink": false
+    },
+    {
+      "path": "data/textures/site/weathered_timber.png",
+      "sha256": "a09385a2c3f7da790c867446bdc1d31b093c5f1251b9498cf4c65308b4844b6b",
+      "bytes": 3332776,
+      "symlink": false
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "030f57c88d0aa241ae7c15e86430ca4a5486d013353832a12b220a509ce382ca",
+      "bytes": 3281,
+      "symlink": false
+    },
+    {
+      "path": "docs/EXPORT_VALIDATION.md",
+      "sha256": "653316dcbdd041bb9a952e0cdd38485871f7c59c76671d048863855fb4f78abe",
+      "bytes": 2060,
+      "symlink": false
+    },
+    {
+      "path": "docs/offline_qualification.json",
+      "sha256": "2bc41c1822086efd62f484f64d6c3ac5ae771c0d35cc6e692ef741632cdf821c",
+      "bytes": 1134,
+      "symlink": false
+    },
+    {
+      "path": "docs/offline_tests.txt",
+      "sha256": "9a3d1fbbd39310da9ceb3674c63e97e1ab9dd350c6d099e703f88c949f43ce49",
+      "bytes": 180,
+      "symlink": false
+    },
+    {
+      "path": "docs/patch_validation.json",
+      "sha256": "78cafd1cc5b2c7420f70cc40f777402f07924fc9d806351525b6d2c91220f1d6",
+      "bytes": 522,
+      "symlink": false
+    },
+    {
+      "path": "docs/setup_patch_validation.json",
+      "sha256": "5bd49ae86161f3b71315c4470576f7b20f214daefe20a67975150ffef390c89b",
+      "bytes": 358,
+      "symlink": false
+    },
+    {
+      "path": "docs/site_generation_check.json",
+      "sha256": "b234c6437c9cca086b0f4fde36168e7ea0e54f1d9ce38d0d539ad3a008450f12",
+      "bytes": 2835,
+      "symlink": false
+    },
+    {
+      "path": "docs/source_origins.json",
+      "sha256": "392801e7fe4bd574f7391004dea98073eb3ad6b1a02466e074391fa0ac5bce13",
+      "bytes": 31306,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/autonomous_berth_approach.json",
+      "sha256": "2d5f921fbbd1bd2a563404deb32e14ba1e798296fbf8c295a6950bf50e8c3c3d",
+      "bytes": 706,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/berth_path_demo.json",
+      "sha256": "344518648b431d8b7ac6a095fc05a8589089a97f661fbe40610c2d5a6e163ade",
+      "bytes": 1000,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/continuous_mock_mapping.json",
+      "sha256": "a1aac9b835108b2d7a888f48a77cb8d42730967693c2065d9799828a7bfa94d1",
+      "bytes": 1141,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/full_mock_slam_internal_docking.json",
+      "sha256": "879c969e0b3c3b155bd677efb5891759cd0dfc2ffb8aaa6f0be7b977535b4290",
+      "bytes": 1810,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_approach.json",
+      "sha256": "72d2142829cbe931596e0d20192ac641d03dee06d142af2f19c2820fe23f519a",
+      "bytes": 705,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_clearance.json",
+      "sha256": "6d3aa747e0f97e5e1837fa7b34fab16fe0a53728a8eaf41cb2b14248e13ee74f",
+      "bytes": 227,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_curvature.json",
+      "sha256": "2c74ea57c89370ea7692b8cac15e6c5f8abca2ffb02a0d8616745ecfd098ab30",
+      "bytes": 250,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_search.json",
+      "sha256": "d89ea5ba987a9bf262b0aae5fd098bbf5918da178a7431a53684f27142e6877d",
+      "bytes": 260,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_reverse_alignment.json",
+      "sha256": "64383241c0e3348d09bbc6f38626a96fda7847453f9a5de32eb855bc747c9266",
+      "bytes": 705,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/site_environment.json",
+      "sha256": "59717318db73740ba31f1f4479377dd3e7951ad9b10abf2826a0b9c2732abd26",
+      "bytes": 844,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_post_pair_docking.json",
+      "sha256": "0b5ffb2dd8d033bd7a54aba3c18dbd5efb8dc01e161b8942c406ec2715a24d29",
+      "bytes": 1321,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_runtime.json",
+      "sha256": "019d8a10779de66fa2385011d87caf8b865c16e993f6700b50809da966f3fa57",
+      "bytes": 947,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_semantic_depth.json",
+      "sha256": "e3f89e0cd2851e186369b2f60d2a698d6129c6323f02be25bc2d6ecbc99a07ae",
+      "bytes": 509,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_spawn.json",
+      "sha256": "d8a1eb51c7a98a15e5f9b75be52c290b004fcfe976fed61f6dd3fc4edb0dde09",
+      "bytes": 65,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_accuracy.yaml",
+      "sha256": "917699ad551718eda64a894334a415153a781764374de80c42e6f5ca8a7069b0",
+      "bytes": 2185,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_depth.yaml",
+      "sha256": "6733f3e84d10b5e3a9f4d65c5d4295767c8f0b4e4b931882995ee032b0722c0f",
+      "bytes": 1331,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_imu_fusion.yaml",
+      "sha256": "f5a6c85acd24ab1087def99e6c26b5ad49656349c23486869589d2a6f73d5919",
+      "bytes": 1574,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_slam.yaml",
+      "sha256": "802c4a759bc3a9648a3f7faf416ace99207526cd9bfda0f71cb6648243aeafa6",
+      "bytes": 1995,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_waves.yaml",
+      "sha256": "0c3375606b2ac577084958979cf025c2ef73fcbbac059a81fa16f5a2977b876d",
+      "bytes": 2618,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_waves_fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_temporal_depth.json",
+      "sha256": "d939183ba2880ec6d801cf6b3a159f5d73590e633f2bd3c9ca34589a7a31cdc8",
+      "bytes": 364,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_terminal_docking.json",
+      "sha256": "69823205eceddc6d2155dcfb312cc2028a7ee5d38bdaec8be1cd9d5336a5784f",
+      "bytes": 911,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/data",
+      "sha256": "07bdde1855b22b0abd230c20fc83bd99165c6ae6109f903e429ec918c50955e0",
+      "bytes": 13,
+      "symlink": true
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/berth_path_demo.py",
+      "sha256": "27ef9fd46604b37b8eb91b2ba01a27fe341e01d4492312a3016eeffa625ed98d",
+      "bytes": 26354,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/build_vessel_site.py",
+      "sha256": "4ec50d47ce39081b87ed5767a6dac1c5989f97cea227677be5956ee7804d209e",
+      "bytes": 9083,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/continuous_mock_approach.py",
+      "sha256": "02cffd1fd72082724223723c7f3e0e9a708e7ba70dbcad8bdc322902c5e1f79a",
+      "bytes": 36666,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/decoupled_stereo.py",
+      "sha256": "6c2bf608806fe2beec3843d1447f2c56a3e92ef032cb63138e3eec4319bdca6c",
+      "bytes": 9390,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/full_mock_docking_geometry.py",
+      "sha256": "bd239854ddd70334df24b6812ee2901825ba4068cca4e48add4bb25462c48eb9",
+      "bytes": 26912,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/full_mock_slam_docking.py",
+      "sha256": "098c14073e75946bebacb4e5cc4a2c4f60bbb269eebbc1a327a9ee1b59a68180",
+      "bytes": 38334,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/gps_imu_quay_approach.py",
+      "sha256": "4bcedf48cd1806aed54adc731c32141c0d3c7207c6d0d4504a76f5dc3fe9fd5f",
+      "bytes": 10129,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/incremental_mock_mapping.py",
+      "sha256": "b7dcf50d80017447dc5a8df77ff43982a8c1c83274dac11253c822359e9975bc",
+      "bytes": 16703,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_berth_geometry.py",
+      "sha256": "657bfb5f96d669c54e45b177125d4a2a58e010cd17da0cc4af29b5ae0a4df6f8",
+      "bytes": 25955,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_curvature_control.py",
+      "sha256": "a9b054f87c453724d56c2ea8191ad66db0b0faad9dca78d3285566ce7b6fd771",
+      "bytes": 5382,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_reverse_control.py",
+      "sha256": "61714007f6256c471e44c7c3284d295d12a4429b21990ea2249addb8ea156c1a",
+      "bytes": 2476,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_reverse_planner.py",
+      "sha256": "cfc4ff61b2f07dbc90469faf87f7e44adcfe54f2171750922ca420bfa9a20c5e",
+      "bytes": 10339,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_stereo_support.py",
+      "sha256": "498af045e732849e6a1dd1f1598fd49473281555715d3fece14c52d2468f281f",
+      "bytes": 1884,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mock_docking_maps.py",
+      "sha256": "0c4ac1b126e6107dab4c13bcd88837acf59e46310a4ae86eb6e24b0683dea35b",
+      "bytes": 7765,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mock_slam_provider.py",
+      "sha256": "433f9eb45cc9e8312e5aa9efa4f29a0f2201bf01f92bb13df669e5c473a38985",
+      "bytes": 8544,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/post_pair_docking.py",
+      "sha256": "f85459acb5a436f6d7b7752e0bd4c2a63a1ea6df4ded569b0f8e47a4c434bf79",
+      "bytes": 14373,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/post_pair_progress.py",
+      "sha256": "eb43cf9bce4b0b54cd98be45161d24fc56d23c849dff0ac93f62a47760bd5057",
+      "bytes": 7991,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/semantic_slam_docking.py",
+      "sha256": "561b53fd7228e75f9270c4bba2e988a36e234f418cc36a5d2feedae24e03dee1",
+      "bytes": 13765,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/stage_timing.py",
+      "sha256": "4b35a18378023a7b26c71bab3e1c2807ca225325cab8e60d3afa903b7e791bbd",
+      "bytes": 1104,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/stereo_adapter.py",
+      "sha256": "79525957db95c2be8cb85e6ec064afcc16ac1dbafbdf5e7a10401bdf38a4a907",
+      "bytes": 7741,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_berth_approach.py",
+      "sha256": "b8e353b77cd50e7db6d04e5771c8e272094a923a61635a461316987d9a659a0d",
+      "bytes": 82465,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_command_guard.py",
+      "sha256": "324ca467e60785f88fe2377fefc7cd4295dfd032dcfc59620426a52c350a88d0",
+      "bytes": 3645,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_dataset.py",
+      "sha256": "11edd836ae959c199e7f67858ffc6854b7ce2ed4806fe30ea7ab1eb846881193",
+      "bytes": 35576,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_known_map_trial.py",
+      "sha256": "8353a59d72faaad58499ccadb517916e8c2b87b1a70f1a3bd19167d17119fe7f",
+      "bytes": 8229,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_semantic_depth.py",
+      "sha256": "7a56f73e65fb32594f9545adcd58612977a48b003b29df6965ffeac7830374f9",
+      "bytes": 11884,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_frames.py",
+      "sha256": "44b4b191ae1ab08319e3dcb4592c101e15a01889330a369cdced544cb0b6b935",
+      "bytes": 3828,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_imu_stereo.py",
+      "sha256": "dc43a4d047394cb56bd3288dc13456a80a7ad59b9352a5e25cb24ad2536bb901",
+      "bytes": 10330,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_localisation.py",
+      "sha256": "5526f8444c975b78e1bceb9f5bbe04d0aebccccb21397a811ee656779bbd14e2",
+      "bytes": 2930,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_semantic.py",
+      "sha256": "46a53d7ef5494a89153afe7967b2b0b9cf6da440c4c3497a3dc0ea25a15d4b17",
+      "bytes": 12125,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_stereo_rate_audit.py",
+      "sha256": "c573ec1885c1a5e126ae4135a5fc186da4fd89c2881e2e6938f894cc7b3a8c41",
+      "bytes": 4447,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_temporal_depth.py",
+      "sha256": "a4316c4a6198a336cac426d1dd9e6b83d00e9c85289f3ba201d29f8a07038be3",
+      "bytes": 11648,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_terminal_docking.py",
+      "sha256": "a8b137784a8e77b883ab873925502673529c885cb89dde7bf403a46f4bb4b865",
+      "bytes": 14739,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/export_clean_maps.py",
+      "sha256": "ead2b471b9b4a1006432675d8cf0754db656844ea0221fbd589580dd5c7dec0c",
+      "bytes": 2844,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/mobile_water.py",
+      "sha256": "ac538b0e37bad121dc60d38e148c31016ef9f346672d40a41b33f2f0b1b2e27c",
+      "bytes": 4938,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/test_command_timing.py",
+      "sha256": "a37757782c78e2b75cb1868afb68f8e839c5ffcdca01953980a56596d63384a5",
+      "bytes": 6718,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/test_mobile_water.py",
+      "sha256": "f5f0a180b29b20ac1275f7fc6253c82e865b9a00b622145d425c3fb2aa6b33cc",
+      "bytes": 4534,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/test_wave_mapping.py",
+      "sha256": "958099399065dccddb6f6d484bc4ca69d59dac59c0c2b393f53028baed5e99c3",
+      "bytes": 4040,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_command_timing.py",
+      "sha256": "3cb14c13a86a93691f4772edf94a0c09d31afb050f219243e6d195d0583b2798",
+      "bytes": 10581,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_control.py",
+      "sha256": "4d67a7c7e7c8238bffe1afa499a6502923372c5a1d621b37ec698686539041bf",
+      "bytes": 9564,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_docking.py",
+      "sha256": "b0ef8cfb2e55d8293c8e36a3d136aa77eac59c0e30dd61736d5b6da5a44ffdb2",
+      "bytes": 26140,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_mapping.py",
+      "sha256": "c173466ec7971aad988394c10c51254546acb8c4f3eeb40d5f614803e1076e09",
+      "bytes": 3337,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_report_process.py",
+      "sha256": "6b77699f93fb102f060ff01335e8b4cff86f78d8095e125f506125d08a2f4cda",
+      "bytes": 11388,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking/wave_semantic.py",
+      "sha256": "9d432eca13ecaf0f9aea81cff912bf76afc32be8318bb2207797aa87fadd130c",
+      "bytes": 4792,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/README.md",
+      "sha256": "5bbd2012e8bcad0b1e092f53235d3f120af3996365b404ed2f1cec1ea36e7625",
+      "bytes": 359,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/close_range_stereo.json",
+      "sha256": "220caaa239fe6a6527acf569cc7f206fa36ba5634bef4af03959378065d966a6",
+      "bytes": 414,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/drift_recovery.py",
+      "sha256": "c4170fea234bf3a113ed1dff821042c478d60004643c860a5be65ee1a681dfc2",
+      "bytes": 7204,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/drive_node.py",
+      "sha256": "605a293b467f636589d3a564d8e40afbb9c69dc5d75ad22511ce112e55a5c18d",
+      "bytes": 11881,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/free_motion.py",
+      "sha256": "5ba06ca06bf638062dd5256808c6d78e0c952b2ffd77f345add2479e2c2ddf37",
+      "bytes": 11629,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/near_quay.py",
+      "sha256": "9d77104abb9d49aef095c074f13e5e767abe3e5572b712c3328a0a5ae31451d7",
+      "bytes": 1416,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/path_progress.py",
+      "sha256": "8af37f2761ab763a768f4d6c407f33aeeacb1222f057de7477c929b6a12e95bc",
+      "bytes": 4395,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/qualify.py",
+      "sha256": "3c89010e7f6658fcc2e4bcafb50bcf81f3d4a7722b97d1d2c75ca8c1b0a7c2cc",
+      "bytes": 4290,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/recovery_step1.json",
+      "sha256": "ab73ef7ee94531d6049de81242a7943b8fcf61272ed313141e2db210905a2853",
+      "bytes": 431,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/recovery_step2.json",
+      "sha256": "3a7c6a8ccfb09d005590edac94e59bed3bc5718263c372a087718d62bacac21c",
+      "bytes": 412,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/report_recovery.py",
+      "sha256": "b9adb52aa64254b779a53202fb584498274fdd235cf91c2904d11393d8c37a02",
+      "bytes": 5964,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/run_slam_matrix.sh",
+      "sha256": "01f5434673a5104f38ca1fefc4853801b1378c41a7b8e1ec1d9c74e4c3bdffae",
+      "bytes": 125,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/run_wave_docking.py",
+      "sha256": "d684813fe038ba66a31eaa9a32c30a8a4f58c29e6807708bf5a2bcbb89ff9f2e",
+      "bytes": 18460,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/slam_matrix.py",
+      "sha256": "a5874dc739d6b44aff1558b5a657ee02efb986d5d28edc0178eb4aaf161fb2b6",
+      "bytes": 3010,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/slam_processing.json",
+      "sha256": "1b525c09627bd9a2ffacf03c28caa25bc3b1f781f4910ef3516a103916f25abd",
+      "bytes": 478,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/summarize_run.py",
+      "sha256": "3780b5f0d29d416ad671cc88d695ee8d24b0a5354b8a58e6d74b2f14693136b5",
+      "bytes": 6543,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_free_motion.py",
+      "sha256": "a15adb5c35d9c947410c1221b2668e698678de6dd75c551a065591fa9ce5c1c6",
+      "bytes": 16615,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_goal_selection_distance.py",
+      "sha256": "56c14e9f0af93036ceb0ef80225635bff122754fed715f3a9885b38de2e3ba9b",
+      "bytes": 3067,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_near_quay.py",
+      "sha256": "a9775266a59f6e71a59f0711a7c317235108c3541147da13ca830fc0dd6b5a54",
+      "bytes": 3198,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_path_progress.py",
+      "sha256": "dcc97d62cc1306a42f83e88772efbe0d943cf29c6ea8b8a6e5c314ff19d959c6",
+      "bytes": 6501,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_config.json",
+      "sha256": "467cb7cc41cfafb0705e3f924124c8f2f3ec07b77841f540c129bdff5f02353c",
+      "bytes": 1668,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_docking.py",
+      "sha256": "a00b56c69ac4b7fdaf5fe2bde9662e409abff8aa727ec06ab5e4234275283112",
+      "bytes": 13095,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_semantic.py",
+      "sha256": "185674281063f983f750e3a544e00999cef6eb7245e3d9d224243b8709830d28",
+      "bytes": 2656,
+      "symlink": false
+    },
+    {
+      "path": "fixtures/left.png",
+      "sha256": "7a26d4328a0feb735d1775ca4de052de0fd0d25e9f170e388effb6b8d2dcebb4",
+      "bytes": 201949,
+      "symlink": false
+    },
+    {
+      "path": "fixtures/observed_map.json",
+      "sha256": "691ce917578aaa3febd9acf506ef8006386a54b92cb11eac742411672b55b65a",
+      "bytes": 110864,
+      "symlink": false
+    },
+    {
+      "path": "fixtures/observed_map.npz",
+      "sha256": "af258525c07b26d7f6d08a9ff237cfe40e84edff75388381f5e2f30dadc389d1",
+      "bytes": 58407,
+      "symlink": false
+    },
+    {
+      "path": "fixtures/right.png",
+      "sha256": "215fb95d912696d86b64578499a6f0a2b84646fd7a0e103a363d6cc9dcf9d1c2",
+      "bytes": 201674,
+      "symlink": false
+    },
+    {
+      "path": "launch/vessel_site.launch.py",
+      "sha256": "2387805246930e7d0b25a2608104f8cc8202d5cea9174deb8fb1d89e1f55c536",
+      "bytes": 10566,
+      "symlink": false
+    },
+    {
+      "path": "launch/vessel_stereo_inertial_slam.launch.py",
+      "sha256": "c0422cafe9fa86720356136e5a9353d7ba93b0681581ee14ffab9f2baee1e699",
+      "bytes": 14192,
+      "symlink": false
+    },
+    {
+      "path": "models/README.md",
+      "sha256": "bfc781e48fe2e09270808128b0f961143f6cead447d157abae09f3975995b69f",
+      "bytes": 452,
+      "symlink": false
+    },
+    {
+      "path": "package.xml",
+      "sha256": "8d17694705cb5a37974b3194369c1a2396069a222199d717928d5c8cf28859db",
+      "bytes": 2075,
+      "symlink": false
+    },
+    {
+      "path": "patches/ros_bridge_integration.patch",
+      "sha256": "05f14159a6186c93189c97864f40a17a0d3b1cbea26a4fcba6af5af89bbdb502",
+      "bytes": 19537,
+      "symlink": false
+    },
+    {
+      "path": "patches/stonefish_integration.patch",
+      "sha256": "9a335e6ad210ecddc15a621f42989694a8cf58668c2a25f2f59d9dff61ea4033",
+      "bytes": 36562,
+      "symlink": false
+    },
+    {
+      "path": "patches/vehicle_compatibility.patch",
+      "sha256": "e49986e0da1d839bcdb1e3adcef2ba0d3a51a04caab4c8e5f68d99f214622579",
+      "bytes": 2706,
+      "symlink": false
+    },
+    {
+      "path": "patches/water_model_compatibility.patch",
+      "sha256": "4774d215c1f652eb7a41231e70918f9e5c11d2bbbc091d4ef3dedd88234ad470",
+      "bytes": 2314,
+      "symlink": false
+    },
+    {
+      "path": "results/README.md",
+      "sha256": "38e0ced84554e82c9eeb1b80bc950644ead78d476a3e0327b27804253f4725d9",
+      "bytes": 2238,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/comparison_setup.json",
+      "sha256": "c7c57c7cb12dca21d1edd6204ee5a37c70d8460092d27c9fb2e773c0b915e25d",
+      "bytes": 1052,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/controller_summary.json",
+      "sha256": "2dc930bf5e0e7e33a1b5d43066870d26725907a1598fe1491d3161fd9d5364dc",
+      "bytes": 16955,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/docking.json",
+      "sha256": "5a900727b3a9dd89c8ca5a37f81fc8e3a185afcf69b8d801009fe2447f2ce79b",
+      "bytes": 5248,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/entry_submap_final.json",
+      "sha256": "40843bac32b3f4589876bb1972511955ab25d1dcb079ce48e1500160416947e4",
+      "bytes": 81315,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/entry_submap_final.npz",
+      "sha256": "967e65a2753450c03327dd1cbf4914949a471000ac5af31c501d4c9eea7f4bc7",
+      "bytes": 44345,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/entry_submap_final.png",
+      "sha256": "fd35185609b6915f5ac493888572f0529725b49cd7ad8d6277ac9ee86dbc47d7",
+      "bytes": 104096,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/latest_saved.json",
+      "sha256": "b6e8c89f56816688f162dd319a941387b974df983c282c584874ea8d2adda08a",
+      "bytes": 78493,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/latest_saved.npz",
+      "sha256": "28c2ac5220879893b63cc309ee1394c0a603387deec4cdc27dc312fdc37c2e2c",
+      "bytes": 43461,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/entry_maps/latest_saved.png",
+      "sha256": "661f24dae92389cd21a6ff5c88bf744817b5f52a3e81a75111f2e8705264faaa",
+      "bytes": 104147,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/evaluation_summary.json",
+      "sha256": "9a6e184c623d2736171b4a2f59940a448eaf9d4980c3d5d69e3c1c2228c10e55",
+      "bytes": 792,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/exit_codes.json",
+      "sha256": "d57319cdc09601d248702a4a6a04f4405a2869518304e6dbf302dbdf026728c2",
+      "bytes": 219,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/full_docking_summary.json",
+      "sha256": "84146656f5b5853934c454dca72e577318131e3e744bd1a5b570834f4e3003e7",
+      "bytes": 24802,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/landmarks.json",
+      "sha256": "53cec6008dcdd072ebe7cd83fdd7e0323c288f93924f729903ed67c351d9c0b0",
+      "bytes": 13490,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/map_only.png",
+      "sha256": "9e5a4471b03ef8b9e2d5ea975d45909a86fbf472c096f85dddc725548b59cd09",
+      "bytes": 21111,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/accumulated_final.json",
+      "sha256": "a111c107d849524c560e114cd0a6869362012213b17abccec5b24d5ec910436f",
+      "bytes": 81316,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/accumulated_final.npz",
+      "sha256": "43e9fce70e2cc9b446f557f84e9f569e7ffc405379b6867619f712a949b9e0c9",
+      "bytes": 62497,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/accumulated_final.png",
+      "sha256": "03a64f9dcf67681648e78ba616958c1a1da30a8ec0aed2f97baa2c6356ff8b67",
+      "bytes": 123434,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/latest_saved.json",
+      "sha256": "ad33d4d55cc6586c65100ca180e74c788451338a2fafdba45b9ee144ae14fc88",
+      "bytes": 78493,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/latest_saved.npz",
+      "sha256": "f97083c5206ef2c7d7dbd6a59e0ee6b4ef1d37b77d87f928f3dc770e625e4b13",
+      "bytes": 61375,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/maps/latest_saved.png",
+      "sha256": "d321c617ec6036964aec675466bdd0c3c43cd90eea6376578eea42e490922603",
+      "bytes": 122594,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/runtime.json",
+      "sha256": "d5207cbbd8cbf1552e9382d07cad8a9575fb5b9a7d8413173d955e5dce7fcec7",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/selected_annotated.png",
+      "sha256": "103f3c45ea37d8427937945615f31f3ad70a249cf87607323a6392c41082508b",
+      "bytes": 219395,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_0_f2m_2000_goal7m/slam.yaml",
+      "sha256": "e9dee29c16c53aba59b88c6862227d16fab7e7802767a84a5a62e0bcbc7e2a83",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/comparison_setup.json",
+      "sha256": "8dbdd4de359634322323bc3ff11a717de629d2804dedd724ca1d9794c8c7b7f3",
+      "bytes": 900,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/controller_summary.json",
+      "sha256": "45e459e5c7a2b754ff696dfa6f92cd526fa90aca2b7a77535cd5890056ca1489",
+      "bytes": 17101,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/docking.json",
+      "sha256": "b6a05f423473429515d84e2f160a064cc081a37f830796481d391c8a5900c356",
+      "bytes": 5191,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/entry_submap_final.json",
+      "sha256": "3495035b334bd97f5403253104a580b7d4efab231f145b8579dd594123a251be",
+      "bytes": 77725,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/entry_submap_final.npz",
+      "sha256": "27b8eb6c0dac0e0715c38a847c956881cd4a3b0b154e5b38ea7cca940fda25d7",
+      "bytes": 42971,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/entry_submap_final.png",
+      "sha256": "f143d98f136178086af3f0ff7ec29ce553dbd1c70fadd8960b4c20d91e54eb53",
+      "bytes": 100651,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/latest_saved.json",
+      "sha256": "d69c729048b395e8ec9616b59d05eaeaa60edd90ccdd92c0a87d417931ea518f",
+      "bytes": 76509,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/latest_saved.npz",
+      "sha256": "8b9daa525e35b3f489c64a1f0917eba973147817db93c6bf408a77ab3fbeb5dc",
+      "bytes": 42748,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/entry_maps/latest_saved.png",
+      "sha256": "a2a6415b5c53862dad389960e187c0140a684742baf2545ad423383810cab5bf",
+      "bytes": 100386,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/full_docking_summary.json",
+      "sha256": "b6d1bc4836cf02b1b5309c0a2a6eb22b0740a4bf384e88fd534ef1b1d9d37d9d",
+      "bytes": 25093,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/landmarks.json",
+      "sha256": "4000c19cc6ce84ce352432203bc9497a04c86743463feff43f030e3490dcc332",
+      "bytes": 13665,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/accumulated_final.json",
+      "sha256": "1a601de239fbade0566dd3edc0fc4da07ad75b077424f2d7be95fe16c42ebecf",
+      "bytes": 77725,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/accumulated_final.npz",
+      "sha256": "7053dc4e3f26bacad5e7cd66c0ce6e55cdd783394db776e22d3bd789ceafc116",
+      "bytes": 62153,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/accumulated_final.png",
+      "sha256": "607738dc35a69ec9e2061e276bcb8ffd78f33b71da0dfe212b1ab7b7fdd749a1",
+      "bytes": 118772,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/latest_saved.json",
+      "sha256": "96c47dab239ecb6eb8df68a7a289fd298206e76a595a2ceb24f36a0efcb55367",
+      "bytes": 76509,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/latest_saved.npz",
+      "sha256": "faa1e82ed1fb8b5017ecac2f501f2fb58686b06380ba94de4affe5a5c38fba1a",
+      "bytes": 61937,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/maps/latest_saved.png",
+      "sha256": "87e915a6a1384c3e304a36233800fb7d4a482118ea6c16fb226ea689b3b24134",
+      "bytes": 118472,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/runtime.json",
+      "sha256": "be2dbd8565a96f5c00f433ca40e67d640f55f7baa7038a80add703fb19c3b17f",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/selected_annotated.png",
+      "sha256": "cb3f94e7a2fc511edfed7c442e22f47626fe5ccff99dac5605d38bd275b7cab2",
+      "bytes": 138683,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_2000/slam.yaml",
+      "sha256": "e9dee29c16c53aba59b88c6862227d16fab7e7802767a84a5a62e0bcbc7e2a83",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/comparison_setup.json",
+      "sha256": "fab12e2e2e002cf3c39a4317dd19fd5e8efaf2fc13ec883df14dc81bf7bfb060",
+      "bytes": 1053,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/controller_summary.json",
+      "sha256": "b032e445fcb9b52982d860135a03e63e4f12246b283f4439c266233365ee2f4d",
+      "bytes": 16986,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/docking.json",
+      "sha256": "b8377858f575a7365628575f0c4e0cb231f9e840ee6d8e7154e153e944d51a0b",
+      "bytes": 5250,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/entry_maps/latest_saved.json",
+      "sha256": "3b001c436cb0faff3813c1620068dca1c3b027282162f39ab2a241deac89827e",
+      "bytes": 80503,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/entry_maps/latest_saved.npz",
+      "sha256": "aa164dc81855f2f270ede3010528a5cffe5b4bd4b7cbeedfad0ff8be37f84a0e",
+      "bytes": 43715,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/entry_maps/latest_saved.png",
+      "sha256": "19a1b3a1632dc42c998b9a15fac00ee4fa1191f59cef5c647957c9dd39da2918",
+      "bytes": 103041,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/full_docking_summary.json",
+      "sha256": "5490422af205e2e3c11cfab760bf5aadf85b022a218ee90080dfbfc0252d581b",
+      "bytes": 24871,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/landmarks.json",
+      "sha256": "1636163c9f8c494ad8ea8e9c24eeef1127f69b25bdd607297fc24666656488cf",
+      "bytes": 13490,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/maps/latest_saved.json",
+      "sha256": "81adbddb4a2d0b931f75178b8dbcd27b83076af63ac858393d912abd57de67bf",
+      "bytes": 80502,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/maps/latest_saved.npz",
+      "sha256": "a93b15e76dbedc2503af096c48f76e00f8aa73e52f16529dca005f46c9272ea2",
+      "bytes": 64305,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/maps/latest_saved.png",
+      "sha256": "bc65e0a1040e7dd85e7cc8bba2aaeccb05a2c2ca0a99daa9c4dcbe9b7982c51b",
+      "bytes": 118732,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/runtime.json",
+      "sha256": "be2dbd8565a96f5c00f433ca40e67d640f55f7baa7038a80add703fb19c3b17f",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/selected_annotated.png",
+      "sha256": "e5c609f67b3be09628bb461223f7a354a01349736fcbf7185f75bcc2e67cc647",
+      "bytes": 215406,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_25_f2m_5000_goal7m/slam.yaml",
+      "sha256": "83376d890ce354d55982422aadf226fc357e29e717a39fa0c359e4c4d7965883",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/comparison_setup.json",
+      "sha256": "deea0093c101c7d5e2b66b32a7005cd8d6cdb5432b6a43480ba77df08193b1bd",
+      "bytes": 1053,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/controller_summary.json",
+      "sha256": "df25b646955ca501c2e9165efddf62a89444d624ac0a3ec4cdb49a61f1c56bf7",
+      "bytes": 17070,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/docking.json",
+      "sha256": "41379eab6b4c20987a1c4a3920ccfe23eed5c2036886f172e563850c4243d1bc",
+      "bytes": 5250,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/entry_maps/latest_saved.json",
+      "sha256": "8591ee9250d04471c110aa76dcc105c0e7f34dd37c50c0ad93ba2e4d91c6b536",
+      "bytes": 93457,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/entry_maps/latest_saved.npz",
+      "sha256": "b36e6c214fd3ef21165c46690d7279eb00be51c4a0934a2a77c9c94f0ad8d6f9",
+      "bytes": 41271,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/entry_maps/latest_saved.png",
+      "sha256": "305c9fe4d206730c5b9c2c1a4a714550d36e28b1ac11cc5000300acd8ea954b7",
+      "bytes": 103869,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/full_docking_summary.json",
+      "sha256": "8509a4f95bbc3eaea92c5fb81d152b1c2498b76808f87eac37f8df4a6b2abd3a",
+      "bytes": 23957,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/landmarks.json",
+      "sha256": "3645e0944ea2505cef98659b37ac46eb829ad162ae4dc3944845259831a3c1c7",
+      "bytes": 13520,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/maps/latest_saved.json",
+      "sha256": "405adc0e509c32ed00041f5b0e8a6de6f3143833ff50c3a38c2ca8b0c9e3e81c",
+      "bytes": 93456,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/maps/latest_saved.npz",
+      "sha256": "c68d6ad656f7c2e6c129d9466bc4ef88dd7bc247a05cbb21c7121e69d32243d0",
+      "bytes": 56564,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/maps/latest_saved.png",
+      "sha256": "eb2f5d302bf42d8eec011effcacd83bf2a223c37a8c988bbf162f0052e003b1c",
+      "bytes": 115889,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/runtime.json",
+      "sha256": "5e7689c507a0f7fa43b21f60c095fe043af91f8c5fae1e7640d4dd8a8bf19cc9",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/selected_annotated.png",
+      "sha256": "808cedd84906824d31d46c0fcaeb63ccac31e6bd4379fa4c76ada8e56b4d3653",
+      "bytes": 146141,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_2000_goal7m/slam.yaml",
+      "sha256": "e9dee29c16c53aba59b88c6862227d16fab7e7802767a84a5a62e0bcbc7e2a83",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/comparison_setup.json",
+      "sha256": "b9a44396018509e1814416958c9d23a383030d2b5884c25ad734dff64fac33a2",
+      "bytes": 1053,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/controller_summary.json",
+      "sha256": "831fddd993595489f982e8beb1128024b855af12a619e02f0fe818ae18635aa2",
+      "bytes": 17145,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/docking.json",
+      "sha256": "7a7b878fea9896b08ec58cf435d53fd119b72c58eb28ba2cd6f38c040758121e",
+      "bytes": 5250,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/entry_maps/latest_saved.json",
+      "sha256": "0fcbeb8d23a3be0e55d092ee4c5e47ca7a7d9ac0216257569e2809af39f679f5",
+      "bytes": 92655,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/entry_maps/latest_saved.npz",
+      "sha256": "01369d3fcf8756607cdf36c1f67bac831c437e8dd927b631fb3ccfc2d8ffff8f",
+      "bytes": 41332,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/entry_maps/latest_saved.png",
+      "sha256": "76711af722bc02de6ceecc9a1398402936f77d1c776263e485d7be42c6b8b68f",
+      "bytes": 105846,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/full_docking_summary.json",
+      "sha256": "266c13603580e545f5cb1e399c2f7ede4e50bfebb2d4f8bf00cabc20b2c24cd1",
+      "bytes": 24070,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/landmarks.json",
+      "sha256": "d9546ccfcf9da6fc15a7c442e8d12e5d71d655b4a3b558ef24a8a504fbd2daaf",
+      "bytes": 13571,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/maps/latest_saved.json",
+      "sha256": "e0e35ffe2f3cc5756981fedd1b0cbf34bab996387f63bd266d34babb70886365",
+      "bytes": 92654,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/maps/latest_saved.npz",
+      "sha256": "5f0c42bc0a328f4f2e7fd5ad80899f2ab795692afc5809f0e87ca928ee18047c",
+      "bytes": 57592,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/maps/latest_saved.png",
+      "sha256": "59894ca4e1b23d793575b4351c433e8ee7cfc91faa082d71b6831284188961bd",
+      "bytes": 120971,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/runtime.json",
+      "sha256": "5e7689c507a0f7fa43b21f60c095fe043af91f8c5fae1e7640d4dd8a8bf19cc9",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/selected_annotated.png",
+      "sha256": "45bb296067506c0564c667624ecdbc0e6089824117a2ba3e1a71a9291a019cf7",
+      "bytes": 156275,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_50_f2m_5000_goal7m/slam.yaml",
+      "sha256": "83376d890ce354d55982422aadf226fc357e29e717a39fa0c359e4c4d7965883",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/comparison_setup.json",
+      "sha256": "da8630dce88cb46c12b59fadf2e4e71564c6bf0638a9e4ecb416d10f98e4fb52",
+      "bytes": 1053,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/controller_summary.json",
+      "sha256": "92b750a5cc42533e4a9d81f03dc4353edd176dc8f8874fb4fa0141f4824f58dd",
+      "bytes": 10730,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/docking.json",
+      "sha256": "f49677f28d42f12c83f1828a3aecedf338c811e525e693df3e3628992c10d717",
+      "bytes": 5250,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/entry_maps/entry_submap_final.npz",
+      "sha256": "68ffe432755d72f0809041759f256ab44a5bac90ff4733bf2ab444370f7c240d",
+      "bytes": 38886,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/entry_maps/entry_submap_final.partial.txt",
+      "sha256": "711676bb846548d31a3c7d12435f79fbace115f6d02342df5b513f6e00513bba",
+      "bytes": 59104,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/evaluation_summary.json",
+      "sha256": "3ac27875cc53c8dbe180051a2d57f1a95c841782255d7adee302aaab40a82eb7",
+      "bytes": 788,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/full_docking_summary.json",
+      "sha256": "d3ef9686b9663a7660219323f1dd350fd922355ecf29f0312ddf4f801aa4992d",
+      "bytes": 11105,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/fusion.yaml",
+      "sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473",
+      "bytes": 1257,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/landmarks.json",
+      "sha256": "be0c6e563192d6cfd091ba4d0ad3aefb73a91562054063ae3b564ba98167dee7",
+      "bytes": 7366,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/maps/accumulated_final.npz",
+      "sha256": "226a00e8e42d3a027cc5403ae2b9b7b7b6a90e84dac3820452ef764c1bb3d8dc",
+      "bytes": 53596,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/maps/accumulated_final.partial.txt",
+      "sha256": "35326fad48b9cdc98d1761d72fdaf0bf0fcf468a0e0cbcc9a35475e85a5cf562",
+      "bytes": 59123,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/maps/accumulated_final.png",
+      "sha256": "0b5f72ef91ac3448f9b7c463fe49a8c1f843a2cddbbed10eff01e9f6eddc16f7",
+      "bytes": 134370,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/maps/latest_saved.npz",
+      "sha256": "cb028eedcc9aaff4bdf6a86482b56b4da1a672b7b0ed620b1d889a2acf6218cf",
+      "bytes": 53260,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/maps/latest_saved.png",
+      "sha256": "a1c8f987099a476dc1ef5cf36d9c98018905c9161849c310f046095dd960b5c7",
+      "bytes": 133236,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/runtime.json",
+      "sha256": "759e9381c11e4d7dab18bbe7e1b61f7680f63521962083ad384cf2e18b2cd95a",
+      "bytes": 1217,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/selected_annotated.png",
+      "sha256": "5fc3ba343d7a4325d079c4acb2725a38a485f9e90a253dbd45d3789a4b4e2582",
+      "bytes": 165260,
+      "symlink": false
+    },
+    {
+      "path": "results/waves_75_f2m_2000_goal7m/slam.yaml",
+      "sha256": "e9dee29c16c53aba59b88c6862227d16fab7e7802767a84a5a62e0bcbc7e2a83",
+      "bytes": 2223,
+      "symlink": false
+    },
+    {
+      "path": "run_demo.sh",
+      "sha256": "6416878734eb82c000dab1ab615ef9f24de11de246987c38402013a2a815525a",
+      "bytes": 1785,
+      "symlink": false
+    },
+    {
+      "path": "scripts/build.sh",
+      "sha256": "fd480b0c5852f213a3743238e439648454204452cb0262b44b4fe634a6a95704",
+      "bytes": 912,
+      "symlink": false
+    },
+    {
+      "path": "scripts/check_runtime.py",
+      "sha256": "f1e19d6db1e61ff82fe99a8893ca01ffa1649423f23eae1467002c69bd0a02ed",
+      "bytes": 844,
+      "symlink": false
+    },
+    {
+      "path": "scripts/environment.sh",
+      "sha256": "fc50792aed3afa810d7a34b44f52ebaf01536de175f9a3de34b5f3cba1005dbe",
+      "bytes": 1019,
+      "symlink": false
+    },
+    {
+      "path": "scripts/setup_dependencies.sh",
+      "sha256": "fc321caabd93c5041e1601218f30ca8d13b7672c753847f55e1099e1c2871fdc",
+      "bytes": 3442,
+      "symlink": false
+    },
+    {
+      "path": "scripts/test.sh",
+      "sha256": "b3441eb5877f9d8d4f752658f186967f74a2a3055394ba5dfb5bf9ba75f89d62",
+      "bytes": 550,
+      "symlink": false
+    },
+    {
+      "path": "src/vessel_dataset_simulator.cpp",
+      "sha256": "c884cf78c483e375c8985a94b8dcc0c0e3e67deed41d5e9be3a93c77fe098b44",
+      "bytes": 11176,
+      "symlink": false
+    },
+    {
+      "path": "src/vessel_semantic_features.cpp",
+      "sha256": "35004ffbbd30fe40dbfa7b753e41cf10fc4a9981fd4c98d15823ab9f346096ef",
+      "bytes": 5313,
+      "symlink": false
+    },
+    {
+      "path": "src/vessel_slam_simulator.cpp",
+      "sha256": "798eda483d095b90fd0cff0b9c34e2a8f69c3fe25388cff1a988ed55484873c4",
+      "bytes": 19660,
+      "symlink": false
+    },
+    {
+      "path": "src/vessel_timing_trace.hpp",
+      "sha256": "c6174f206504fdcc67ab40721c7c53a9469a8c333c5218903af1b88017663ba7",
+      "bytes": 2671,
+      "symlink": false
+    },
+    {
+      "path": "tests/semantic_feature_ros_conversion.cpp",
+      "sha256": "522911a78c924ad53201377e5bbc8e25ba939d7f529230b36bc45bf25920c1b5",
+      "bytes": 7399,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_graph_map.py",
+      "sha256": "9e085f6b5bb80e2e3ddf2c40b19989083001a2059a25a547896e6d2d7ff28172",
+      "bytes": 4858,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_semantic_features.py",
+      "sha256": "0795589bd8dfefdfbc6b4fa538f8e24860027ab353e978bfadf0f1a3a65ea0df",
+      "bytes": 12341,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_semantic_shutdown.py",
+      "sha256": "d403ca9855a714d12747d5b5cc2ec3263a6d29fa188c788ca18b361f53b030b5",
+      "bytes": 2743,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_static_feature_retention.py",
+      "sha256": "46d4db211ee91d2c41489259cfea992ce4bce7a4e743044aa34dfd21d3903227",
+      "bytes": 4703,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_vo_geometry.py",
+      "sha256": "5fb2dc3e44714fc5bd8de25b117d7d65fee35a150576d21580d2be8ce45e96d0",
+      "bytes": 2124,
+      "symlink": false
+    },
+    {
+      "path": "tests/test_vessel_wave_pose.py",
+      "sha256": "0a9e92129a92c16c50dc1face75d7d21c06ba85820747a15f317d5a3a7b147b1",
+      "bytes": 2201,
+      "symlink": false
+    },
+    {
+      "path": "tools/berth_path_demo.py",
+      "sha256": "27ef9fd46604b37b8eb91b2ba01a27fe341e01d4492312a3016eeffa625ed98d",
+      "bytes": 26354,
+      "symlink": false
+    },
+    {
+      "path": "tools/build_site_environment.py",
+      "sha256": "7336f240ce2509718fb96192d59ad635282b0f4f6f49912c77e3ea6a1cd006d4",
+      "bytes": 20322,
+      "symlink": false
+    },
+    {
+      "path": "tools/build_vessel_site.py",
+      "sha256": "32f99a6af880d5c8a6666f644c647e3e5cfda1e5cf190a51de1d196014dc5900",
+      "bytes": 9971,
+      "symlink": false
+    },
+    {
+      "path": "tools/check_vessel_drift_weighting.py",
+      "sha256": "c3d99bb16e34c1d6d575f858d6b61822b78587f9859025c5005f40cd3ee3841a",
+      "bytes": 9435,
+      "symlink": false
+    },
+    {
+      "path": "tools/continuous_mock_approach.py",
+      "sha256": "02cffd1fd72082724223723c7f3e0e9a708e7ba70dbcad8bdc322902c5e1f79a",
+      "bytes": 36666,
+      "symlink": false
+    },
+    {
+      "path": "tools/decoupled_stereo.py",
+      "sha256": "6c2bf608806fe2beec3843d1447f2c56a3e92ef032cb63138e3eec4319bdca6c",
+      "bytes": 9390,
+      "symlink": false
+    },
+    {
+      "path": "tools/evaluate_vessel_imu.py",
+      "sha256": "248142119909be69524e99fb111cfe35eb35d5cd848ec00ea6c554a3b9908a7d",
+      "bytes": 7965,
+      "symlink": false
+    },
+    {
+      "path": "tools/evaluate_vessel_slam.py",
+      "sha256": "8d8cfa2e960e345929518ffc477f63350cf16cf77742dfe05f62c01fd1612646",
+      "bytes": 10030,
+      "symlink": false
+    },
+    {
+      "path": "tools/evaluate_vessel_slam_qualification.py",
+      "sha256": "05574d9b153229cccb14fcff96927c08a390c67702ed5bd1a537bf1d2f0b23b5",
+      "bytes": 11279,
+      "symlink": false
+    },
+    {
+      "path": "tools/evaluate_vessel_slam_replay.py",
+      "sha256": "fe5ed42bc81747914ff2797b58c685076e929c1e5d65ab541e18a65ad70b8cba",
+      "bytes": 14167,
+      "symlink": false
+    },
+    {
+      "path": "tools/evaluate_vessel_vo_geometry.py",
+      "sha256": "6b4353baf0f0b05382551a0342e3bdec771eb2c3d1178e02e56ba308fd745050",
+      "bytes": 9752,
+      "symlink": false
+    },
+    {
+      "path": "tools/full_mock_docking_geometry.py",
+      "sha256": "bd239854ddd70334df24b6812ee2901825ba4068cca4e48add4bb25462c48eb9",
+      "bytes": 26912,
+      "symlink": false
+    },
+    {
+      "path": "tools/full_mock_slam_docking.py",
+      "sha256": "098c14073e75946bebacb4e5cc4a2c4f60bbb269eebbc1a327a9ee1b59a68180",
+      "bytes": 38334,
+      "symlink": false
+    },
+    {
+      "path": "tools/gps_imu_quay_approach.py",
+      "sha256": "4bcedf48cd1806aed54adc731c32141c0d3c7207c6d0d4504a76f5dc3fe9fd5f",
+      "bytes": 10129,
+      "symlink": false
+    },
+    {
+      "path": "tools/incremental_mock_mapping.py",
+      "sha256": "b7dcf50d80017447dc5a8df77ff43982a8c1c83274dac11253c822359e9975bc",
+      "bytes": 16703,
+      "symlink": false
+    },
+    {
+      "path": "tools/mapped_berth_geometry.py",
+      "sha256": "657bfb5f96d669c54e45b177125d4a2a58e010cd17da0cc4af29b5ae0a4df6f8",
+      "bytes": 25955,
+      "symlink": false
+    },
+    {
+      "path": "tools/mapped_curvature_control.py",
+      "sha256": "a9b054f87c453724d56c2ea8191ad66db0b0faad9dca78d3285566ce7b6fd771",
+      "bytes": 5382,
+      "symlink": false
+    },
+    {
+      "path": "tools/mapped_reverse_control.py",
+      "sha256": "61714007f6256c471e44c7c3284d295d12a4429b21990ea2249addb8ea156c1a",
+      "bytes": 2476,
+      "symlink": false
+    },
+    {
+      "path": "tools/mapped_reverse_planner.py",
+      "sha256": "cfc4ff61b2f07dbc90469faf87f7e44adcfe54f2171750922ca420bfa9a20c5e",
+      "bytes": 10339,
+      "symlink": false
+    },
+    {
+      "path": "tools/mapped_stereo_support.py",
+      "sha256": "498af045e732849e6a1dd1f1598fd49473281555715d3fece14c52d2468f281f",
+      "bytes": 1884,
+      "symlink": false
+    },
+    {
+      "path": "tools/mock_docking_maps.py",
+      "sha256": "0c4ac1b126e6107dab4c13bcd88837acf59e46310a4ae86eb6e24b0683dea35b",
+      "bytes": 7765,
+      "symlink": false
+    },
+    {
+      "path": "tools/mock_slam_provider.py",
+      "sha256": "433f9eb45cc9e8312e5aa9efa4f29a0f2201bf01f92bb13df669e5c473a38985",
+      "bytes": 8544,
+      "symlink": false
+    },
+    {
+      "path": "tools/post_pair_docking.py",
+      "sha256": "f85459acb5a436f6d7b7752e0bd4c2a63a1ea6df4ded569b0f8e47a4c434bf79",
+      "bytes": 14373,
+      "symlink": false
+    },
+    {
+      "path": "tools/post_pair_progress.py",
+      "sha256": "eb43cf9bce4b0b54cd98be45161d24fc56d23c849dff0ac93f62a47760bd5057",
+      "bytes": 7991,
+      "symlink": false
+    },
+    {
+      "path": "tools/restore_saved_map_pngs.py",
+      "sha256": "5077c43d1f96ccd32bdb80b01bac2a9931488740d40112f22ed5c4d31f2e8eed",
+      "bytes": 4940,
+      "symlink": false
+    },
+    {
+      "path": "tools/semantic_slam_docking.py",
+      "sha256": "561b53fd7228e75f9270c4bba2e988a36e234f418cc36a5d2feedae24e03dee1",
+      "bytes": 13765,
+      "symlink": false
+    },
+    {
+      "path": "tools/site_weather_effects.py",
+      "sha256": "06e0445b7c3190b8a235d18309ada5b1dd83cd65b5980a32fa6b076d232294a5",
+      "bytes": 6467,
+      "symlink": false
+    },
+    {
+      "path": "tools/site_weather_node.py",
+      "sha256": "18092d2a22dbc7997ce6bbe37d505925d21f94310035c6d1013decc79f872daa",
+      "bytes": 8445,
+      "symlink": false
+    },
+    {
+      "path": "tools/stage_timing.py",
+      "sha256": "4b35a18378023a7b26c71bab3e1c2807ca225325cab8e60d3afa903b7e791bbd",
+      "bytes": 1104,
+      "symlink": false
+    },
+    {
+      "path": "tools/stereo_adapter.py",
+      "sha256": "79525957db95c2be8cb85e6ec064afcc16ac1dbafbdf5e7a10401bdf38a4a907",
+      "bytes": 7741,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_berth_approach.py",
+      "sha256": "b8e353b77cd50e7db6d04e5771c8e272094a923a61635a461316987d9a659a0d",
+      "bytes": 82465,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_command_guard.py",
+      "sha256": "324ca467e60785f88fe2377fefc7cd4295dfd032dcfc59620426a52c350a88d0",
+      "bytes": 3645,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_dataset.py",
+      "sha256": "11edd836ae959c199e7f67858ffc6854b7ce2ed4806fe30ea7ab1eb846881193",
+      "bytes": 35576,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_graph_map.py",
+      "sha256": "0a52848def6727a3c5c2fd93cbce534d8841a97c9d3713e3e0b5f884ad366f68",
+      "bytes": 7437,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_known_map_trial.py",
+      "sha256": "8353a59d72faaad58499ccadb517916e8c2b87b1a70f1a3bd19167d17119fe7f",
+      "bytes": 8229,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_manual_control.py",
+      "sha256": "124eebe8f7bf5ffd104f219435aa76e1290fd0d58eacbdb322da4f5b6557991e",
+      "bytes": 2035,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_semantic_depth.py",
+      "sha256": "d62c222c95317d7544359f2b4a57de971d1a48829c921ffa26b95c0d78640e1c",
+      "bytes": 11968,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_semantic_features.py",
+      "sha256": "9ec468681588a998b581f23fba3e56f64c06d873e4e334d0b07c83aa3e77b3f8",
+      "bytes": 7462,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_slam_frames.py",
+      "sha256": "44b4b191ae1ab08319e3dcb4592c101e15a01889330a369cdced544cb0b6b935",
+      "bytes": 3828,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_slam_imu_stereo.py",
+      "sha256": "bb247431617d76d1553f88bb1a774323924076488bceca2095e5dbc3439f3159",
+      "bytes": 10536,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_slam_localisation.py",
+      "sha256": "5526f8444c975b78e1bceb9f5bbe04d0aebccccb21397a811ee656779bbd14e2",
+      "bytes": 2930,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_slam_semantic.py",
+      "sha256": "0e0bfe4c8d624284a4659310cc20264235b1609bd4786af8689a2942d2b9ebaa",
+      "bytes": 20865,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_static_feature_retention.py",
+      "sha256": "4c64553bf983ac2ac239c470b7aed7da80d7adc2113f690c3f483412b4218dc5",
+      "bytes": 8618,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_stereo_rate_audit.py",
+      "sha256": "c573ec1885c1a5e126ae4135a5fc186da4fd89c2881e2e6938f894cc7b3a8c41",
+      "bytes": 4447,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_temporal_depth.py",
+      "sha256": "a4316c4a6198a336cac426d1dd9e6b83d00e9c85289f3ba201d29f8a07038be3",
+      "bytes": 11648,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_terminal_docking.py",
+      "sha256": "a8b137784a8e77b883ab873925502673529c885cb89dde7bf403a46f4bb4b865",
+      "bytes": 14739,
+      "symlink": false
+    },
+    {
+      "path": "tools/vessel_wave_pose.py",
+      "sha256": "caf2abd0463af9113ee461bc21b3aff302e9cfb37bd60409c9caeb5dce2a5f8a",
+      "bytes": 3508,
+      "symlink": false
+    },
+    {
+      "path": "FILES.txt",
+      "sha256": "644a59768b0d05f114d3463522fa8efdd09492d2d22342f6a161b2850ac40156",
+      "bytes": 15087,
+      "symlink": false
+    }
+  ],
+  "upstream_assets_bundled": false,
+  "model_weights_bundled": false,
+  "instructor_environment_bundled": false
+}

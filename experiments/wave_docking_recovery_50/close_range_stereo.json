@@ -1,0 +1,6 @@
+{
+  "note": "Isolated candidate: use RTAB-Map's bounded epipolar block search instead of optical-flow sparse stereo. Native GFTT/ORB features, semantic masks, disparity/depth limits, PnP thresholds and MaxSize baseline are unchanged. Qualified on recorded-pair and synthetic near-wall inputs only; terminal live localisation remains unverified.",
+  "odometry_parameters": {
+    "Stereo/OpticalFlow": "false"
+  }
+}

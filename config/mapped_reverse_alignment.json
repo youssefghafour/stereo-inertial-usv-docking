@@ -1,0 +1,28 @@
+{
+  "known_static_reverse_region_assumed": true,
+  "no_dynamic_or_unknown_rear_obstacles_assumed": true,
+  "minimum_reverse_map_clearance_m": 0.25,
+  "maximum_reverse_distance_m": 2.0,
+  "maximum_reverse_speed_mps": 0.1,
+  "maximum_gear_changes": 2,
+  "maximum_path_length_m": 10.0,
+  "maximum_total_heading_change_rad": 3.141592653589793,
+  "forward_prefix_distances_m": [
+    0.0,
+    0.5
+  ],
+  "reverse_distances_m": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "reverse_distance_cost": 3.0,
+  "gear_change_cost": 4.0,
+  "clearance_cost": 0.1,
+  "heading_error_cost": 0.2,
+  "gear_stop_speed_mps": 0.05,
+  "gear_neutral_hold_s": 0.5,
+  "gear_stop_timeout_s": 5.0,
+  "cusp_position_tolerance_m": 0.05
+}

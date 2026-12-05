@@ -1,0 +1,14 @@
+{
+  "bbox_ema_alpha": 0.35,
+  "window_s": 1.5,
+  "minimum_observations": 3,
+  "perception_period_s": 0.4,
+  "movement_max_age_s": 1.8,
+  "motion_max_extrapolation_s": 0.6,
+  "motion_uncertainty_mps": 0.1,
+  "yaw_uncertainty_radps": 0.02,
+  "age_uncertainty_mps": 0.02,
+  "maximum_fused_uncertainty_m": 0.3,
+  "depth_wait_timeout_s": 3.0,
+  "recovery_results": 2
+}

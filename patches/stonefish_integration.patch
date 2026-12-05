@@ -1,0 +1,778 @@
+diff --git a/Library/include/core/SimulationManager.h b/Library/include/core/SimulationManager.h
+index 33bce3e..7a13ef1 100644
+--- a/Library/include/core/SimulationManager.h
++++ b/Library/include/core/SimulationManager.h
+@@ -533,7 +533,7 @@ namespace sf
+          */
+         std::string CreateLook(const std::string& name, Color color, float roughness, float metalness = 0.f, float reflectivity = 0.f, 
+                                const std::string& albedoTexturePath = "", const std::string& normalTexturePath = "", 
+-                               const std::string& temperatureTexturePath = "", const std::pair<float, float>& temperatureRange = std::make_pair(20.f, 20.f));
++                               const std::string& temperatureTexturePath = "", const std::pair<float, float>& temperatureRange = std::make_pair(20.f, 20.f), float alphaCutoff = -1.f);
+         
+     protected:
+         static void SolveICTickCallback(btDynamicsWorld* world, Scalar timeStep);
+diff --git a/Library/include/graphics/OpenGLContent.h b/Library/include/graphics/OpenGLContent.h
+index 42980fc..39e21c6 100644
+--- a/Library/include/graphics/OpenGLContent.h
++++ b/Library/include/graphics/OpenGLContent.h
+@@ -291,7 +291,7 @@ namespace sf
+          */
+         std::string CreatePhysicalLook(const std::string& name, glm::vec3 rgbColor, GLfloat roughness, GLfloat metalness = 0.f, 
+                                        GLfloat reflectivity = 0.f, const std::string& albedoTexturePath = "", const std::string& normalMapPath = "", 
+-                                       const std::string& temperatureMapPath = "", glm::vec2 temperatureRange = glm::vec2(20.f));
++                                       const std::string& temperatureMapPath = "", glm::vec2 temperatureRange = glm::vec2(20.f), GLfloat alphaCutoff = -1.f);
+         
+         //! A method to use a look.
+         /*!
+diff --git a/Library/include/graphics/OpenGLDataStructs.h b/Library/include/graphics/OpenGLDataStructs.h
+index 62c3eb1..0b02af5 100644
+--- a/Library/include/graphics/OpenGLDataStructs.h
++++ b/Library/include/graphics/OpenGLDataStructs.h
+@@ -496,6 +496,7 @@ namespace sf
+         Color color;
+         std::vector<GLfloat> params;
+         GLfloat reflectivity;
++        GLfloat alphaCutoff; // Negative disables the opt-in foliage cutout.
+         GLuint albedoTexture;
+         GLuint normalMap;
+         GLuint temperatureMap;
+@@ -506,6 +507,7 @@ namespace sf
+             name = "";
+             type = LookType::SIMPLE;
+             reflectivity = 0.f;
++            alphaCutoff = -1.f;
+             albedoTexture = 0;
+             normalMap = 0;
+             temperatureMap = 0;
+diff --git a/Library/include/graphics/OpenGLRealOcean.h b/Library/include/graphics/OpenGLRealOcean.h
+index 45e4e56..24bc9ad 100644
+--- a/Library/include/graphics/OpenGLRealOcean.h
++++ b/Library/include/graphics/OpenGLRealOcean.h
+@@ -118,7 +118,11 @@ namespace sf
+ 
+         GLuint vao;
+         GLuint oceanBuffers[2];
+-        GLuint fftPBO;
++        GLuint fftPBO[2];
++        GLsync fftFence[2];
++        unsigned int fftWriteIndex;
++        unsigned long fftSequence[2]{0,0}, fftSubmitted{0}, fftPublished{0};
++        double fftSubmittedTime[2]{0,0}, fftSimulationTime{0};
+         std::map<OpenGLView*, OceanQT> oceanTrees; 
+         SDL_mutex* hydroMutex;
+         GLfloat* fftData;
+diff --git a/Library/shaders/atmosphereApi.glsl b/Library/shaders/atmosphereApi.glsl
+index 1f774ce..fd1c779 100644
+--- a/Library/shaders/atmosphereApi.glsl
++++ b/Library/shaders/atmosphereApi.glsl
+@@ -27,7 +27,7 @@
+  * THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
+-#inject "atmosphere.glsl"
++#inject "atmosphereFunctions.glsl"
+ 
+ uniform sampler2D transmittance_texture;
+ uniform sampler3D scattering_texture;
+diff --git a/Library/shaders/flat.frag b/Library/shaders/flat.frag
+index 83944e1..5c7c35a 100644
+--- a/Library/shaders/flat.frag
++++ b/Library/shaders/flat.frag
+@@ -20,12 +20,16 @@
+ #version 330
+ 
+ in float logz;
++in vec2 texCoord;
++uniform sampler2D texAlbedo;
++uniform float alphaCutoff;
+ out vec4 fragColor;
+ 
+ uniform float FC;
+ 
+ void main()
+ {
++    if(alphaCutoff >= 0.0 && texture(texAlbedo, texCoord).a < alphaCutoff) discard;
+     //Logarithmic z-buffer correction
+ 	gl_FragDepth = log2(logz) * FC;
+ 	fragColor = vec4(1.0);
+diff --git a/Library/shaders/flat.vert b/Library/shaders/flat.vert
+index 3bab405..a31b04c 100644
+--- a/Library/shaders/flat.vert
++++ b/Library/shaders/flat.vert
+@@ -20,6 +20,8 @@
+ #version 330
+ 
+ layout(location = 0) in vec3 vertex;
++layout(location = 2) in vec2 uv;
++out vec2 texCoord;
+ out float logz;
+ 
+ uniform mat4 MVP;
+@@ -27,6 +29,7 @@ uniform float FC;
+ 
+ void main()
+ {
++	texCoord = uv;
+ 	gl_Position = MVP * vec4(vertex, 1.0);
+     gl_Position.z = log2(max(1e-6, 1.0 + gl_Position.w)) * 2.0 * FC - 1.0;
+     logz = 1.0 + gl_Position.w;
+diff --git a/Library/shaders/materialTUv.frag b/Library/shaders/materialTUv.frag
+index 072f000..7d5d428 100644
+--- a/Library/shaders/materialTUv.frag
++++ b/Library/shaders/materialTUv.frag
+@@ -34,6 +34,7 @@ uniform float FC;
+ uniform vec4 color;
+ uniform float reflectivity;
+ uniform sampler2D texAlbedo;
++uniform float alphaCutoff;
+ uniform sampler2D texNormal;
+ uniform sampler2D texTemperature;
+ uniform bool enableAlbedoTex;
+@@ -64,6 +65,7 @@ void main()
+ 	if(enableAlbedoTex)
+ 	{
+ 		vec4 texColor = texture(texAlbedo, texCoord);
++		if(alphaCutoff >= 0.0 && texColor.a < alphaCutoff) discard;
+ 		absorption = vec4(clamp(1.0 - mix(color.rgb, texColor.rgb, color.a), 1.0, 0.001), 1.0);
+ 	}
+ 	if(enableNormalTex)
+@@ -73,6 +75,7 @@ void main()
+ 		N = normalize(TBN * N);	
+ 	}
+ 	float temperature = temperatureRange.x;
++	if(alphaCutoff >= 0.0 && !gl_FrontFacing) N = -N;
+ 	if(enableTemperatureTex)
+ 	{
+ 		temperature = texture(texTemperature, texCoord).r;
+diff --git a/Library/shaders/materialUUv.frag b/Library/shaders/materialUUv.frag
+index 301ac05..8801065 100644
+--- a/Library/shaders/materialUUv.frag
++++ b/Library/shaders/materialUUv.frag
+@@ -35,6 +35,7 @@ uniform float FC;
+ uniform vec4 color;
+ uniform float reflectivity;
+ uniform sampler2D texAlbedo;
++uniform float alphaCutoff;
+ uniform sampler2D texNormal;
+ uniform bool enableAlbedoTex;
+ uniform bool enableNormalTex;
+@@ -83,6 +84,11 @@ void main()
+ 	if(enableAlbedoTex)
+ 	{
+ 		vec4 texColor = texture(texAlbedo, texCoord);
++		if(alphaCutoff >= 0.0)
++		{
++			if(texColor.a < alphaCutoff) discard;
++			texColor.a = 1.0;
++		}
+ 		albedo = vec4(mix(color.rgb, texColor.rgb, color.a), texColor.a);
+ 	}
+ 	if(enableNormalTex)
+@@ -93,6 +99,7 @@ void main()
+ 	}
+ 	
+ 	//1. Direct lighting + out-scattering
++	if(alphaCutoff >= 0.0 && !gl_FrontFacing) N = -N;
+ 	//Ambient
+ 	vec3 center = vec3(0.0, 0.0, planetRadiusInUnits);
+ 	vec3 posSky = vec3(P.xy/atmLengthUnitInMeters,-0.5/atmLengthUnitInMeters);
+diff --git a/Library/shaders/materialUv.frag b/Library/shaders/materialUv.frag
+index 4124d4d..e785cd4 100644
+--- a/Library/shaders/materialUv.frag
++++ b/Library/shaders/materialUv.frag
+@@ -35,6 +35,7 @@ uniform float FC;
+ uniform vec4 color;
+ uniform float reflectivity;
+ uniform sampler2D texAlbedo;
++uniform float alphaCutoff;
+ uniform sampler2D texNormal;
+ uniform bool enableAlbedoTex;
+ uniform bool enableNormalTex;
+@@ -64,6 +65,11 @@ void main()
+ 	if(enableAlbedoTex)
+ 	{
+ 		vec4 texColor = texture(texAlbedo, texCoord);
++		if(alphaCutoff >= 0.0)
++		{
++			if(texColor.a < alphaCutoff) discard;
++			texColor.a = 1.0; // Cutout fragments are opaque, not alpha blended.
++		}
+ 		albedo = vec4(mix(color.rgb, texColor.rgb, color.a), texColor.a);
+ 	}
+ 	if(enableNormalTex)
+@@ -74,6 +80,7 @@ void main()
+ 	}
+ 	
+ 	//1. Direct lighting
++	if(alphaCutoff >= 0.0 && !gl_FrontFacing) N = -N;
+ 	//Ambient
+ 	vec3 center = vec3(0.0, 0.0, planetRadiusInUnits);
+ 	vec3 posSky = vec3(P.xy/atmLengthUnitInMeters, clamp(P.z/atmLengthUnitInMeters, -100000.0/atmLengthUnitInMeters, -0.5/atmLengthUnitInMeters));
+diff --git a/Library/shaders/qt.comp b/Library/shaders/qt.comp
+index 58904b4..de7868a 100644
+--- a/Library/shaders/qt.comp
++++ b/Library/shaders/qt.comp
+@@ -23,6 +23,8 @@
+ 
+ #version 430
+ 
++#inject "oceanSurfaceFunctions.glsl"
++
+ layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+ 
+ uniform float sceneSize;
+diff --git a/Library/shaders/shadow.frag b/Library/shaders/shadow.frag
+index 745288c..dea911b 100644
+--- a/Library/shaders/shadow.frag
++++ b/Library/shaders/shadow.frag
+@@ -20,8 +20,12 @@
+ #version 330
+ 
+ out vec4 fragColor;
++in vec2 texCoord;
++uniform sampler2D texAlbedo;
++uniform float alphaCutoff;
+ 
+ void main()
+ {
++	if(alphaCutoff >= 0.0 && texture(texAlbedo, texCoord).a < alphaCutoff) discard;
+ 	fragColor = vec4(1.0);
+-}
+\ No newline at end of file
++}
+diff --git a/Library/shaders/shadow.vert b/Library/shaders/shadow.vert
+index dd71436..34471d3 100644
+--- a/Library/shaders/shadow.vert
++++ b/Library/shaders/shadow.vert
+@@ -20,9 +20,12 @@
+ #version 330
+ 
+ layout(location = 0) in vec3 vertex;
++layout(location = 2) in vec2 uv;
++out vec2 texCoord;
+ uniform mat4 MVP;
+ 
+ void main()
+ {
++	texCoord = uv;
+ 	gl_Position = MVP * vec4(vertex, 1.0);
+ }
+diff --git a/Library/src/actuators/SimpleThruster.cpp b/Library/src/actuators/SimpleThruster.cpp
+index be96ba4..3b319ae 100644
+--- a/Library/src/actuators/SimpleThruster.cpp
++++ b/Library/src/actuators/SimpleThruster.cpp
+@@ -41,6 +41,8 @@ SimpleThruster::SimpleThruster(std::string uniqueName, std::shared_ptr<SolidEnti
+     theta = Scalar(0);
+     thrust = Scalar(0);
+     torque = Scalar(0);
++    sThrust = Scalar(0);
++    sTorque = Scalar(0);
+     setThrustLimits(1, -1); // No limits
+     
+     propeller_ = propeller;
+diff --git a/Library/src/core/ScenarioParser.cpp b/Library/src/core/ScenarioParser.cpp
+index 780b84b..447b5d2 100644
+--- a/Library/src/core/ScenarioParser.cpp
++++ b/Library/src/core/ScenarioParser.cpp
+@@ -859,21 +859,30 @@ bool ScenarioParser::ParseLooks(XMLElement* element)
+             textureStr = GetFullPath(std::string(texture));
+         if(look->QueryStringAttribute("normal_map", &normalMap) == XML_SUCCESS)
+             normalMapStr = GetFullPath(std::string(normalMap));
++
++        float alphaCutoff = -1.f;
++        if(look->Attribute("alpha_cutoff") != nullptr &&
++           (look->QueryFloatAttribute("alpha_cutoff", &alphaCutoff) != XML_SUCCESS ||
++            !(alphaCutoff >= 0.f && alphaCutoff <= 1.f) || textureStr.empty()))
++        {
++            log.Print(MessageType::ERROR, "Look '%s': alpha_cutoff requires a texture and a finite value in [0, 1].", lookName.c_str());
++            return false;
++        }
+         
+         if(look->QueryAttribute("temperature", &tempRange.first) == XML_SUCCESS)
+         {
+             tempRange.second = tempRange.first;
+-            sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr, "", tempRange);
++            sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr, "", tempRange, alphaCutoff);
+         }
+         else if(look->QueryStringAttribute("temperature_map", &tempMap) == XML_SUCCESS
+                 && look->QueryAttribute("temperature_min", &tempRange.first) == XML_SUCCESS
+                 && look->QueryAttribute("temperature_max", &tempRange.second) == XML_SUCCESS)
+         {
+             tempMapStr = GetFullPath(std::string(tempMap));
+-            sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr, tempMapStr, tempRange);
++            sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr, tempMapStr, tempRange, alphaCutoff);
+         }
+         else
+-        sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr);
++        sm->CreateLook(lookName, color, roughness, metalness, reflectivity, textureStr, normalMapStr, "", std::make_pair(20.f, 20.f), alphaCutoff);
+         look = look->NextSiblingElement("look");
+     }
+     
+diff --git a/Library/src/core/SimulationManager.cpp b/Library/src/core/SimulationManager.cpp
+index 1e92cb0..9aa2021 100644
+--- a/Library/src/core/SimulationManager.cpp
++++ b/Library/src/core/SimulationManager.cpp
+@@ -38,6 +38,7 @@
+ #include <thread>
+ #include <typeinfo>
+ #include <algorithm>
++#include <fstream>
+ #include "core/FilteredCollisionDispatcher.h"
+ #include "core/GraphicalSimulationApp.h"
+ #include "core/NameManager.h"
+@@ -64,6 +65,7 @@
+ #include "joints/Joint.h"
+ #include "actuators/Actuator.h"
+ #include "actuators/Light.h"
++#include "actuators/SimpleThruster.h"
+ #include "actuators/SuctionCup.h"
+ #include "sensors/Sensor.h"
+ #include "comms/Comm.h"
+@@ -862,8 +864,8 @@ void SimulationManager::InitializeScenario()
+         if(view == nullptr)
+         {
+             GraphicalSimulationApp* gApp = (GraphicalSimulationApp*)SimulationApp::getApp();
+-            trackball = new OpenGLTrackball(glm::vec3(0.f,0.f,-1.f), 5.0, glm::vec3(0.f,0.f,-1.f), 0, 0, gApp->getWindowWidth(), gApp->getWindowHeight(), 90.f, glm::vec2(STD_NEAR_PLANE_DISTANCE, STD_FAR_PLANE_DISTANCE));
+-            trackball->Rotate(glm::quat(glm::eulerAngleYXZ(0.0, 0.0, 0.25)));
++            trackball = new OpenGLTrackball(glm::vec3(6.0f,-0.8f,0.5f), 9.0, glm::vec3(0.f,0.f,-1.f), 0, 0, gApp->getWindowWidth(), gApp->getWindowHeight(), 90.f, glm::vec2(STD_NEAR_PLANE_DISTANCE, STD_FAR_PLANE_DISTANCE));
++            trackball->Rotate(glm::quat(glm::eulerAngleYXZ(0.0, 0.0, -1.57079632679)));
+             ((GraphicalSimulationApp*)SimulationApp::getApp())->getGLPipeline()->getContent()->AddView(trackball);
+         }
+     }
+@@ -1233,11 +1235,11 @@ bool SimulationManager::SetMaterialsInteraction(const std::string& firstMaterial
+ }
+ 
+ std::string SimulationManager::CreateLook(const std::string& name, Color color, float roughness, float metalness, float reflectivity, 
+-    const std::string& albedoTexturePath, const std::string& normalTexturePath, const std::string& temperatureTexturePath, const std::pair<float, float>& temperatureRange)
++    const std::string& albedoTexturePath, const std::string& normalTexturePath, const std::string& temperatureTexturePath, const std::pair<float, float>& temperatureRange, float alphaCutoff)
+ {
+     if(SimulationApp::getApp()->hasGraphics())
+         return ((GraphicalSimulationApp*)SimulationApp::getApp())->getGLPipeline()->getContent()->CreatePhysicalLook(name, color.rgb, roughness, metalness, reflectivity, 
+-            albedoTexturePath, normalTexturePath, temperatureTexturePath, glm::vec2(temperatureRange.first, temperatureRange.second));
++            albedoTexturePath, normalTexturePath, temperatureTexturePath, glm::vec2(temperatureRange.first, temperatureRange.second), alphaCutoff);
+     else
+         return "";
+ }
+@@ -1651,6 +1653,19 @@ void SimulationManager::SimulationTickCallback(btDynamicsWorld* world, Scalar ti
+             threads->waitAll();
+ 
+         simManager->perfMon.HydrodynamicsFinished();
++        // Optional fixed-location probe reads the SAME CPU wave field used for
++        // buoyancy, while its existing hydrodynamics mutex is still held.
++        static FILE* waveTrace=[](){ const char* p=std::getenv("SELENE_WAVE_TRACE"); return p ? std::fopen(p,"w") : nullptr; }();
++        static double lastWaveProbe=-1;
++        if(recompute && waveTrace && simManager->simulationTime-lastWaveProbe>=.05) {
++            lastWaveProbe=simManager->simulationTime;
++            double wall=std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++            std::fprintf(waveTrace,"%.9f,%.9f,%.9f,%.9f,%.9f,%.9f\n",wall,lastWaveProbe,
++                -double(simManager->ocean->GetDepth(Vector3(8,-8,0))),
++                -double(simManager->ocean->GetDepth(Vector3(8.5,-8,0))),
++                -double(simManager->ocean->GetDepth(Vector3(7.5,-8,0))),
++                -double(simManager->ocean->GetDepth(Vector3(8,-8.5,0))));
++        }
+         if(recompute) SDL_UnlockMutex(simManager->simHydroMutex);
+     }
+ }
+@@ -1659,6 +1674,19 @@ void SimulationManager::SimulationTickCallback(btDynamicsWorld* world, Scalar ti
+ void SimulationManager::SimulationPostTickCallback(btDynamicsWorld *world, Scalar timeStep)
+ {
+     SimulationManager* simManager = (SimulationManager*)world->getWorldUserInfo();
++    // Bounded startup/instability trace for DockBoat diagnostics. Disabled after 64 samples.
++    static unsigned int traceSamples = 0; static bool traceStopped = false;
++    if(traceSamples < 64 || traceStopped) {
++        std::ofstream f("/tmp/stonefish-instability.log", std::ios::app);
++        for(size_t ti=0; ti<simManager->actuators.size(); ++ti) {
++            if(auto* st=dynamic_cast<SimpleThruster*>(simManager->actuators[ti]))
++                f << "t=" << simManager->simulationTime << " actuator=" << st->getName() << " setpoint=" << st->getThrustSetpoint() << " thrust=" << st->getThrust() << "\n";
++        }
++        for(size_t ei=0; ei<simManager->entities.size(); ++ei) if(simManager->entities[ei]->getName()=="DockBoat") {
++            auto* mv=dynamic_cast<MovingEntity*>(simManager->entities[ei]); if(mv) { Vector3 p=mv->getOTransform().getOrigin(); Vector3 v=mv->getLinearVelocity(); f << "t=" << simManager->simulationTime << " pose=" << p.x() << "," << p.y() << "," << p.z() << " vel=" << v.x() << "," << v.y() << "," << v.z() << "\n"; if(!traceStopped && (p.length()>100.0 || v.length()>100.0)) { f << "ABNORMAL_STOP\n"; traceStopped=true; simManager->StopSimulation(); } }
++        }
++        ++traceSamples;
++    }
+     
+     //Update motion data
+     for(size_t i = 0; i < simManager->entities.size(); ++i)
+diff --git a/Library/src/graphics/GLSLShader.cpp b/Library/src/graphics/GLSLShader.cpp
+index 890d3f1..82be801 100644
+--- a/Library/src/graphics/GLSLShader.cpp
++++ b/Library/src/graphics/GLSLShader.cpp
+@@ -552,11 +552,11 @@ GLuint GLSLShader::CreateProgram(const std::vector<GLuint>& compiledShaders, uns
+ {
+     GLint programLinked = 0;
+     GLuint program = glCreateProgram();
+-    
+     for(unsigned int i=0; i<compiledShaders.size(); ++i)
+         if(compiledShaders[i] > 0)
++        {
+             glAttachShader(program, compiledShaders[i]);
+-    
++        }
+     glLinkProgram(program);
+ #ifdef DEBUG
+     GLint infoLogLength = 0;
+@@ -568,6 +568,7 @@ GLuint GLSLShader::CreateProgram(const std::vector<GLuint>& compiledShaders, uns
+         cWarning("Program link log: %s", &infoLog[0]);
+     }
+ #endif
++
+     glGetProgramiv(program, GL_LINK_STATUS, &programLinked);
+     
+     for(unsigned int i=0; i<compiledShaders.size(); ++i)
+diff --git a/Library/src/graphics/OpenGLAtmosphere.cpp b/Library/src/graphics/OpenGLAtmosphere.cpp
+index e036055..91eb597 100644
+--- a/Library/src/graphics/OpenGLAtmosphere.cpp
++++ b/Library/src/graphics/OpenGLAtmosphere.cpp
+@@ -642,7 +642,7 @@ void OpenGLAtmosphere::ShowSunShadowmaps(GLfloat x, GLfloat y, GLfloat scale)
+ void OpenGLAtmosphere::Init()
+ {
+     GLint compiled;
+-    atmosphereAPI = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "atmosphereApi.glsl", "", &compiled);
++    atmosphereAPI = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "atmosphereApi.glsl", "#version 430\n", &compiled);
+ }
+ 
+ GLuint OpenGLAtmosphere::getAtmosphereAPI()
+diff --git a/Library/src/graphics/OpenGLContent.cpp b/Library/src/graphics/OpenGLContent.cpp
+index 3c9eaa3..9236228 100644
+--- a/Library/src/graphics/OpenGLContent.cpp
++++ b/Library/src/graphics/OpenGLContent.cpp
+@@ -230,9 +230,13 @@ OpenGLContent::OpenGLContent()
+     basicShaders["flat"] = new GLSLShader("flat.frag", "flat.vert");
+     basicShaders["flat"]->AddUniform("MVP", ParameterType::MAT4);
+     basicShaders["flat"]->AddUniform("FC", ParameterType::FLOAT);
++    basicShaders["flat"]->AddUniform("alphaCutoff", ParameterType::FLOAT);
++    basicShaders["flat"]->AddUniform("texAlbedo", ParameterType::INT);
+ 
+     basicShaders["shadow"] = new GLSLShader("shadow.frag", "shadow.vert");
+     basicShaders["shadow"]->AddUniform("MVP", ParameterType::MAT4);
++    basicShaders["shadow"]->AddUniform("alphaCutoff", ParameterType::FLOAT);
++    basicShaders["shadow"]->AddUniform("texAlbedo", ParameterType::INT);
+     
+     //-----MATERIALS-----
+     std::vector<std::string> shadingAlgorithms;
+@@ -427,7 +431,9 @@ OpenGLContent::OpenGLContent()
+         })
+         {
+             auto& shader = ms.shaders[s];
++            shader->AddUniform("alphaCutoff", ParameterType::FLOAT);
+             shader->Use();
++            shader->SetUniform("alphaCutoff", -1.f);
+             shader->SetUniform("texAlbedo", TEX_MAT_ALBEDO);
+             shader->SetUniform("texNormal", TEX_MAT_NORMAL);
+             glUseProgram(0);
+@@ -851,6 +857,25 @@ void OpenGLContent::DrawObject(int objectId, int lookId, const glm::mat4& M)
+ {
+     if(objectId < 0 || objectId >= (int)objects.size())
+         return;
++
++    const Look* look = lookId >= 0 ? &getLook(lookId) : nullptr;
++    const bool cutout = look && look->alphaCutoff >= 0.f && look->albedoTexture > 0
++                        && objects[objectId].texturable;
++    // Teacher cards are two-sided in Blender. Restore the caller's culling state.
++    const bool restoreCull = cutout && glIsEnabled(GL_CULL_FACE);
++    if(restoreCull) glDisable(GL_CULL_FACE);
++    if(mode == DrawingMode::SHADOW || mode == DrawingMode::FLAT)
++    {
++        GLSLShader* shader = basicShaders[mode == DrawingMode::SHADOW ? "shadow" : "flat"];
++        shader->Use();
++        shader->SetUniform("alphaCutoff", cutout ? look->alphaCutoff : -1.f);
++        shader->SetUniform("texAlbedo", TEX_MAT_ALBEDO);
++        if(cutout)
++        {
++            OpenGLState::BindTexture(TEX_MAT_ALBEDO, GL_TEXTURE_2D, look->albedoTexture);
++            currentLookName.clear(); // A subsequent color pass must rebind its material.
++        }
++    }
+     
+     switch(mode)
+     {
+@@ -887,6 +912,7 @@ void OpenGLContent::DrawObject(int objectId, int lookId, const glm::mat4& M)
+     OpenGLState::BindVertexArray(objects[objectId].vao);
+     glDrawElements(GL_TRIANGLES, sizeof(Face) * objects[objectId].faceCount, GL_UNSIGNED_INT, 0);
+     OpenGLState::BindVertexArray(0);
++    if(restoreCull) glEnable(GL_CULL_FACE);
+ }
+ 
+ void OpenGLContent::DrawLightSource(unsigned int lightId)
+@@ -1091,6 +1117,7 @@ void OpenGLContent::UseLook(const Look& look, bool texturable, const glm::mat4&
+ 
+         if(texturable)
+         {
++            shader->SetUniform("alphaCutoff", look.alphaCutoff);
+             if(look.albedoTexture > 0)
+             {
+                 shader->SetUniform("enableAlbedoTex", true);
+@@ -1354,16 +1381,29 @@ std::string OpenGLContent::CreateSimpleLook(const std::string& name, glm::vec3 r
+ 
+ std::string OpenGLContent::CreatePhysicalLook(const std::string& name, glm::vec3 rgbColor, GLfloat roughness, GLfloat metalness, 
+                                               GLfloat reflectivity, const std::string& albedoTexturePath, const std::string& normalMapPath, 
+-                                              const std::string& temperatureMapPath, glm::vec2 temperatureRange)
++                                              const std::string& temperatureMapPath, glm::vec2 temperatureRange, GLfloat alphaCutoff)
+ {
+     Look look;
+     look.name = lookNameManager.AddName(name);
+     look.type = LookType::PHYSICAL;
+     look.color.rgb = rgbColor;
+     look.reflectivity = reflectivity;
++    look.alphaCutoff = alphaCutoff;
+     look.params.push_back(roughness);
+     look.params.push_back(metalness);
+-    if(albedoTexturePath != "") look.albedoTexture = LoadTexture(albedoTexturePath, true, false, maxAnisotropy);
++    if(albedoTexturePath != "")
++    {
++        look.albedoTexture = LoadTexture(albedoTexturePath, true, alphaCutoff >= 0.f, maxAnisotropy);
++        if(alphaCutoff >= 0.f && look.albedoTexture > 0)
++        {
++            OpenGLState::BindTexture(TEX_BASE, GL_TEXTURE_2D, look.albedoTexture);
++            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
++            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
++            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
++            OpenGLState::UnbindTexture(TEX_BASE);
++            cInfo("RGBA alpha cutout enabled for look '%s' at %.3f", name.c_str(), alphaCutoff);
++        }
++    }
+     if(normalMapPath != "") look.normalMap = LoadTexture(normalMapPath, false);
+     if(temperatureMapPath != "") look.temperatureMap = LoadTexture(temperatureMapPath, false);
+     look.temperatureRange = temperatureRange;
+diff --git a/Library/src/graphics/OpenGLDepthCamera.cpp b/Library/src/graphics/OpenGLDepthCamera.cpp
+index 8716424..2b14cdf 100644
+--- a/Library/src/graphics/OpenGLDepthCamera.cpp
++++ b/Library/src/graphics/OpenGLDepthCamera.cpp
+@@ -258,7 +258,7 @@ void OpenGLDepthCamera::ComputeOutput(std::vector<Renderable>& objects)
+     {
+         if(objects[h].type != RenderableType::SOLID)
+             continue;
+-        content->DrawObject(objects[h].objectId, -1, objects[h].model);
++        content->DrawObject(objects[h].objectId, objects[h].lookId, objects[h].model);
+     }
+     glEnable(GL_DEPTH_CLAMP);
+     OpenGLState::BindFramebuffer(0);
+diff --git a/Library/src/graphics/OpenGLFlatOcean.cpp b/Library/src/graphics/OpenGLFlatOcean.cpp
+index df505b5..d975c71 100644
+--- a/Library/src/graphics/OpenGLFlatOcean.cpp
++++ b/Library/src/graphics/OpenGLFlatOcean.cpp
+@@ -46,6 +46,10 @@ OpenGLFlatOcean::OpenGLFlatOcean(GLfloat size) : OpenGLOcean(200000.f)
+ 	std::vector<GLuint> precompiled;
+     precompiled.push_back(OpenGLAtmosphere::getAtmosphereAPI());
+     precompiled.push_back(pcssFragment);
++    // lighting.frag declares ShadingModel even when only SunShadow is used.
++    // Resolve it explicitly for drivers that retain unused lighting functions.
++    GLuint shadingFragment = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "blinnPhong.frag", "", &compiled);
++    precompiled.push_back(shadingFragment);
+ 
+     //Surface rendering
+     std::vector<GLSLSource> sources;
+@@ -109,7 +113,7 @@ OpenGLFlatOcean::OpenGLFlatOcean(GLfloat size) : OpenGLOcean(200000.f)
+     
+     //Backsurface rendering
+ 	GLuint oceanOpticsFragment = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "oceanOptics.frag", "", &compiled);
+-    precompiled.pop_back();
++    precompiled.resize(1); // Backsurface needs atmosphere and optics, not lighting.
+     precompiled.push_back(oceanOpticsFragment);
+ 
+     sources.pop_back();
+@@ -132,6 +136,8 @@ OpenGLFlatOcean::OpenGLFlatOcean(GLfloat size) : OpenGLOcean(200000.f)
+     oceanShaders["backsurface"]->BindUniformBlock("SunSky", UBO_SUNSKY);
+     oceanShaders["backsurface"]->BindUniformBlock("Lights", UBO_LIGHTS);
+     glDeleteShader(oceanOpticsFragment);
++    glDeleteShader(shadingFragment);
++    glDeleteShader(pcssFragment);
+ 
+     oceanShaders["backsurface"]->Use();
+     oceanShaders["backsurface"]->SetUniform("transmittance_texture", TEX_ATM_TRANSMITTANCE);
+diff --git a/Library/src/graphics/OpenGLRealOcean.cpp b/Library/src/graphics/OpenGLRealOcean.cpp
+index d9a0682..fb352df 100644
+--- a/Library/src/graphics/OpenGLRealOcean.cpp
++++ b/Library/src/graphics/OpenGLRealOcean.cpp
+@@ -1,3 +1,6 @@
++#include <chrono>
++#include <cstdlib>
++#include <pthread.h>
+ /*    
+     This file is a part of Stonefish.
+ 
+@@ -41,7 +44,13 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+ {
+     hydroMutex = hydrodynamics;
+     params.wind = state*5.f + 2.f;
+-    params.A = 1.f;
++    // Environment-only amplitude scaling. Spectrum power scales with amplitude
++    // squared; graphics and buoyancy consume the same resulting FFT surface.
++    const char* amplitudeText=std::getenv("SF_WAVE_AMPLITUDE_SCALE");
++    const float amplitude=amplitudeText ? std::stof(amplitudeText) : 1.f;
++    if(!std::isfinite(amplitude) || amplitude<=0 || amplitude>4)
++        throw std::invalid_argument("SF_WAVE_AMPLITUDE_SCALE must be in (0,4]");
++    params.A = amplitude*amplitude;
+     params.omega = 5.f*expf(-state) + 0.2f;
+     GLint layers = 4;    
+     qtGridTessFactor = 8; // Patch tessellation [2, 256]
+@@ -52,7 +61,6 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+     //Loading shaders
+     std::vector<GLSLSource> sources;
+     sources.push_back(GLSLSource(GL_COMPUTE_SHADER, "qt.comp"));
+-    sources.push_back(GLSLSource(GL_COMPUTE_SHADER, "oceanSurface.glsl"));
+     oceanShaders["lod"] = new GLSLShader(sources);
+     oceanShaders["lod"]->AddUniform("sceneSize", ParameterType::FLOAT);
+ 	oceanShaders["lod"]->BindUniformBlock("View", UBO_VIEW);
+@@ -72,16 +80,16 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+     sources.clear();
+     GLint compiled;
+     GLuint pcssFragment = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "lighting.frag", "", &compiled);
++    GLuint shadingFragment = GLSLShader::LoadShader(GL_FRAGMENT_SHADER, "blinnPhong.frag", "", &compiled);
+     std::vector<GLuint> precompiled;
+     precompiled.push_back(OpenGLAtmosphere::getAtmosphereAPI());
+     precompiled.push_back(pcssFragment);
++    precompiled.push_back(shadingFragment);
+ 
+     //Surface rendering
+     sources.push_back(GLSLSource(GL_VERTEX_SHADER, "qt.vert"));
+     sources.push_back(GLSLSource(GL_TESS_CONTROL_SHADER, "qt.tesc"));
+-    sources.push_back(GLSLSource(GL_TESS_CONTROL_SHADER, "oceanSurface.glsl"));
+     sources.push_back(GLSLSource(GL_TESS_EVALUATION_SHADER, "qt.tese"));
+-    sources.push_back(GLSLSource(GL_TESS_EVALUATION_SHADER, "oceanSurface.glsl"));
+     sources.push_back(GLSLSource(GL_FRAGMENT_SHADER, "oceanSurface.frag"));
+     oceanShaders["surface"] = new GLSLShader(sources, precompiled);
+     oceanShaders["surface"]->AddUniform("u_scene_size", ParameterType::FLOAT);
+@@ -144,7 +152,6 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+     OpenGLState::UseProgram(0);    
+ 
+     //Back surface rendering
+-    precompiled.pop_back();
+     sources.pop_back();
+     sources.push_back(GLSLSource(GL_FRAGMENT_SHADER, "oceanBacksurface.frag"));
+     sources.push_back(GLSLSource(GL_FRAGMENT_SHADER, "oceanOptics.frag"));
+@@ -192,9 +199,9 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+     fftData = new GLfloat[fftDataSize];
+     memset(fftData, 0, sizeof(GLfloat) * fftDataSize);
+     
+-    glGenBuffers(1, &fftPBO);
+-    glBindBuffer(GL_PIXEL_PACK_BUFFER, fftPBO);
+-    glBufferData(GL_PIXEL_PACK_BUFFER, params.fftSize * params.fftSize * 4 * layers * sizeof(GLfloat), fftData, GL_STREAM_READ);
++    fftFence[0] = fftFence[1] = nullptr; fftWriteIndex = 0;
++    glGenBuffers(2, fftPBO);
++    for(int i=0;i<2;i++){ glBindBuffer(GL_PIXEL_PACK_BUFFER, fftPBO[i]); glBufferData(GL_PIXEL_PACK_BUFFER, params.fftSize * params.fftSize * 4 * layers * sizeof(GLfloat), nullptr, GL_STREAM_READ); }
+     glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+ 
+     //Quad tree buffers
+@@ -254,7 +261,7 @@ OpenGLRealOcean::OpenGLRealOcean(GLfloat size, GLfloat state, SDL_mutex* hydrody
+ OpenGLRealOcean::~OpenGLRealOcean()
+ {
+     glDeleteBuffers(2, oceanBuffers);
+-    glDeleteBuffers(1, &fftPBO);
++    glDeleteBuffers(2, fftPBO); for(int i=0;i<2;i++) if(fftFence[i]) glDeleteSync(fftFence[i]);
+ 	glDeleteVertexArrays(1, &vao);
+     for(std::map<OpenGLView*, OceanQT>::iterator it=oceanTrees.begin(); it!=oceanTrees.end(); ++it)
+     {
+@@ -324,35 +331,65 @@ GLfloat OpenGLRealOcean::ComputeWaveHeight(GLfloat x, GLfloat y)
+     GLfloat z = 0.f;
+     z -= ComputeInterpolatedWaveData(x/params.gridSizes.x, y/params.gridSizes.x, 0);
+     z -= ComputeInterpolatedWaveData(x/params.gridSizes.y, y/params.gridSizes.y, 1);
+-    //The components below have low importance and were excluded to lower the computational cost
+-    //z -= ComputeInterpolatedWaveData(x/params.gridSizes.z, y/params.gridSizes.z, 2);
+-    //z -= ComputeInterpolatedWaveData(x/params.gridSizes.w, y/params.gridSizes.w, 3);
++    //The default preserves Stonefish's R/G approximation. Opt-in mode uses
++    //the same four layer-0 channels and grid scales as oceanSurface.glsl.
++    static const bool allComponents = std::getenv("SF_WAVE_ALL_COMPONENTS") && std::string(std::getenv("SF_WAVE_ALL_COMPONENTS")) != "0";
++    if(allComponents) {
++        z -= ComputeInterpolatedWaveData(x/params.gridSizes.z, y/params.gridSizes.z, 2);
++        z -= ComputeInterpolatedWaveData(x/params.gridSizes.w, y/params.gridSizes.w, 3);
++    }
+     return z;
+ }
+ 
+ void OpenGLRealOcean::Simulate(GLfloat dt)
+ {
+-    if(SDL_TryLockMutex(hydroMutex) == 0)
+-    {
+-        glBindBuffer(GL_PIXEL_PACK_BUFFER, fftPBO);
+-        GLfloat* src = (GLfloat*)glMapBuffer(GL_PIXEL_PACK_BUFFER, GL_READ_ONLY);
+-        if(src)
+-        {
+-            memcpy(fftData, src, params.fftSize * params.fftSize * 4 * 4 * sizeof(GLfloat));
+-            glUnmapBuffer(GL_PIXEL_PACK_BUFFER); //Release pointer to the mapped buffer
++    OpenGLOcean::Simulate(dt);
++    fftSimulationTime += dt;
++    static const bool enabled=std::getenv("SF_WAVE_ASYNC") && std::string(std::getenv("SF_WAVE_ASYNC"))!="0";
++    static const bool oneShot=std::getenv("SF_WAVE_ONE_SHOT") && std::string(std::getenv("SF_WAVE_ONE_SHOT"))!="0";
++    static FILE* trace=[](){ const char* p=std::getenv("SELENE_WAVE_READBACK_TRACE"); return p?std::fopen(p,"w"):nullptr; }();
++    if(!enabled) return;
++    const size_t bytes=params.fftSize*params.fftSize*4*4*sizeof(GLfloat);
++    bool ready[2]{false,false};
++    int newest=-1;
++    // Poll BOTH slots even if the next write slot is still in flight. The old
++    // alternating-only poll could strand that fence permanently and freeze
++    // the CPU surface while the rendered sea continued to animate.
++    for(unsigned i=0;i<2;++i) if(fftFence[i]) {
++        const GLenum status=glClientWaitSync(fftFence[i],0,0);
++        ready[i]=status==GL_ALREADY_SIGNALED || status==GL_CONDITION_SATISFIED;
++        if(ready[i] && (newest<0 || fftSequence[i]>fftSequence[newest])) newest=i;
++    }
++    if(newest>=0 && fftSequence[newest]>fftPublished) {
++        glBindBuffer(GL_PIXEL_PACK_BUFFER,fftPBO[newest]);
++        const auto* src=static_cast<const GLfloat*>(glMapBufferRange(GL_PIXEL_PACK_BUFFER,0,bytes,GL_MAP_READ_BIT));
++        if(src) {
++            SDL_LockMutex(hydroMutex);
++            memcpy(fftData,src,bytes);
++            SDL_UnlockMutex(hydroMutex);
++            glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
++            fftPublished=fftSequence[newest];
++            if(trace) {
++                const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++                std::fprintf(trace,"%.9f,%.9f,%lu,%.9f\n",wall,fftSimulationTime,fftPublished,fftSimulationTime-fftSubmittedTime[newest]);
++            }
+         }
+-        glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+-        SDL_UnlockMutex(hydroMutex);
++        glBindBuffer(GL_PIXEL_PACK_BUFFER,0);
+     }
+-
+-    OpenGLOcean::Simulate(dt);
+-
+-    //Copy wave data to RAM for hydrodynamic computations
+-    OpenGLState::BindTexture(TEX_POSTPROCESS1, GL_TEXTURE_2D_ARRAY, oceanTextures[3]);
+-    glBindBuffer(GL_PIXEL_PACK_BUFFER, fftPBO);
+-    glGetTexImage(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA, GL_FLOAT, NULL);
+-    glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
++    for(unsigned i=0;i<2;++i) if(ready[i]) {glDeleteSync(fftFence[i]);fftFence[i]=nullptr;}
++    if(oneShot && fftSubmitted>0) return;
++    if(fftFence[fftWriteIndex]) fftWriteIndex^=1U;
++    if(fftFence[fftWriteIndex]) return; // Both busy: retain last valid surface; poll again next frame.
++    OpenGLState::BindTexture(TEX_POSTPROCESS1,GL_TEXTURE_2D_ARRAY,oceanTextures[3]);
++    glBindBuffer(GL_PIXEL_PACK_BUFFER,fftPBO[fftWriteIndex]);
++    glGetTexImage(GL_TEXTURE_2D_ARRAY,0,GL_RGBA,GL_FLOAT,nullptr);
++    fftFence[fftWriteIndex]=glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE,0);
++    fftSequence[fftWriteIndex]=++fftSubmitted;
++    fftSubmittedTime[fftWriteIndex]=fftSimulationTime;
++    glFlush();
++    glBindBuffer(GL_PIXEL_PACK_BUFFER,0);
+     OpenGLState::UnbindTexture(TEX_POSTPROCESS1);
++    fftWriteIndex^=1U;
+ }
+ 
+ void OpenGLRealOcean::ResetSurface(OpenGLView* view)
+diff --git a/Library/shaders/qt.tesc b/Library/shaders/qt.tesc
+index ef62c62..31a3ef8 100644
+--- a/Library/shaders/qt.tesc
++++ b/Library/shaders/qt.tesc
+@@ -23,6 +23,8 @@
+ 
+ #version 430
+ 
++#inject "oceanSurfaceFunctions.glsl"
++
+ layout(vertices = 4) out;
+ 
+ uniform vec3 eyePos;
+diff --git a/Library/shaders/qt.tese b/Library/shaders/qt.tese
+index 0c0c180..a195efc 100644
+--- a/Library/shaders/qt.tese
++++ b/Library/shaders/qt.tese
+@@ -19,6 +19,8 @@
+ 
+ #version 430
+ 
++#inject "oceanSurfaceFunctions.glsl"
++
+ layout(quads, equal_spacing, ccw) in;
+ 
+ uniform mat4 MVP;

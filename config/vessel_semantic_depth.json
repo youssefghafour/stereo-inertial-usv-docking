@@ -1,0 +1,18 @@
+{
+  "model_directory": "${USV_MODEL_CACHE}",
+  "torch_threads": 2,
+  "segmentation_width": 512,
+  "segmentation_height": 384,
+  "depth_anything_input_size": 518,
+  "stereo_width": 960,
+  "minimum_metric_support": 200,
+  "minimum_inverse_depth_span": 0.05,
+  "maximum_holdout_relative_p95": 0.15,
+  "obstacle_probability": 0.7,
+  "minimum_depth_m": 0.5,
+  "maximum_depth_m": 20.0,
+  "feature_boundary_margin_px": 3,
+  "maximum_source_age_s": 1.8,
+  "maximum_output_rate_hz": 20.0,
+  "evidence_period_s": 2.0
+}

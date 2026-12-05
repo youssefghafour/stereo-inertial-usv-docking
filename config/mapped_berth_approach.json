@@ -1,0 +1,22 @@
+{
+  "localization_topic": "/localization/odometry",
+  "map_topic": "/map",
+  "map_frame": "map",
+  "base_frame": "base_link",
+  "ideal_position_variance_m2": 0.0001,
+  "ideal_angle_variance_rad2": 0.0001,
+  "pose_alignment_tolerance_s": 0.1,
+  "association_max_pixel_distance": 50.0,
+  "association_max_bearing_error_deg": 6.0,
+  "association_ambiguity_margin_px": 10.0,
+  "stereo_consistency_patch_radius_px": 12,
+  "stereo_consistency_tolerance_m": 0.75,
+  "pre_dock_standoff_m": 3.0,
+  "final_standoff_m": 1.0,
+  "projection_height_m": 0.5,
+  "hull_half_length_m": 0.656283,
+  "position_tolerance_m": 0.3,
+  "heading_tolerance_deg": 10.0,
+  "stopped_speed_mps": 0.05,
+  "tracking_error_limit_m": 0.5
+}

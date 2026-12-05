@@ -1,0 +1,22 @@
+[
+  {
+    "name": "stonefish",
+    "reverse_patch_check_passed": true,
+    "output": ""
+  },
+  {
+    "name": "bridge",
+    "reverse_patch_check_passed": true,
+    "output": ""
+  },
+  {
+    "name": "vehicle",
+    "reverse_patch_check_passed": true,
+    "output": ""
+  },
+  {
+    "name": "water",
+    "reverse_patch_check_passed": true,
+    "output": ""
+  }
+]

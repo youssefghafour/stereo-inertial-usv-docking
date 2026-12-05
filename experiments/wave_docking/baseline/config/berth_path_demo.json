@@ -1,0 +1,53 @@
+{
+  "model": "./github_export/stereo-inertial-usv-docking/models/legacy_detector.pt",
+  "confidence_threshold": 0.25,
+  "nms_iou": 0.7,
+  "tie_tolerance": 0.01,
+  "random_seed": 20261101,
+  "boundary_band_fraction": 0.08,
+  "minimum_boundary_pixels": 8,
+  "minimum_valid_depth_percentage": 1.0,
+  "minimum_depth_m": 0.8,
+  "maximum_depth_m": 25.0,
+  "minimum_height_m": 0.3,
+  "maximum_height_m": 1.8,
+  "stand_off_m": 1.0,
+  "minimum_turning_radius_m": 2.0,
+  "straight_prefixes_m": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "path_step_m": 0.05,
+  "hull_half_width_m": 0.445126,
+  "safety_margin_m": 0.15,
+  "hull_circle_offsets_m": [
+    -0.3,
+    0.0,
+    0.3
+  ],
+  "obstacle_voxel_m": 0.1,
+  "tests": [
+    {
+      "name": "test_1",
+      "spawn_ned": [
+        8.0,
+        8.0,
+        0.07
+      ],
+      "heading_deg": 255.0
+    },
+    {
+      "name": "test_2",
+      "spawn_ned": [
+        11.0,
+        7.0,
+        0.07
+      ],
+      "heading_deg": 255.0
+    }
+  ]
+}

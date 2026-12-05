@@ -1,0 +1,9 @@
+{
+  "hard_curvature_per_m": 0.5,
+  "planner_fraction_of_hard_limit": 0.9,
+  "saturation_speed_scale": 0.5,
+  "saturation_timeout_s": 2.0,
+  "progress_window_s": 1.0,
+  "minimum_cross_track_progress_m": 0.005,
+  "minimum_heading_progress_deg": 0.25
+}

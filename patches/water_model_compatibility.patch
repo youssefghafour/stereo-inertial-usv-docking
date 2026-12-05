@@ -1,0 +1,66 @@
+diff --git a/wasr_t/mobile_wasr_t.py b/wasr_t/mobile_wasr_t.py
+index 3b19cfd..3796cae 100644
+--- a/wasr_t/mobile_wasr_t.py
++++ b/wasr_t/mobile_wasr_t.py
+@@ -25,7 +25,7 @@ model_urls = {
+ def wasr_temporal_lraspp_mobilenetv3(num_classes=3, pretrained=True, sequential=False, backbone_grad_steps=2, hist_len=5):
+ 
+     # Pretrained LRASPP mobilenetv3 backbone
+-    backbone = lraspp_mobilenet_v3_large()
++    backbone = lraspp_mobilenet_v3_large(weights=None, weights_backbone=None)
+ 
+     # There are five non-convolutional backbone features in MobileNetV3.
+     # 0: Feature 0 is (16, 192, 256)
+diff --git a/wasr_t/utils.py b/wasr_t/utils.py
+index cc1b541..56ed7ea 100644
+--- a/wasr_t/utils.py
++++ b/wasr_t/utils.py
+@@ -5,7 +5,6 @@ import argparse
+ from collections import OrderedDict
+ from collections.abc import Iterable, Mapping
+ from typing import Dict, Optional
+-from pytorch_lightning import loggers as pl_loggers
+ 
+ 
+ # Argparse type that can parse None
+@@ -118,27 +117,3 @@ class IntermediateLayerGetter(nn.ModuleDict):
+                 out[out_name] = x
+         return out
+ 
+-class MainLoggerCollection(pl_loggers.LoggerCollection):
+-    """
+-    Collection of loggers with a main logger (first in sequence)
+-
+-    Args:
+-        logger_iterable: An iterable collection of loggers, first logger in sequence is the main
+-    """
+-
+-
+-    @property
+-    def main_logger(self) -> pl_loggers.LightningLoggerBase:
+-        return next(iter(self._logger_iterable))
+-
+-    @property
+-    def save_dir(self) -> Optional[str]:
+-        return self.main_logger.save_dir
+-
+-    @property
+-    def name(self) -> str:
+-        return self.main_logger.name
+-
+-    @property
+-    def version(self) -> str:
+-        return self.main_logger.version
+diff --git a/wasr_t/wasr_t.py b/wasr_t/wasr_t.py
+index b70d862..95219ec 100644
+--- a/wasr_t/wasr_t.py
++++ b/wasr_t/wasr_t.py
+@@ -16,7 +16,7 @@ model_urls = {
+ 
+ def wasr_temporal_resnet101(num_classes=3, pretrained=True, sequential=False, backbone_grad_steps=2, hist_len=5):
+     # Pretrained ResNet101 backbone
+-    backbone = resnet101(pretrained=True, replace_stride_with_dilation=[False, True, True])
++    backbone = resnet101(weights=None, replace_stride_with_dilation=[False, True, True])
+     return_layers = {
+         'layer4': 'out',
+         'layer1': 'skip1',

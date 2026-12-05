@@ -1,0 +1,13 @@
+{
+  "reason": "CONTROLLER_FINISHED",
+  "wall_s": 996.2573751750001,
+  "processes": {
+    "controller": 0,
+    "evaluator": 0,
+    "drive": 0,
+    "semantic": 0,
+    "simulation": 0,
+    "record": 0,
+    "slam": 0
+  }
+}

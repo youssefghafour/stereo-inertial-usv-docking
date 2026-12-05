@@ -1,0 +1,24 @@
+{
+  "waves_percent": 25,
+  "odom_f2m_max_size": 5000,
+  "profile": "<original-project>/validation/slam_5m_high_water_slow_entry_20261204_01",
+  "gps_start": true,
+  "gps_trigger_distance_m": 10.0,
+  "goal_selection_distance_m": 7.0,
+  "selection_distance_reference": "GPS planar distance to coarse_region_site_xy; same reference as SLAM activation",
+  "local_force_cap_n": 15.0,
+  "gps_force_cap_n": 15.0,
+  "gps_speed_mps": 0.35,
+  "local_cruise_mps": 0.3,
+  "near_quay_speed_mps": 0.1,
+  "near_quay_distance_m": 1.5,
+  "realtime_factor": 0.1,
+  "static_feature_retention": false,
+  "source_profile_sha256": {
+    "docking.json": "95debedb13052c8a8a858f337d4dbcb84ddc11fc87928baeb2878c1564c4dd41",
+    "runtime.json": "d05d76d13824d8ec60ecd2b7143fc0c70dce8ec915ac7dc9475fab10d2fbbc29",
+    "semantic.json": "0318b5b7e59e916e7628b1fcf05bf556c57b8fe1cc551c82d672a88e9067efb1",
+    "slam.yaml": "7f2e549d62de64f75cd6073bec38d202e259722eda9cede9026a758149fa1e34",
+    "fusion.yaml": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473"
+  }
+}

@@ -1,0 +1,43 @@
+/selene/slam/imu_fusion:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 30.0
+    sensor_timeout: 0.2
+    # Stereo is delivered after IMU. Replay state history at the image stamp
+    # before predicting forward; do not fuse a delayed position as current.
+    smooth_lagged_data: true
+    history_length: 3.0
+    two_d_mode: false
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: selene/base_link
+    world_frame: odom
+    publish_tf: true
+    transform_time_offset: 0.0
+    transform_timeout: 0.1
+    print_diagnostics: true
+    use_control: false
+    # Position comes from stereo. Do not double-count its derived velocity or
+    # orientation; continuous attitude, rates and acceleration come from IMU.
+    odom0: /selene/slam/visual_odom
+    odom0_config: [true, true, true,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+    odom0_queue_size: 20
+    imu0: /selene/slam/imu
+    imu0_config: [false, false, false,
+                  true, true, true,
+                  false, false, false,
+                  true, true, true,
+                  true, true, true]
+    imu0_differential: false
+    # RTAB-Map VO starts with zero yaw. Remove only the first IMU orientation
+    # reference, not subsequent rotation. Sensor mounting remains in static TF.
+    imu0_relative: true
+    imu0_remove_gravitational_acceleration: true
+    gravitational_acceleration: 9.81
+    imu0_queue_size: 200

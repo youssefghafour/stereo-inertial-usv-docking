@@ -1,0 +1,47 @@
+{
+  "physics_rate_hz": 100,
+  "inspection_cameras": false,
+  "graphics_quality": "minimal",
+  "window_width": 1100,
+  "window_height": 700,
+  "onboard_camera_profile": "benchmark",
+  "camera_profiles": {
+    "original": {
+      "width": 1280,
+      "height": 720,
+      "rate_hz": 60
+    },
+    "benchmark": {
+      "width": 640,
+      "height": 480,
+      "rate_hz": 20
+    },
+    "slam_accuracy": {
+      "width": 1920,
+      "height": 1440,
+      "rate_hz": 20
+    }
+  },
+  "ocean_state": 1.5,
+  "notes": "Irregular spectral waves: target is approximate observed crest-to-trough range, not a guarantee for every wave. Native state is not metres. Native left/right RGB stereo pair; no aligned depth stream. Boat-free site remains calm.",
+  "render_rate_hz": 60.0,
+  "wave_amplitude_scale": 0.76,
+  "engine_library_dir": "reference/stonefish_performance_install/lib",
+  "sensor_reliability": "reliable",
+  "stereo": {
+    "baseline_m": 0.12,
+    "x_m": 0.596,
+    "y_center_m": 0.0,
+    "z_m": -0.23
+  },
+  "sun_azimuth_deg": 110.0,
+  "sun_elevation_deg": 30.0,
+  "realtime_factor": 0.1,
+  "stereo_start_disabled": true,
+  "presentation_centre": [
+    8.0,
+    10.0,
+    -0.5
+  ],
+  "mean_water_level_rise_m": 0.1
+}

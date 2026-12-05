@@ -1,0 +1,48 @@
+version: 1
+collection:
+  fixed_xyz_m: [8.0, 8.0, 0.07]
+  width: 640
+  height: 480
+  baseline_m: 0.12
+  camera_rate_hz: 20
+  input_prefix: /selene/sensors/stereo_native
+  left_frame: selene/StereoLeft
+  right_frame: selene/StereoRight
+  position_tolerance_m: 0.03
+  yaw_tolerance_deg: 0.25
+  angular_velocity_tolerance_rad_s: 0.001
+  synchronization_tolerance_ns: 1000000
+  settling_pairs: 8
+  exposure_compensation_ev: 0.0
+  auto_exposure: true
+  seed: 42
+  ocean_state: 0
+  weather: {rain: 0, fog: 0, sea_spray: 0, snow: 0}
+  sun_intensity_scale: 1.0
+  # Full native solar spectrum; no dimming, fog, or added artificial lights.
+  # Engine azimuth: NED +X north=0, +Y east=90, west=-90.
+  lighting:
+    sunrise: {azimuth_deg: 90.0, elevation_deg: 12.0}
+    noon: {azimuth_deg: 180.0, elevation_deg: 70.0}
+    afternoon: {azimuth_deg: -135.0, elevation_deg: 35.0}
+    sunset: {azimuth_deg: -90.0, elevation_deg: 12.0}
+depth:
+  min_depth_m: 0.5
+  max_depth_m: 40.0
+  left_right_max_error_px: 0.75
+  disparity_boundary_margin_px: 1.0
+  min_local_stddev: 3.0
+  texture_window: 9
+  max_photometric_error: 30
+  matcher:
+    minDisparity: 0
+    numDisparities: 64
+    blockSize: 5
+    P1: 200
+    P2: 800
+    disp12MaxDiff: 1
+    preFilterCap: 31
+    uniquenessRatio: 15
+    speckleWindowSize: 100
+    speckleRange: 1
+    mode: SGBM_3WAY

@@ -1,0 +1,12 @@
+# ROS Jazzy cv_bridge/system Matplotlib use the NumPy 1.x ABI.
+numpy==1.26.4
+scipy==1.14.1
+opencv-python==4.11.0.86
+timm==0.6.5
+einops==0.8.2
+rfdetr==1.12.1
+ultralytics==8.4.218
+transformers==5.24.1
+huggingface-hub==2.4.0
+tokenizers==0.23.3
+supervision==0.32.1

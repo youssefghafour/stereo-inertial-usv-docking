@@ -1,0 +1,16 @@
+{
+  "note": "Controlled replay candidate: zero VO losses at 0.5x, but centimetre accuracy NOT qualified. No live qualification yet.",
+  "graph_reprojection": true,
+  "semantic": {
+    "pipeline_semantic_features": true,
+    "parallel_stereo_semantics": true,
+    "torch_threads": 1,
+    "maximum_depth_rate_hz": 2.0,
+    "maximum_map_rate_hz": 1.0
+  },
+  "map_parameters": {
+    "Vis/MinInliers": "30",
+    "Vis/PnPMaxVariance": "0.01",
+    "RGBD/OptimizeMaxError": "2.0"
+  }
+}

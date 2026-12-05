@@ -1,0 +1,104 @@
+--- a/drones/selene.scn
++++ b/drones/selene.scn
+@@ -123,11 +123,11 @@
+             <external_part name="zed_camera" type="model" physics="surface">
+                 <physical>
+                     <mesh filename="../meshes/1x1x1mm_cube.obj" scale="1"/>
+-                    <origin rpy="0 0 0" xyz="0.0 0 0.3"/>
++                    <origin rpy="0 0 0" xyz="0.00 0 0.3"/>
+                 </physical>
+                 <visual>
+                     <mesh filename="../meshes/camera.obj" scale="1"/>
+-                    <origin rpy="0 0 0" xyz="0.00 0 0.0"/>
++                    <origin rpy="0 0 0" xyz="0.28 0 -0.17"/>
+                 </visual>
+                 <material name="PolyCarbonatePlastic"/>
+                 <look name="Black"/>
+diff --git "a/meshes/aluminium.mtl" "b/meshes/aluminium.mtl"
+new file mode 100644
+index 0000000..0f2bce1
+--- /dev/null
++++ "b/meshes/aluminium.mtl"
+@@ -0,0 +1,5 @@
++newmtl Steel_-_Satin
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/camera column.mtl" "b/meshes/camera column.mtl"
+new file mode 100644
+index 0000000..d516e67
+--- /dev/null
++++ "b/meshes/camera column.mtl"
+@@ -0,0 +1,5 @@
++newmtl Coating_-_Black_Oxide
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/wifi antenna.mtl" "b/meshes/wifi antenna.mtl"
+new file mode 100644
+index 0000000..d516e67
+--- /dev/null
++++ "b/meshes/wifi antenna.mtl"
+@@ -0,0 +1,5 @@
++newmtl Coating_-_Black_Oxide
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/camera.mtl" "b/meshes/camera.mtl"
+new file mode 100644
+index 0000000..d516e67
+--- /dev/null
++++ "b/meshes/camera.mtl"
+@@ -0,0 +1,5 @@
++newmtl Coating_-_Black_Oxide
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/selene_hull.mtl" "b/meshes/selene_hull.mtl"
+new file mode 100644
+index 0000000..2805903
+--- /dev/null
++++ "b/meshes/selene_hull.mtl"
+@@ -0,0 +1,5 @@
++newmtl default
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/bracket.mtl" "b/meshes/bracket.mtl"
+new file mode 100644
+index 0000000..2805903
+--- /dev/null
++++ "b/meshes/bracket.mtl"
+@@ -0,0 +1,5 @@
++newmtl default
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/White.mtl" "b/meshes/White.mtl"
+new file mode 100644
+index 0000000..3f4e265
+--- /dev/null
++++ "b/meshes/White.mtl"
+@@ -0,0 +1,5 @@
++newmtl Acetal_Resin_(White)
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10
+diff --git "a/meshes/light column.mtl" "b/meshes/light column.mtl"
+new file mode 100644
+index 0000000..d516e67
+--- /dev/null
++++ "b/meshes/light column.mtl"
+@@ -0,0 +1,5 @@
++newmtl Coating_-_Black_Oxide
++Kd 0.7 0.7 0.7
++Ka 0.2 0.2 0.2
++Ks 0.1 0.1 0.1
++Ns 10

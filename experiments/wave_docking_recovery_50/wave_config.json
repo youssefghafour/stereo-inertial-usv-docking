@@ -1,0 +1,47 @@
+{
+  "command_wall_period_s": 0.05,
+  "ocean_state": 1.0,
+  "realtime_factor": 0.25,
+  "motion_overrides": {
+    "maximum_force_per_thruster_n": 5.0,
+    "maximum_forward_speed_mps": 0.1,
+    "cruise_speed_mps": 0.1
+  },
+  "internal_speed_mps": 0.1,
+  "mobile_wasrt": {
+    "source_directory": "${USV_MODEL_CACHE}/WaSR-T",
+    "checkpoint": "${USV_MODEL_CACHE}/wasrt_mobile_mastr1325.pth",
+    "checkpoint_sha256": "5290342af2aed0f42cf8f5c1ae3bda002342768fe0193ab18453ddeac635bbb6"
+  },
+  "map_confirmation_observations": 3,
+  "map_confirmation_window_s": 1.5,
+  "map_confirmation_radius_m": 0.1,
+  "velocity_filter_tau_s": 1.0,
+  "yaw_rate_filter_tau_s": 0.12,
+  "maximum_leeway_compensation_deg": 35.0,
+  "leeway_speed_floor_mps": 0.1,
+  "gps_lookahead_m": 3.0,
+  "yaw_rate_kp_nm_per_rad_s": 30.0,
+  "yaw_rate_ki_nm_per_rad": 3.0,
+  "yaw_drag_nm_per_rad_s2": 105.0,
+  "yaw_mixer_arm_m": 1.16,
+  "controller_curvature_per_m": 0.5,
+  "note": "50% waves; bounded predictive lateral feedback and hull-checked reference-route recovery. Mean transverse corrective-force estimate transfers from GPS via IMU heading, not GPS position after handoff. No manual stop solely for an isolated watchdog event.",
+  "free_motion": {
+    "maximum_sway_speed_mps": 0.1,
+    "maximum_reverse_speed_mps": 0.1,
+    "maximum_yaw_rate_rad_s": 0.15,
+    "locked_detection_period_s": 3.0,
+    "drift": {
+      "velocity_tau_s": 0.6,
+      "prediction_s": 1.0,
+      "cross_track_kp": 0.5,
+      "recovery_enter_m": 1.0,
+      "recovery_exit_m": 0.2,
+      "recovery_surge_mps": 0.1,
+      "recovery_sway_mps": 0.1,
+      "force_tau_s": 8.0,
+      "maximum_correction_force_n": 4.0
+    }
+  }
+}

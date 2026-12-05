@@ -1,0 +1,478 @@
+{
+  "post_pair_001": {
+    "berth_id": "post_pair_001",
+    "position": [
+      9.832354620175867,
+      2.0804499461035286,
+      0.6641840592368011
+    ],
+    "coarse_position": [
+      9.832354620175867,
+      2.0804499461035286,
+      0.6641840592368011
+    ],
+    "entrance_centre": [
+      9.832354620175867,
+      2.0804499461035286
+    ],
+    "coarse_gap": {
+      "berth_id": "post_pair_001",
+      "entrance_centre": [
+        9.832354620175867,
+        2.0804499461035286
+      ],
+      "entrance_width_m": 1.5491011374436932,
+      "left_entrance_boundary": [
+        9.794593126977265,
+        2.854079478333748
+      ],
+      "right_entrance_boundary": [
+        9.870116113374468,
+        1.3068204138733095
+      ],
+      "boundaries": [
+        {
+          "centre": [
+            9.794593126977265,
+            2.854079478333748
+          ],
+          "tip": [
+            9.794593126977265,
+            2.854079478333748
+          ],
+          "outward": [
+            -0.9988108762309127,
+            -0.04875277964215455
+          ],
+          "normal": [
+            0.04875277964215455,
+            -0.9988108762309127
+          ],
+          "length_m": 0.0,
+          "support": {
+            "occupied_support_cells": 339,
+            "residual_m": 0.028000354766845703
+          },
+          "source": "detected_post_face"
+        },
+        {
+          "centre": [
+            9.870116113374468,
+            1.3068204138733095
+          ],
+          "tip": [
+            9.870116113374468,
+            1.3068204138733095
+          ],
+          "outward": [
+            -0.9988108762309127,
+            -0.04875277964215455
+          ],
+          "normal": [
+            0.04875277964215455,
+            -0.9988108762309127
+          ],
+          "length_m": 0.0,
+          "support": {
+            "occupied_support_cells": 380,
+            "residual_m": 0.028999805450439453
+          },
+          "source": "detected_post_face"
+        }
+      ],
+      "inward_heading_rad": 0.048772113201492245,
+      "inward_centreline": [
+        0.9988108762309127,
+        0.04875277964215455
+      ],
+      "predock_pose": [
+        6.835921991483128,
+        1.934191607177065,
+        0.048772113201492245
+      ],
+      "map_generation": 12,
+      "source_stamp": 1796463002.222199,
+      "posts": [
+        {
+          "position": [
+            9.794593126977265,
+            2.854079478333748,
+            0.6638775300215354
+          ],
+          "confidence": 0.9161816835403442,
+          "detection": {
+            "index": 0,
+            "class_name": "post",
+            "confidence": 0.9161816835403442,
+            "xyxy": [
+              135.2855224609375,
+              317.0792236328125,
+              158.38694763183594,
+              343.8761291503906
+            ]
+          },
+          "pixels": 339,
+          "valid_percent": 52.31481481481482,
+          "optical_z_m": 6.0400004386901855,
+          "mad_m": 0.028000354766845703,
+          "capture_stamp": 1796463002.222199,
+          "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+        },
+        {
+          "position": [
+            9.870116113374468,
+            1.3068204138733095,
+            0.664490588452067
+          ],
+          "confidence": 0.8790995478630066,
+          "detection": {
+            "index": 4,
+            "class_name": "post",
+            "confidence": 0.8790995478630066,
+            "xyxy": [
+              245.9645233154297,
+              305.2918395996094,
+              271.1169738769531,
+              332.9526062011719
+            ]
+          },
+          "pixels": 380,
+          "valid_percent": 50.264550264550266,
+          "optical_z_m": 6.0400004386901855,
+          "mad_m": 0.028999805450439453,
+          "capture_stamp": 1796463002.222199,
+          "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+        }
+      ],
+      "midpoint_definition": "mean of the two supported post map positions"
+    },
+    "posts": [
+      {
+        "position": [
+          9.794593126977265,
+          2.854079478333748,
+          0.6638775300215354
+        ],
+        "confidence": 0.9161816835403442,
+        "detection": {
+          "index": 0,
+          "class_name": "post",
+          "confidence": 0.9161816835403442,
+          "xyxy": [
+            135.2855224609375,
+            317.0792236328125,
+            158.38694763183594,
+            343.8761291503906
+          ]
+        },
+        "pixels": 339,
+        "valid_percent": 52.31481481481482,
+        "optical_z_m": 6.0400004386901855,
+        "mad_m": 0.028000354766845703,
+        "capture_stamp": 1796463002.222199,
+        "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+      },
+      {
+        "position": [
+          9.870116113374468,
+          1.3068204138733095,
+          0.664490588452067
+        ],
+        "confidence": 0.8790995478630066,
+        "detection": {
+          "index": 4,
+          "class_name": "post",
+          "confidence": 0.8790995478630066,
+          "xyxy": [
+            245.9645233154297,
+            305.2918395996094,
+            271.1169738769531,
+            332.9526062011719
+          ]
+        },
+        "pixels": 380,
+        "valid_percent": 50.264550264550266,
+        "optical_z_m": 6.0400004386901855,
+        "mad_m": 0.028999805450439453,
+        "capture_stamp": 1796463002.222199,
+        "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+      }
+    ],
+    "predock_pose": [
+      6.835921991483128,
+      1.934191607177065,
+      0.048772113201492245
+    ],
+    "heading": 0.048772113201492245,
+    "confidence": 0.8790995478630066,
+    "selected_detection": {
+      "index": 0,
+      "class_name": "adjacent_post_pair",
+      "confidence": 0.8790995478630066,
+      "xyxy": [
+        135.2855224609375,
+        305.2918395996094,
+        271.1169738769531,
+        343.8761291503906
+      ]
+    },
+    "raw_box": [
+      135.2855224609375,
+      305.2918395996094,
+      271.1169738769531,
+      343.8761291503906
+    ],
+    "first_observation_stamp": 1796463002.222199,
+    "last_observation_stamp": 1796463018.092199,
+    "observation_count": 6,
+    "locked": true,
+    "geometry_refined": true,
+    "tie_seed": 20261101,
+    "capture_pose": {
+      "stamp_s": 1796463002.222199,
+      "position": [
+        3.2295433279263728,
+        0.08378875617335499,
+        0.3078257156780176
+      ],
+      "quaternion": [
+        0.05859790147013307,
+        -0.07918014642821768,
+        0.02276918411708766,
+        0.9948760498723169
+      ],
+      "yaw": 0.03650503426297883,
+      "speed_mps": 0.33599021339148377,
+      "forward_speed_mps": 0.28132553703810087,
+      "capture_interpolation": {
+        "source_stamp_s": 1796463002.222199,
+        "method": "SE3_capture_interpolation",
+        "pose_bracket_stamps_s": [
+          1796463002.222199,
+          1796463002.222199
+        ],
+        "bracket_gap_s": 0.0,
+        "reason": "accepted",
+        "interpolation_fraction": 0.0
+      }
+    },
+    "capture_stamp_s": 1796463002.222199,
+    "calibration_k": [
+      [
+        440.4422145507755,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        440.4422145507755,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "semantics": "entrance midpoint between two adjacent stereo-supported detected posts",
+    "geometry": {
+      "berth_id": "post_pair_001",
+      "entrance_centre": [
+        9.832354620175867,
+        2.0804499461035286
+      ],
+      "entrance_width_m": 1.2540113040424172,
+      "left_entrance_boundary": [
+        9.805037787757357,
+        2.6222837100584124
+      ],
+      "right_entrance_boundary": [
+        9.867076383730852,
+        1.3696066693112527
+      ],
+      "boundaries": [
+        {
+          "centre": [
+            10.6875,
+            2.670616883116881
+          ],
+          "outward": [
+            -0.9985034452364087,
+            -0.05468884576421778
+          ],
+          "normal": [
+            0.05468884576421778,
+            -0.9985034452364087
+          ],
+          "tip": [
+            9.805037787757357,
+            2.6222837100584124
+          ],
+          "length_m": 1.9026254305255996,
+          "support": {
+            "occupied_support_cells": 157,
+            "fitted_length_m": 1.9026254305255996,
+            "orientation_deg": -176.86499589340528,
+            "distance_from_expected_m": 0.01556192946585237,
+            "parallelism_difference_deg": 2.502285189114252,
+            "rejection": null,
+            "residual_m": 0.007426869003097782,
+            "retained_accumulated_boundary": false
+          },
+          "source": "entry_submap_observed_cells"
+        },
+        {
+          "centre": [
+            10.71712962962963,
+            1.4378086419753087
+          ],
+          "outward": [
+            -0.9967968223513709,
+            -0.07997558971467206
+          ],
+          "normal": [
+            0.07997558971467206,
+            -0.9967968223513709
+          ],
+          "tip": [
+            9.867076383730852,
+            1.3696066693112527
+          ],
+          "length_m": 2.142185924411061,
+          "support": {
+            "occupied_support_cells": 239,
+            "fitted_length_m": 2.142185924411061,
+            "orientation_deg": -175.41283736629956,
+            "distance_from_expected_m": 0.0037521736169186877,
+            "parallelism_difference_deg": 1.7447378216910496,
+            "rejection": null,
+            "residual_m": 0.027201257461935118,
+            "retained_accumulated_boundary": false
+          },
+          "source": "entry_submap_observed_cells"
+        }
+      ],
+      "inward_heading_rad": 0.048772113201492245,
+      "inward_centreline": [
+        0.9988108762309127,
+        0.04875277964215455
+      ],
+      "predock_pose": [
+        6.835921991483128,
+        1.934191607177065,
+        0.048772113201492245
+      ],
+      "map_generation": 61,
+      "source_stamp": 1796463029.192199,
+      "gate_crossing_pose": [
+        9.832354620175867,
+        2.0804499461035286,
+        -0.028499727839630496
+      ],
+      "internal_dock_pose": [
+        10.715231456127318,
+        2.0552813819353832,
+        0.06738861750307445
+      ],
+      "internal_entry_depth_m": 0.8811744193118145,
+      "internal_goal_method": "observed_wall_minus_hull_half_length_minus_0.20m",
+      "rear_boundary_visible": true,
+      "rear_boundary_depth_m": 1.7374574193118144,
+      "rear_boundary_points": 221,
+      "boundary_updates": [
+        {
+          "occupied_support_cells": 157,
+          "fitted_length_m": 1.9026254305255996,
+          "orientation_deg": -176.86499589340528,
+          "distance_from_expected_m": 0.01556192946585237,
+          "parallelism_difference_deg": 2.502285189114252,
+          "rejection": null,
+          "residual_m": 0.007426869003097782,
+          "retained_accumulated_boundary": false
+        },
+        {
+          "occupied_support_cells": 239,
+          "fitted_length_m": 2.142185924411061,
+          "orientation_deg": -175.41283736629956,
+          "distance_from_expected_m": 0.0037521736169186877,
+          "parallelism_difference_deg": 1.7447378216910496,
+          "rejection": null,
+          "residual_m": 0.027201257461935118,
+          "retained_accumulated_boundary": false
+        }
+      ],
+      "entry_map_generation": 1,
+      "entry_source_stamp": 1796463028.642199,
+      "locked_midpoint_preserved": true,
+      "internal_corridor_centre": [
+        9.836057085744105,
+        1.9959451896848326
+      ],
+      "internal_corridor_heading_rad": 0.06738861750307445,
+      "rear_wall_normal": [
+        0.9977302462659283,
+        0.06733762459524359
+      ],
+      "desired_bow_gap_m": 0.2,
+      "posts": [
+        {
+          "position": [
+            9.794593126977265,
+            2.854079478333748,
+            0.6638775300215354
+          ],
+          "confidence": 0.9161816835403442,
+          "detection": {
+            "index": 0,
+            "class_name": "post",
+            "confidence": 0.9161816835403442,
+            "xyxy": [
+              135.2855224609375,
+              317.0792236328125,
+              158.38694763183594,
+              343.8761291503906
+            ]
+          },
+          "pixels": 339,
+          "valid_percent": 52.31481481481482,
+          "optical_z_m": 6.0400004386901855,
+          "mad_m": 0.028000354766845703,
+          "capture_stamp": 1796463002.222199,
+          "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+        },
+        {
+          "position": [
+            9.870116113374468,
+            1.3068204138733095,
+            0.664490588452067
+          ],
+          "confidence": 0.8790995478630066,
+          "detection": {
+            "index": 4,
+            "class_name": "post",
+            "confidence": 0.8790995478630066,
+            "xyxy": [
+              245.9645233154297,
+              305.2918395996094,
+              271.1169738769531,
+              332.9526062011719
+            ]
+          },
+          "pixels": 380,
+          "valid_percent": 50.264550264550266,
+          "optical_z_m": 6.0400004386901855,
+          "mad_m": 0.028999805450439453,
+          "capture_stamp": 1796463002.222199,
+          "source": "metric_ROI_points_and_capture_time_SLAM_pose"
+        }
+      ],
+      "rear_wall_point": [
+        11.569570904590647,
+        2.112941445136672
+      ],
+      "rear_wall_support_cells": 327,
+      "rear_wall_definition": "nearest occupied cell face in the supported rear-wall bow corridor"
+    },
+    "estimated_width_m": 1.2540113040424172
+  }
+}

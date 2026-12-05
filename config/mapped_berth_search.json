@@ -1,0 +1,18 @@
+{
+  "radius_multipliers": [
+    1.0,
+    1.25,
+    1.5
+  ],
+  "extra_pre_dock_distances_m": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "alignment_forward_extra_m": 1.0,
+  "alignment_lateral_offsets_m": [
+    -0.5,
+    0.5
+  ],
+  "numerical_clearance_buffer_m": 0.01
+}

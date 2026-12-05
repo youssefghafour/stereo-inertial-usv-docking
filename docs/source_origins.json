@@ -1,0 +1,746 @@
+{
+  "files": [
+    {
+      "path": "config/autonomous_berth_approach.json",
+      "original_sha256": "195093df843379bac7fcb689c21df967791edca17968cd8354e126fea37c61f0"
+    },
+    {
+      "path": "config/berth_path_demo.json",
+      "original_sha256": "37125ab38998473316fc78d74ad77961ea0ce35a00a223bef65b643e80904e9c"
+    },
+    {
+      "path": "config/continuous_mock_mapping.json",
+      "original_sha256": "a1aac9b835108b2d7a888f48a77cb8d42730967693c2065d9799828a7bfa94d1"
+    },
+    {
+      "path": "config/full_mock_slam_internal_docking.json",
+      "original_sha256": "879c969e0b3c3b155bd677efb5891759cd0dfc2ffb8aaa6f0be7b977535b4290"
+    },
+    {
+      "path": "config/mapped_berth_approach.json",
+      "original_sha256": "3fcd989cccff6e6f2594f67292561b40fbc93a9bc2ffee79d988998cbc5d2ca4"
+    },
+    {
+      "path": "config/mapped_berth_clearance.json",
+      "original_sha256": "23022a7d449cd97c362174904151f209033c2ff050cf1bc18fc6a774059f84a7"
+    },
+    {
+      "path": "config/mapped_berth_curvature.json",
+      "original_sha256": "2c74ea57c89370ea7692b8cac15e6c5f8abca2ffb02a0d8616745ecfd098ab30"
+    },
+    {
+      "path": "config/mapped_berth_search.json",
+      "original_sha256": "babd53b028f456d45e596330b9f6c4019bdf9ceaebe88b0e5213421f316ec98b"
+    },
+    {
+      "path": "config/mapped_reverse_alignment.json",
+      "original_sha256": "29cd9e29906c78d6746fb101717bbd184e46a825cd2f16aa30c54aac5a9da350"
+    },
+    {
+      "path": "config/vessel_post_pair_docking.json",
+      "original_sha256": "158d06b505fb3096521785e4fa206dab4f3b31ef0004ebacacac37433638e875"
+    },
+    {
+      "path": "config/vessel_runtime.json",
+      "original_sha256": "d6e923d944c7d1e0ef99f0f20f4885e4afcc210ba3721f5eab85131842266e23"
+    },
+    {
+      "path": "config/vessel_semantic_depth.json",
+      "original_sha256": "b5c91d9e09d113be0878e547e22965a1e65607b75391fe8274d5acdb583cb0cd"
+    },
+    {
+      "path": "config/vessel_semantic_requirements.txt",
+      "original_sha256": "4e6a56bcce47fd8219ea381837ffb6e7910e74d76b05105832fe591e53980df8"
+    },
+    {
+      "path": "config/vessel_spawn.json",
+      "original_sha256": "d8a1eb51c7a98a15e5f9b75be52c290b004fcfe976fed61f6dd3fc4edb0dde09"
+    },
+    {
+      "path": "config/vessel_stereo_accuracy.yaml",
+      "original_sha256": "917699ad551718eda64a894334a415153a781764374de80c42e6f5ca8a7069b0"
+    },
+    {
+      "path": "config/vessel_stereo_depth.yaml",
+      "original_sha256": "6733f3e84d10b5e3a9f4d65c5d4295767c8f0b4e4b931882995ee032b0722c0f"
+    },
+    {
+      "path": "config/vessel_stereo_imu_fusion.yaml",
+      "original_sha256": "f5a6c85acd24ab1087def99e6c26b5ad49656349c23486869589d2a6f73d5919"
+    },
+    {
+      "path": "config/vessel_stereo_slam.yaml",
+      "original_sha256": "802c4a759bc3a9648a3f7faf416ace99207526cd9bfda0f71cb6648243aeafa6"
+    },
+    {
+      "path": "config/vessel_stereo_waves.yaml",
+      "original_sha256": "0c3375606b2ac577084958979cf025c2ef73fcbbac059a81fa16f5a2977b876d"
+    },
+    {
+      "path": "config/vessel_stereo_waves_fusion.yaml",
+      "original_sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473"
+    },
+    {
+      "path": "config/vessel_temporal_depth.json",
+      "original_sha256": "ae235e19236f18fb0ef608afc56494912abf733bf8cc14e13fecdc1a84d3915a"
+    },
+    {
+      "path": "config/vessel_terminal_docking.json",
+      "original_sha256": "f024f971d00d1e08b27b745fd3a4718d3f006a11c57700df128a0826f56f7b1f"
+    },
+    {
+      "path": "config/site_environment.json",
+      "original_sha256": "59717318db73740ba31f1f4479377dd3e7951ad9b10abf2826a0b9c2732abd26"
+    },
+    {
+      "path": "data/meshes/site/site_gable_end.obj",
+      "original_sha256": "53de1f85ac811c0da214bdcf55b51c174a9db0cf41a8f9a2288ea1e34693d773"
+    },
+    {
+      "path": "data/meshes/site/site_house_cladding.obj",
+      "original_sha256": "a1e2920196a1f90c2a8765206c20a13b6d225030529e9578b54482266fed1e00"
+    },
+    {
+      "path": "data/meshes/site/site_house_door.obj",
+      "original_sha256": "f14770ded534e61965877b1c5d4aac6a78ac50d9ab4c7085f372b61b1338260f"
+    },
+    {
+      "path": "data/meshes/site/site_house_glass.obj",
+      "original_sha256": "5af4c391f0db928e54de4123e51985d46ad464cf29fb0cbd035c5eebc7046351"
+    },
+    {
+      "path": "data/meshes/site/site_house_trim.obj",
+      "original_sha256": "3af46664daeed267d943b9299dfaa05029e6408ebf54309c66b88d720f5e8170"
+    },
+    {
+      "path": "data/meshes/site/site_roof_negative.obj",
+      "original_sha256": "cf432348a7394e963a4b7b774de6ad4afb80151beac4b434bc1509b68a4d1164"
+    },
+    {
+      "path": "data/meshes/site/site_roof_positive.obj",
+      "original_sha256": "9dfff962651267de75d7a9f5b1f217d71d4e9d460b1f51fde1dfcfbb55f5f290"
+    },
+    {
+      "path": "data/textures/site/README.md",
+      "original_sha256": "2610e0c983cc874155de8bcde37fea6da1a9cbc6d1ef5ff6ab9faff682bb6de2"
+    },
+    {
+      "path": "data/textures/site/weathered_timber.png",
+      "original_sha256": "a09385a2c3f7da790c867446bdc1d31b093c5f1251b9498cf4c65308b4844b6b"
+    },
+    {
+      "path": "data/textures/site/site_painted_timber.png",
+      "original_sha256": "6735d1767089383efef516ec3af548e7b44335c0dc6ef5659cedbecba15d0679"
+    },
+    {
+      "path": "data/textures/site/site_roof_tiles_normal.png",
+      "original_sha256": "13c7b93c28adba1a60f2c8de324cb543b7aef4dec838bd54474a026cc71b2ad5"
+    },
+    {
+      "path": "data/textures/site/site_texture_provenance.json",
+      "original_sha256": "b134e61f345730ad7d58d3a56749f5cdf50b8077259370030fb3389de366cf88"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/autonomous_berth_approach.json",
+      "original_sha256": "195093df843379bac7fcb689c21df967791edca17968cd8354e126fea37c61f0"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/berth_path_demo.json",
+      "original_sha256": "37125ab38998473316fc78d74ad77961ea0ce35a00a223bef65b643e80904e9c"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/continuous_mock_mapping.json",
+      "original_sha256": "a1aac9b835108b2d7a888f48a77cb8d42730967693c2065d9799828a7bfa94d1"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/full_mock_slam_internal_docking.json",
+      "original_sha256": "879c969e0b3c3b155bd677efb5891759cd0dfc2ffb8aaa6f0be7b977535b4290"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_approach.json",
+      "original_sha256": "3fcd989cccff6e6f2594f67292561b40fbc93a9bc2ffee79d988998cbc5d2ca4"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_clearance.json",
+      "original_sha256": "23022a7d449cd97c362174904151f209033c2ff050cf1bc18fc6a774059f84a7"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_curvature.json",
+      "original_sha256": "2c74ea57c89370ea7692b8cac15e6c5f8abca2ffb02a0d8616745ecfd098ab30"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_berth_search.json",
+      "original_sha256": "babd53b028f456d45e596330b9f6c4019bdf9ceaebe88b0e5213421f316ec98b"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/mapped_reverse_alignment.json",
+      "original_sha256": "29cd9e29906c78d6746fb101717bbd184e46a825cd2f16aa30c54aac5a9da350"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_post_pair_docking.json",
+      "original_sha256": "158d06b505fb3096521785e4fa206dab4f3b31ef0004ebacacac37433638e875"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_runtime.json",
+      "original_sha256": "d6e923d944c7d1e0ef99f0f20f4885e4afcc210ba3721f5eab85131842266e23"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_semantic_depth.json",
+      "original_sha256": "b5c91d9e09d113be0878e547e22965a1e65607b75391fe8274d5acdb583cb0cd"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_spawn.json",
+      "original_sha256": "d8a1eb51c7a98a15e5f9b75be52c290b004fcfe976fed61f6dd3fc4edb0dde09"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_accuracy.yaml",
+      "original_sha256": "917699ad551718eda64a894334a415153a781764374de80c42e6f5ca8a7069b0"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_depth.yaml",
+      "original_sha256": "6733f3e84d10b5e3a9f4d65c5d4295767c8f0b4e4b931882995ee032b0722c0f"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_imu_fusion.yaml",
+      "original_sha256": "f5a6c85acd24ab1087def99e6c26b5ad49656349c23486869589d2a6f73d5919"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_slam.yaml",
+      "original_sha256": "802c4a759bc3a9648a3f7faf416ace99207526cd9bfda0f71cb6648243aeafa6"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_waves.yaml",
+      "original_sha256": "0c3375606b2ac577084958979cf025c2ef73fcbbac059a81fa16f5a2977b876d"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_stereo_waves_fusion.yaml",
+      "original_sha256": "7e974861da5982d987fcf31e53b0ada53eff699fbb99e2f06911ef588b33d473"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_temporal_depth.json",
+      "original_sha256": "ae235e19236f18fb0ef608afc56494912abf733bf8cc14e13fecdc1a84d3915a"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/vessel_terminal_docking.json",
+      "original_sha256": "f024f971d00d1e08b27b745fd3a4718d3f006a11c57700df128a0826f56f7b1f"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/config/site_environment.json",
+      "original_sha256": "59717318db73740ba31f1f4479377dd3e7951ad9b10abf2826a0b9c2732abd26"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/berth_path_demo.py",
+      "original_sha256": "1ee9e4d1af00b06d98d454a8a944b79c70bf90ec99bca4bd236a33ca2d423ee6"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/build_vessel_site.py",
+      "original_sha256": "fd3a56ae11011fe0f477ed0c39ab423a04a276e58937efd470cb36f8b4976e30"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/continuous_mock_approach.py",
+      "original_sha256": "77570ce8149b6f7b14535a23457279cf3881a9a08921628fd4d337739eecb15e"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/decoupled_stereo.py",
+      "original_sha256": "5022d04977588df035bd1364f632d99fcd83e12248d87649394ad57809648ff2"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/full_mock_docking_geometry.py",
+      "original_sha256": "bd239854ddd70334df24b6812ee2901825ba4068cca4e48add4bb25462c48eb9"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/full_mock_slam_docking.py",
+      "original_sha256": "eb2cba5c3a22087ccc1d8da0907a2079978a9dbbfbe4f5a0adb6eea0490a4165"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/gps_imu_quay_approach.py",
+      "original_sha256": "551a5cfef4c420c3d88660c849f06c9ece208f7119f732ea2aed09b6c68ff256"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/incremental_mock_mapping.py",
+      "original_sha256": "b7dcf50d80017447dc5a8df77ff43982a8c1c83274dac11253c822359e9975bc"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_berth_geometry.py",
+      "original_sha256": "657bfb5f96d669c54e45b177125d4a2a58e010cd17da0cc4af29b5ae0a4df6f8"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_curvature_control.py",
+      "original_sha256": "a9b054f87c453724d56c2ea8191ad66db0b0faad9dca78d3285566ce7b6fd771"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_reverse_control.py",
+      "original_sha256": "61714007f6256c471e44c7c3284d295d12a4429b21990ea2249addb8ea156c1a"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_reverse_planner.py",
+      "original_sha256": "cfc4ff61b2f07dbc90469faf87f7e44adcfe54f2171750922ca420bfa9a20c5e"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mapped_stereo_support.py",
+      "original_sha256": "498af045e732849e6a1dd1f1598fd49473281555715d3fece14c52d2468f281f"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mock_docking_maps.py",
+      "original_sha256": "e25d5988da140da8cbdef21788747dc55041f32b7510c5240dd4558f677a10e3"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/mock_slam_provider.py",
+      "original_sha256": "9bc1bd03d392415cd8ead70e951f6a14a35f8d5042c67b44ff4c85c70bc2b9c3"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/post_pair_docking.py",
+      "original_sha256": "f85459acb5a436f6d7b7752e0bd4c2a63a1ea6df4ded569b0f8e47a4c434bf79"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/post_pair_progress.py",
+      "original_sha256": "eb43cf9bce4b0b54cd98be45161d24fc56d23c849dff0ac93f62a47760bd5057"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/run_semantic_slam_docking.py",
+      "original_sha256": "2a95dc43981d4d8acd4816b2ac71d47604a69ea412e9c892f3037603603ebae0"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_berth_approach.py",
+      "original_sha256": "3bab4ace32994a13024bb02ddba00e139755e375571d92189063755dd0182e05"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_command_guard.py",
+      "original_sha256": "26eb74fd8922f377b427f1b9160119e6449939e9c5a75f94c6aaf04f7da32049"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_dataset.py",
+      "original_sha256": "b88b8bcfaa441e4226d999e97b8f79a22c453fb5695dfd3ab0baa228bcd34a5b"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_known_map_trial.py",
+      "original_sha256": "5d2f9ac49e36ba82f7f534b05084750f4ba9509642ff736418368fca6697a48e"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_semantic_depth.py",
+      "original_sha256": "bb426b0e3a40d3998dc5d251ccd01d344f75e22c53c3c7294871a476db73c5b6"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_frames.py",
+      "original_sha256": "70460a6f0c29c8bb54dc5672233d99cc08578a27e8b665e0f59ba67644990c9f"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_imu_stereo.py",
+      "original_sha256": "443485e0391fb59a36b216379e51b772514ced35545e40046220b604015cdeb7"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_localisation.py",
+      "original_sha256": "b1fbee868f368f996c6ead506de91f91dd0ab23abc078086daa233e4db8cceca"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_slam_semantic.py",
+      "original_sha256": "e02d4d1c8c3219913ddc763d47b80a0061fcbea23fe515c4f3fb84dd088f715b"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_stereo_rate_audit.py",
+      "original_sha256": "c573ec1885c1a5e126ae4135a5fc186da4fd89c2881e2e6938f894cc7b3a8c41"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_temporal_depth.py",
+      "original_sha256": "a4316c4a6198a336cac426d1dd9e6b83d00e9c85289f3ba201d29f8a07038be3"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/vessel_terminal_docking.py",
+      "original_sha256": "bb4df297143a53ef3ac987d50384c9ab14ce2685d6157f740187117772902521"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/semantic_slam_docking.py",
+      "original_sha256": "5045ceab34f7540bf0d8faff3413fabc8ddaeef2549d3463447de6ca5be6bb30"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/stage_timing.py",
+      "original_sha256": "4b35a18378023a7b26c71bab3e1c2807ca225325cab8e60d3afa903b7e791bbd"
+    },
+    {
+      "path": "experiments/wave_docking/baseline/tools/stereo_adapter.py",
+      "original_sha256": "79525957db95c2be8cb85e6ec064afcc16ac1dbafbdf5e7a10401bdf38a4a907"
+    },
+    {
+      "path": "experiments/wave_docking/export_clean_maps.py",
+      "original_sha256": "ead2b471b9b4a1006432675d8cf0754db656844ea0221fbd589580dd5c7dec0c"
+    },
+    {
+      "path": "experiments/wave_docking/mobile_water.py",
+      "original_sha256": "ac538b0e37bad121dc60d38e148c31016ef9f346672d40a41b33f2f0b1b2e27c"
+    },
+    {
+      "path": "experiments/wave_docking/run_wave_docking.py",
+      "original_sha256": "4fc9c61e4c1229aada5e55d5ea141a86680dd731d83a62ac720b5bd401253fab"
+    },
+    {
+      "path": "experiments/wave_docking/test_command_timing.py",
+      "original_sha256": "a37757782c78e2b75cb1868afb68f8e839c5ffcdca01953980a56596d63384a5"
+    },
+    {
+      "path": "experiments/wave_docking/test_mobile_water.py",
+      "original_sha256": "6bac6406f2545919512a148daaa48b477551611933c97ee18d726866e5adcbb0"
+    },
+    {
+      "path": "experiments/wave_docking/test_wave_mapping.py",
+      "original_sha256": "6801aac31eb015b42635941f3d5b2b960375705337e6de3110481f3bd3b0c6ac"
+    },
+    {
+      "path": "experiments/wave_docking/wave_command_timing.py",
+      "original_sha256": "d8b3d01c360ef1b2f6c9064351354f9dbb3214df7908f9f4bca854673b6c07c9"
+    },
+    {
+      "path": "experiments/wave_docking/wave_control.py",
+      "original_sha256": "4d67a7c7e7c8238bffe1afa499a6502923372c5a1d621b37ec698686539041bf"
+    },
+    {
+      "path": "experiments/wave_docking/wave_docking.py",
+      "original_sha256": "17611f444f9681b7ee2da15037f29f0a171e866b0b6db7a1357feb274bc6ad98"
+    },
+    {
+      "path": "experiments/wave_docking/wave_mapping.py",
+      "original_sha256": "c173466ec7971aad988394c10c51254546acb8c4f3eeb40d5f614803e1076e09"
+    },
+    {
+      "path": "experiments/wave_docking/wave_report_process.py",
+      "original_sha256": "aa8433b0db523e2baaeed2fe144643ad7bd8d2e6643ff4b2ccee4bd318ca547f"
+    },
+    {
+      "path": "experiments/wave_docking/wave_semantic.py",
+      "original_sha256": "b05b59d58ff9f1d20aecf6ed1901fb4775e88248eca2a4142cfb7e8651b4eca2"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/close_range_stereo.json",
+      "original_sha256": "220caaa239fe6a6527acf569cc7f206fa36ba5634bef4af03959378065d966a6"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/drift_recovery.py",
+      "original_sha256": "c4170fea234bf3a113ed1dff821042c478d60004643c860a5be65ee1a681dfc2"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/drive_node.py",
+      "original_sha256": "9cb6aeff210c9c7106b1556b8961bd891678d4329d3911f80e5a3c98f01e9d35"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/free_motion.py",
+      "original_sha256": "5ba06ca06bf638062dd5256808c6d78e0c952b2ffd77f345add2479e2c2ddf37"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/near_quay.py",
+      "original_sha256": "9d77104abb9d49aef095c074f13e5e767abe3e5572b712c3328a0a5ae31451d7"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/path_progress.py",
+      "original_sha256": "8af37f2761ab763a768f4d6c407f33aeeacb1222f057de7477c929b6a12e95bc"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/qualify.py",
+      "original_sha256": "987b1a40cc690c8c426e677d70ef5de266d9440e82fd53c33fd657e2e2aafb0f"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/recovery_step1.json",
+      "original_sha256": "2d8128ec474cce1b8b302512c13573e6c07bdfdd0d428e7a61d52212e4a4aaca"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/recovery_step2.json",
+      "original_sha256": "11151ee7f54e0c81c07e173c8bfead319759d7df824804aaffbb2b4adca69b13"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/replay_path_progress.py",
+      "original_sha256": "661b808d60ecfecb90e40c49776d7ea7067183ecc6b486baf325197dba5008c5"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/replay_recovery.py",
+      "original_sha256": "4fcfadd8e6739c215b1523acf0dbc8c2e281fb4cb37df937bc6ba7423dd2ae01"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/report_recovery.py",
+      "original_sha256": "b9adb52aa64254b779a53202fb584498274fdd235cf91c2904d11393d8c37a02"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/run_wave_docking.py",
+      "original_sha256": "18f7b53c315674a48d0f8df5fc167fe0a331cbb2a1921971758343e1de146dc5"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/short_start.py",
+      "original_sha256": "92a0ea21843670b7098f7b3de2a7029d4b746c3f22036012391b5e2e9ebcb6de"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/slam_matrix.py",
+      "original_sha256": "026146695017626d269671d114a303d9c27ba06bae2bd972019f6e7e57ea5ad0"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/slam_processing.json",
+      "original_sha256": "1b525c09627bd9a2ffacf03c28caa25bc3b1f781f4910ef3516a103916f25abd"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/summarize_run.py",
+      "original_sha256": "3780b5f0d29d416ad671cc88d695ee8d24b0a5354b8a58e6d74b2f14693136b5"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_free_motion.py",
+      "original_sha256": "0f1180851e2ea302c437fe1d770654b72c3b29a27f87352a0a7ec3e7eae9ddb6"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_goal_selection_distance.py",
+      "original_sha256": "56c14e9f0af93036ceb0ef80225635bff122754fed715f3a9885b38de2e3ba9b"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_near_quay.py",
+      "original_sha256": "709f3f34b79c1995fc92e07e12a213330ab77a089136c0e9249a8c9ac384fe98"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_path_progress.py",
+      "original_sha256": "dcc97d62cc1306a42f83e88772efbe0d943cf29c6ea8b8a6e5c314ff19d959c6"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_short_start.py",
+      "original_sha256": "99cc5f01c0684e368d3f38a5c4f90c99738fdc791f97ee576b0d40cc55c3fcad"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_config.json",
+      "original_sha256": "1902f8cd6cfa04182dad7958244c808fe45b4af59fb4bab7e6f83d07c55eb56f"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_docking.py",
+      "original_sha256": "a00b56c69ac4b7fdaf5fe2bde9662e409abff8aa727ec06ab5e4234275283112"
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/wave_semantic.py",
+      "original_sha256": "61ee17df7bd13c07158229759939e0371cb2816ab1e0e9092b21768b894a55b4"
+    },
+    {
+      "path": "launch/vessel_site.launch.py",
+      "original_sha256": "21e748d48653e395f0dbedc5754bfce810f7025d67764eb0e4c5d88c854bdab8"
+    },
+    {
+      "path": "launch/vessel_stereo_inertial_slam.launch.py",
+      "original_sha256": "41d8eb442e1f81edd4b97549cf42f012e4c2558bfa36f27a1a9ad3d6d9776003"
+    },
+    {
+      "path": "src/vessel_dataset_simulator.cpp",
+      "original_sha256": "8b1ad6dd01f05b1e040ad75001694fc2a46811b68a9ea144aee463ce652f4e88"
+    },
+    {
+      "path": "src/vessel_semantic_features.cpp",
+      "original_sha256": "35004ffbbd30fe40dbfa7b753e41cf10fc4a9981fd4c98d15823ab9f346096ef"
+    },
+    {
+      "path": "src/vessel_slam_simulator.cpp",
+      "original_sha256": "dedcaec948fa44fc56301db9350d19ac404b04aae93f835959886aa3ceadc584"
+    },
+    {
+      "path": "src/vessel_timing_trace.hpp",
+      "original_sha256": "c6174f206504fdcc67ab40721c7c53a9469a8c333c5218903af1b88017663ba7"
+    },
+    {
+      "path": "tests/semantic_feature_ros_conversion.cpp",
+      "original_sha256": "522911a78c924ad53201377e5bbc8e25ba939d7f529230b36bc45bf25920c1b5"
+    },
+    {
+      "path": "tests/test_vessel_graph_map.py",
+      "original_sha256": "0e8e3f28eeaefb98b4bf0b88dc93577edde15cd8a4f44621ded7ec066c12f885"
+    },
+    {
+      "path": "tests/test_vessel_semantic_features.py",
+      "original_sha256": "fb6222cc695efff12db8e948425ca0c7157d751ea4e05c5e129724b28be9d29f"
+    },
+    {
+      "path": "tests/test_vessel_semantic_shutdown.py",
+      "original_sha256": "700bc49d1cd7ec13fe34fb694bd1547742db882a3dbea1f1e445c1e89763d417"
+    },
+    {
+      "path": "tests/test_vessel_static_feature_retention.py",
+      "original_sha256": "a080e6e9d1405bc82161ac3e822c3eed1946d8ec2ce00d620c33e210cb244449"
+    },
+    {
+      "path": "tests/test_vessel_vo_geometry.py",
+      "original_sha256": "057705bc7e5607139cc7ae9a5e4bb0bce0e1e092136f4569392a3c96cb45fd2d"
+    },
+    {
+      "path": "tests/test_vessel_wave_pose.py",
+      "original_sha256": "b14394ef9f62cf8bac585972d77def2659daded21bc9d22ce824d5200c3acb73"
+    },
+    {
+      "path": "tools/berth_path_demo.py",
+      "original_sha256": "1ee9e4d1af00b06d98d454a8a944b79c70bf90ec99bca4bd236a33ca2d423ee6"
+    },
+    {
+      "path": "tools/build_vessel_site.py",
+      "original_sha256": "1375ac4bb5abd5419b90da6fc520142b11b785413baee29b0f5b3f193ea7371f"
+    },
+    {
+      "path": "tools/build_site_environment.py",
+      "original_sha256": "45f12c11e98d6c6bbebc2e902f583061c458e8204a48f7f2713cdac2de1cd5d4"
+    },
+    {
+      "path": "tools/continuous_mock_approach.py",
+      "original_sha256": "77570ce8149b6f7b14535a23457279cf3881a9a08921628fd4d337739eecb15e"
+    },
+    {
+      "path": "tools/decoupled_stereo.py",
+      "original_sha256": "5022d04977588df035bd1364f632d99fcd83e12248d87649394ad57809648ff2"
+    },
+    {
+      "path": "tools/evaluate_vessel_imu.py",
+      "original_sha256": "248142119909be69524e99fb111cfe35eb35d5cd848ec00ea6c554a3b9908a7d"
+    },
+    {
+      "path": "tools/evaluate_vessel_slam.py",
+      "original_sha256": "8d8cfa2e960e345929518ffc477f63350cf16cf77742dfe05f62c01fd1612646"
+    },
+    {
+      "path": "tools/evaluate_vessel_slam_qualification.py",
+      "original_sha256": "9778c077e398b387b7f9771605f6f0514034b838de24c8cac16a36e56f14bd23"
+    },
+    {
+      "path": "tools/evaluate_vessel_slam_replay.py",
+      "original_sha256": "5dc40b79c649a9c09277a03aab533507833f5723c012c29ce26868c927a1112f"
+    },
+    {
+      "path": "tools/full_mock_docking_geometry.py",
+      "original_sha256": "bd239854ddd70334df24b6812ee2901825ba4068cca4e48add4bb25462c48eb9"
+    },
+    {
+      "path": "tools/full_mock_slam_docking.py",
+      "original_sha256": "eb2cba5c3a22087ccc1d8da0907a2079978a9dbbfbe4f5a0adb6eea0490a4165"
+    },
+    {
+      "path": "tools/gps_imu_quay_approach.py",
+      "original_sha256": "551a5cfef4c420c3d88660c849f06c9ece208f7119f732ea2aed09b6c68ff256"
+    },
+    {
+      "path": "tools/incremental_mock_mapping.py",
+      "original_sha256": "b7dcf50d80017447dc5a8df77ff43982a8c1c83274dac11253c822359e9975bc"
+    },
+    {
+      "path": "tools/mapped_berth_geometry.py",
+      "original_sha256": "657bfb5f96d669c54e45b177125d4a2a58e010cd17da0cc4af29b5ae0a4df6f8"
+    },
+    {
+      "path": "tools/mapped_curvature_control.py",
+      "original_sha256": "a9b054f87c453724d56c2ea8191ad66db0b0faad9dca78d3285566ce7b6fd771"
+    },
+    {
+      "path": "tools/mapped_reverse_control.py",
+      "original_sha256": "61714007f6256c471e44c7c3284d295d12a4429b21990ea2249addb8ea156c1a"
+    },
+    {
+      "path": "tools/mapped_reverse_planner.py",
+      "original_sha256": "cfc4ff61b2f07dbc90469faf87f7e44adcfe54f2171750922ca420bfa9a20c5e"
+    },
+    {
+      "path": "tools/mapped_stereo_support.py",
+      "original_sha256": "498af045e732849e6a1dd1f1598fd49473281555715d3fece14c52d2468f281f"
+    },
+    {
+      "path": "tools/mock_docking_maps.py",
+      "original_sha256": "e25d5988da140da8cbdef21788747dc55041f32b7510c5240dd4558f677a10e3"
+    },
+    {
+      "path": "tools/mock_slam_provider.py",
+      "original_sha256": "9bc1bd03d392415cd8ead70e951f6a14a35f8d5042c67b44ff4c85c70bc2b9c3"
+    },
+    {
+      "path": "tools/post_pair_docking.py",
+      "original_sha256": "f85459acb5a436f6d7b7752e0bd4c2a63a1ea6df4ded569b0f8e47a4c434bf79"
+    },
+    {
+      "path": "tools/post_pair_progress.py",
+      "original_sha256": "eb43cf9bce4b0b54cd98be45161d24fc56d23c849dff0ac93f62a47760bd5057"
+    },
+    {
+      "path": "tools/restore_saved_map_pngs.py",
+      "original_sha256": "5077c43d1f96ccd32bdb80b01bac2a9931488740d40112f22ed5c4d31f2e8eed"
+    },
+    {
+      "path": "tools/vessel_berth_approach.py",
+      "original_sha256": "3bab4ace32994a13024bb02ddba00e139755e375571d92189063755dd0182e05"
+    },
+    {
+      "path": "tools/vessel_command_guard.py",
+      "original_sha256": "26eb74fd8922f377b427f1b9160119e6449939e9c5a75f94c6aaf04f7da32049"
+    },
+    {
+      "path": "tools/vessel_dataset.py",
+      "original_sha256": "b88b8bcfaa441e4226d999e97b8f79a22c453fb5695dfd3ab0baa228bcd34a5b"
+    },
+    {
+      "path": "tools/vessel_graph_map.py",
+      "original_sha256": "0a52848def6727a3c5c2fd93cbce534d8841a97c9d3713e3e0b5f884ad366f68"
+    },
+    {
+      "path": "tools/vessel_known_map_trial.py",
+      "original_sha256": "5d2f9ac49e36ba82f7f534b05084750f4ba9509642ff736418368fca6697a48e"
+    },
+    {
+      "path": "tools/vessel_manual_control.py",
+      "original_sha256": "f3e977b85e5c0b1af6b6f95787c8268bab1fd1e9c38d6def6ebce56d03c44c29"
+    },
+    {
+      "path": "tools/vessel_semantic_depth.py",
+      "original_sha256": "3795049f1f994f347fdcba8fcffe2c46211e84e4d198e381f7e42118fbb6c096"
+    },
+    {
+      "path": "tools/vessel_semantic_features.py",
+      "original_sha256": "acd5ca4f7b84fc7f047a3f69382506700dee86a04e2c4d6d57d853edf7127637"
+    },
+    {
+      "path": "tools/vessel_slam_frames.py",
+      "original_sha256": "70460a6f0c29c8bb54dc5672233d99cc08578a27e8b665e0f59ba67644990c9f"
+    },
+    {
+      "path": "tools/vessel_slam_imu_stereo.py",
+      "original_sha256": "7c8f12ef47e78654381408347be3ee3dffac5143a32b7398bbbcadec5900f4de"
+    },
+    {
+      "path": "tools/vessel_slam_localisation.py",
+      "original_sha256": "b1fbee868f368f996c6ead506de91f91dd0ab23abc078086daa233e4db8cceca"
+    },
+    {
+      "path": "tools/vessel_slam_semantic.py",
+      "original_sha256": "b1e6f3635b5d3d2ce0aa6bb1e538fc25b44b0fb61eeeeb67f9a4bbe35b36b7fe"
+    },
+    {
+      "path": "tools/vessel_static_feature_retention.py",
+      "original_sha256": "4c64553bf983ac2ac239c470b7aed7da80d7adc2113f690c3f483412b4218dc5"
+    },
+    {
+      "path": "tools/vessel_stereo_rate_audit.py",
+      "original_sha256": "c573ec1885c1a5e126ae4135a5fc186da4fd89c2881e2e6938f894cc7b3a8c41"
+    },
+    {
+      "path": "tools/vessel_temporal_depth.py",
+      "original_sha256": "a4316c4a6198a336cac426d1dd9e6b83d00e9c85289f3ba201d29f8a07038be3"
+    },
+    {
+      "path": "tools/vessel_terminal_docking.py",
+      "original_sha256": "bb4df297143a53ef3ac987d50384c9ab14ce2685d6157f740187117772902521"
+    },
+    {
+      "path": "tools/vessel_wave_pose.py",
+      "original_sha256": "caf2abd0463af9113ee461bc21b3aff302e9cfb37bd60409c9caeb5dce2a5f8a"
+    },
+    {
+      "path": "tools/semantic_slam_docking.py",
+      "original_sha256": "5045ceab34f7540bf0d8faff3413fabc8ddaeef2549d3463447de6ca5be6bb30"
+    },
+    {
+      "path": "tools/stage_timing.py",
+      "original_sha256": "4b35a18378023a7b26c71bab3e1c2807ca225325cab8e60d3afa903b7e791bbd"
+    },
+    {
+      "path": "tools/stereo_adapter.py",
+      "original_sha256": "79525957db95c2be8cb85e6ec064afcc16ac1dbafbdf5e7a10401bdf38a4a907"
+    },
+    {
+      "path": "tools/site_weather_effects.py",
+      "original_sha256": "06e0445b7c3190b8a235d18309ada5b1dd83cd65b5980a32fa6b076d232294a5"
+    },
+    {
+      "path": "tools/site_weather_node.py",
+      "original_sha256": "cad7526842536b63a511759769a88bb04d7d990dd7211f126725121c91c78869"
+    }
+  ],
+  "runtime_robot_namespace": "selene",
+  "third_party_assets_bundled": false
+}
