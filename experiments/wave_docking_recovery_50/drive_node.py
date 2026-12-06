@@ -14,17 +14,20 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'tools'), str(HERE.parent/'wave_docking')]
 import numpy as np
+from scipy.spatial.transform import Rotation
 import rclpy
 from rclpy.clock import Clock, ClockType
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import JointState
 from nav_msgs.msg import Odometry
+from rtabmap_msgs.msg import OdomInfo
 from std_msgs.msg import String, Float64MultiArray
 from gps_imu_quay_approach import Approach
 from wave_control import imu_planar_yaw_rate
 from free_motion import AzimuthDrive, guidance
 from path_progress import route_target
 from drift_recovery import DriftCompensator, motion_limits
+from predictive_tracking import make_drift
 from near_quay import approach_speed
 
 
@@ -47,7 +50,7 @@ class FreeDrive(Approach):
         self.output, self.cfg = output, cfg
         self.motion_cfg = cfg['wave_control']['free_motion']
         self.drive = AzimuthDrive(ROOT/'data/vehicle_assets/drones/selene.scn', self.motion_cfg)
-        self.drift = DriftCompensator(self.motion_cfg['drift'])
+        self.drift = make_drift(self.motion_cfg)
         self.reference = None
         self.reference_epoch = None
         self.callback_max_s = {}
@@ -61,12 +64,15 @@ class FreeDrive(Approach):
         self.last_ros = None
         self.last_publish = None
         self.rate = 0.
+        self.vo_lost = None
+        self.vo_stamp = None
         self.log = (output/'drive.jsonl').open('x', buffering=1)
         self.commanded_angles = self.angles.copy()
         for timer in list(self.timers):
             self.destroy_timer(timer)
         self.create_subscription(String, '/selene/free_motion/intent', self.receive, 1)
         self.create_subscription(Odometry, '/localization/odometry', self.localisation, 10)
+        self.create_subscription(OdomInfo, '/selene/slam/odom_info', self.vo_status, 10)
         self.create_subscription(JointState, '/servo_states', self.servos, 10)
         self.create_subscription(String, '/selene/control/status', self.guard, 10)
         self.telemetry = self.create_publisher(String, '/selene/free_motion/telemetry', 1)
@@ -94,7 +100,16 @@ class FreeDrive(Approach):
         if self.pose is not None and stamp <= self.pose['stamp']:
             return
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
-        self.pose = dict(stamp=stamp, xy=[p.x,p.y], yaw=yaw, velocity=[v.x,v.y])
+        velocity = [v.x, v.y]
+        if self.motion_cfg.get('predictive_tracking'):
+            # Twist is child-frame FLU, including wave roll/pitch/heave. First
+            # rotate all THREE components into map, then express horizontal
+            # velocity in the heading frame used by the planar controller.
+            world = Rotation.from_quat([q.x, q.y, q.z, q.w]).apply([v.x, v.y, v.z])
+            c, s = math.cos(yaw), math.sin(yaw)
+            velocity = (np.array([[c, s], [-s, c]]) @ world[:2]).tolist()
+        self.pose = dict(stamp=stamp, xy=[p.x,p.y], yaw=yaw, velocity=velocity,
+                         body_velocity=[v.x,v.y,v.z], quaternion=[q.x,q.y,q.z,q.w])
         self.pose_covariance_diagonal = [float(msg.pose.covariance[i*7]) for i in range(6)]
 
     @measured_callback('servos')
@@ -103,6 +118,19 @@ class FreeDrive(Approach):
         names = [f'selene/Joint{i}' for i in range(1, 5)]
         if all(n in values for n in names) and np.isfinite([values[n] for n in names]).all():
             self.angles = [values[n] % (2*math.pi) for n in names]
+
+    def vo_status(self, msg):
+        """Diagnostic only: VO loss never changes route, target, speed or PWM."""
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        if self.vo_stamp is not None and stamp <= self.vo_stamp:
+            return
+        lost = bool(msg.lost)
+        if lost != self.vo_lost:
+            self.log.write(json.dumps(dict(kind='visual_tracking', stamp_s=stamp,
+                lost=lost, inliers=int(msg.inliers), route_generation=self.intent.get('path_generation'),
+                pose_source='/localization/odometry', speed_policy='unchanged',
+                mode='IMU_EKF_propagation' if lost else 'visual_tracking'))+'\n')
+        self.vo_stamp, self.vo_lost = stamp, lost
 
     def receive(self, msg):
         began = time.monotonic()
@@ -169,7 +197,7 @@ class FreeDrive(Approach):
         elif mode == 'path' and not self.halted and self.pose is not None and self.plan is not None:
             path_motion = motion_limits(self.motion_cfg, self.intent.get('recovery_active', False))
             speed, speed_audit = approach_speed(self.intent['speed'], self.pose['xy'],
-                self.intent.get('quay_entrance'), self.motion_cfg)
+                self.intent.get('quay_entrance'), self.motion_cfg, self.intent.get('stop_pose'))
             desired, self.index, tracking = guidance(self.plan,
                 [*self.pose['xy'], self.pose['yaw']], self.index, speed, path_motion)
             if speed_audit is not None:
@@ -183,6 +211,10 @@ class FreeDrive(Approach):
                 tracking.update(drift)
             neutral = False
         bias = self.drift.feedforward(imu_enu_yaw)
+        if neutral and hasattr(self.drift, 'previous_request'):
+            self.drift.previous_request = np.zeros(2)
+        self.drive.fixed_azimuth_active = (mode == 'path' and
+            self.motion_cfg.get('allocation_mode') == 'fixed_diagonal')
         pwm, angles, audit = self.drive.step(desired, measured, self.angles, now, limit, neutral, bias)
         if not neutral:
             self.drift.observe_correction(audit['delivered_wrench'], imu_enu_yaw, source, mode,
@@ -202,6 +234,7 @@ class FreeDrive(Approach):
             measured_servo_rad=self.angles, commanded_servo_rad=angles,
             pose=self.pose, pose_covariance_diagonal=self.pose_covariance_diagonal,
             pose_age_s=None if self.pose is None else now-self.pose['stamp'],
+            vo_lost=self.vo_lost, vo_source_stamp_s=self.vo_stamp,
             imu_age_s=now-self.imu_stamp, tracking=tracking, **audit)
         self.last_publish = ended
         log_start = time.monotonic()

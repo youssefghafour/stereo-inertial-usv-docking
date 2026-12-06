@@ -37,12 +37,16 @@ def corrected_pose(message, transform):
 
 class Localisation(Node):
     def __init__(self):
-        super().__init__('vessel_slam_localisation')
+        super().__init__('selene_slam_localisation')
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.publisher = self.create_publisher(Odometry, '/localization/odometry', 20)
         self.pending = None
         self.last_stamp = -1
+        self.last_transform = None
+        self.correction_held = False
+        self.continue_with_last_map_correction = bool(self.declare_parameter(
+            'continue_with_last_map_correction', False).value)
         self.create_subscription(Odometry, '/selene/slam/odom', self.receive, 20)
         self.create_timer(0.01, self.publish)
 
@@ -59,7 +63,21 @@ class Localisation(Node):
         try:
             transform = self.buffer.lookup_transform('map', message.header.frame_id, stamp)
         except TransformException:
-            return
+            # Continue only from a previously established map/odom relationship
+            # and a NEW EKF sample. Never repeat an old pose with a fresh stamp.
+            transform = self.last_transform
+            if (not self.continue_with_last_map_correction or transform is None or
+                    transform.child_frame_id != message.header.frame_id):
+                return
+            held = True
+        else:
+            self.last_transform = copy.deepcopy(transform)
+            held = False
+        if held != self.correction_held:
+            self.get_logger().info(
+                'Map correction held; advancing with EKF pose' if held else
+                'Timestamped map correction available again')
+        self.correction_held = held
         result = corrected_pose(message, transform)
         self.publisher.publish(result)
         self.last_stamp = stamp.nanoseconds

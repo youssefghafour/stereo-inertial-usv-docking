@@ -1,0 +1,24 @@
+{
+  "maximum_sway_speed_mps": 0.1,
+  "maximum_reverse_speed_mps": 0.1,
+  "maximum_yaw_rate_rad_s": 0.15,
+  "locked_detection_period_s": 3.0,
+  "drift": {
+    "velocity_tau_s": 0.6,
+    "prediction_s": 1.0,
+    "cross_track_kp": 0.5,
+    "recovery_enter_m": 1.0,
+    "recovery_exit_m": 0.2,
+    "recovery_surge_mps": 0.3,
+    "recovery_sway_mps": 0.1,
+    "force_tau_s": 8.0,
+    "maximum_correction_force_n": 4.0
+  },
+  "near_quay_speed_mps": 0.2,
+  "near_quay_distance_m": 1.5,
+  "tracking_lookahead_time_s": 1.8333333333333335,
+  "tracking_lookahead_min_m": 0.18,
+  "tracking_lookahead_max_m": 0.55,
+  "final_stop_distance_m": 0.5,
+  "final_stop_speed_mps": 0.1
+}

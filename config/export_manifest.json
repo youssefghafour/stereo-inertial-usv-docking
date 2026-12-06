@@ -14,6 +14,12 @@
       "symlink": false
     },
     {
+      "path": "FILES.txt",
+      "sha256": "644a59768b0d05f114d3463522fa8efdd09492d2d22342f6a161b2850ac40156",
+      "bytes": 15087,
+      "symlink": false
+    },
+    {
       "path": "LICENSE",
       "sha256": "1412173f3bf4b40b8ac5d5750a7e1912fd41d3e0f5898881fc5e71ff9efedb5d",
       "bytes": 438,
@@ -21,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "bae988dc6c610de573bcf18fc60cd8d4d66e54b1e96238e2ef68eced65e04d51",
-      "bytes": 5228,
+      "sha256": "0182fba8c2874923e197070b1666e7bd3c3f8ccb8a88a00976006e99b5d57127",
+      "bytes": 6036,
       "symlink": false
     },
     {
@@ -273,14 +279,38 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "030f57c88d0aa241ae7c15e86430ca4a5486d013353832a12b220a509ce382ca",
-      "bytes": 3281,
+      "sha256": "5c6b1b3d3179e69ddbde93022f5553ce2ac6a34723e929f4798c87a56ff405a5",
+      "bytes": 3716,
+      "symlink": false
+    },
+    {
+      "path": "docs/CONTROL_UPDATE_VALIDATION.md",
+      "sha256": "3bc68877a33ba92d0ca38637272e378036cd0c454ea34bd4f8b72aa17a733183",
+      "bytes": 1697,
       "symlink": false
     },
     {
       "path": "docs/EXPORT_VALIDATION.md",
       "sha256": "653316dcbdd041bb9a952e0cdd38485871f7c59c76671d048863855fb4f78abe",
       "bytes": 2060,
+      "symlink": false
+    },
+    {
+      "path": "docs/PREDICTIVE_CONTROL.md",
+      "sha256": "93435032634d42ac11763d3809edf15674f0f17cc01f15fb077086b79e632f52",
+      "bytes": 7185,
+      "symlink": false
+    },
+    {
+      "path": "docs/control_update_tests.txt",
+      "sha256": "b42c5faf3464b268e7d068114bc4871a0581e732e3e0ac263ba28b4a40996039",
+      "bytes": 588,
+      "symlink": false
+    },
+    {
+      "path": "docs/control_update_validation.json",
+      "sha256": "0896f5d4aac1650b9e3dc5f722a4436ceddad6d2526fe54a61aacafd51451046",
+      "bytes": 1705,
       "symlink": false
     },
     {
@@ -450,12 +480,6 @@
       "sha256": "69823205eceddc6d2155dcfb312cc2028a7ee5d38bdaec8be1cd9d5336a5784f",
       "bytes": 911,
       "symlink": false
-    },
-    {
-      "path": "experiments/wave_docking/baseline/data",
-      "sha256": "07bdde1855b22b0abd230c20fc83bd99165c6ae6109f903e429ec918c50955e0",
-      "bytes": 13,
-      "symlink": true
     },
     {
       "path": "experiments/wave_docking/baseline/tools/berth_path_demo.py",
@@ -735,20 +759,50 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/drive_node.py",
-      "sha256": "605a293b467f636589d3a564d8e40afbb9c69dc5d75ad22511ce112e55a5c18d",
-      "bytes": 11881,
+      "sha256": "84449149a6f96c7c4bc0ff3c81c7f31a7c4958e460ca477e3b0063c3c3141037",
+      "bytes": 13822,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/fixtures/manifest.json",
+      "sha256": "b006b35329b7017373a18b9a29131292642ae34d6b6be669d06b18953a834e4b",
+      "bytes": 1411,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/fixtures/predictive_motion.json",
+      "sha256": "18ddb88c32bfa94881ed4ba814194e9d986fecc5280ba64b031081730b771e2e",
+      "bytes": 666,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/fixtures/single_docking_route/accumulated_at_berth_lock.json",
+      "sha256": "8f4b4a573b35db738c79460716a65601070465a2cd18a2d8c6476b4989de31c7",
+      "bytes": 29763,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/fixtures/single_docking_route/accumulated_at_berth_lock.npz",
+      "sha256": "f74803808c65db5a616632eed7e95dc0bd9c132b02c9f1ecefe224b2b9a258b4",
+      "bytes": 79552,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/fixtures/single_docking_route/docking.json",
+      "sha256": "6072650af32b9b1614711636e1f0fc3b0daf277e284ff2b9947adf6b89847270",
+      "bytes": 5463,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/free_motion.py",
-      "sha256": "5ba06ca06bf638062dd5256808c6d78e0c952b2ffd77f345add2479e2c2ddf37",
-      "bytes": 11629,
+      "sha256": "1e592b12757ebfda1175eea09b3b42141eff871858a1c752cf661d0b5bfc6e95",
+      "bytes": 12202,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/near_quay.py",
-      "sha256": "9d77104abb9d49aef095c074f13e5e767abe3e5572b712c3328a0a5ae31451d7",
-      "bytes": 1416,
+      "sha256": "296e24de2c097d36c3697d5eb0780dafbe3554cd93b38d155b28b2e354798e65",
+      "bytes": 1826,
       "symlink": false
     },
     {
@@ -758,9 +812,21 @@
       "symlink": false
     },
     {
+      "path": "experiments/wave_docking_recovery_50/predictive_tracking.py",
+      "sha256": "0706bce0f44b3068d0c8a662b6df47664040b1b95bea73620a4bfe400e66c892",
+      "bytes": 6287,
+      "symlink": false
+    },
+    {
       "path": "experiments/wave_docking_recovery_50/qualify.py",
       "sha256": "3c89010e7f6658fcc2e4bcafb50bcf81f3d4a7722b97d1d2c75ca8c1b0a7c2cc",
       "bytes": 4290,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/qualify_predictive_tracking.py",
+      "sha256": "e051df1998c8eb0b66073d8b84bdb4b4507cec6c36f0c215d240701ffc5e84d9",
+      "bytes": 6630,
       "symlink": false
     },
     {
@@ -789,14 +855,20 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/run_wave_docking.py",
-      "sha256": "d684813fe038ba66a31eaa9a32c30a8a4f58c29e6807708bf5a2bcbb89ff9f2e",
-      "bytes": 18460,
+      "sha256": "c1f58a2c0b99f16037d008ef9ec881e76fd44a59fdb877dcfdb41a7ca02a1d93",
+      "bytes": 18656,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/single_docking_route.py",
+      "sha256": "6cac45d57290919dccddbef83aa37b50687b3a9bd276eba3c143a896413a0f6c",
+      "bytes": 2539,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/slam_matrix.py",
-      "sha256": "a5874dc739d6b44aff1558b5a657ee02efb986d5d28edc0178eb4aaf161fb2b6",
-      "bytes": 3010,
+      "sha256": "ed493669fe29d9e09221832154caa796fa7282a6c1243ceba4d5279bd50c5270",
+      "bytes": 4663,
       "symlink": false
     },
     {
@@ -813,26 +885,50 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_free_motion.py",
-      "sha256": "a15adb5c35d9c947410c1221b2668e698678de6dd75c551a065591fa9ce5c1c6",
-      "bytes": 16615,
+      "sha256": "bbbbb3364167a6764a37d4d21e5964069e147291a99dbea0d2de16ebcd71fe40",
+      "bytes": 16838,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_goal_selection_distance.py",
-      "sha256": "56c14e9f0af93036ceb0ef80225635bff122754fed715f3a9885b38de2e3ba9b",
-      "bytes": 3067,
+      "sha256": "edcb5033efe822448d31a1ea6dba86725831135f21a897f8577096b2a0b28ebb",
+      "bytes": 4205,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_near_quay.py",
-      "sha256": "a9775266a59f6e71a59f0711a7c317235108c3541147da13ca830fc0dd6b5a54",
-      "bytes": 3198,
+      "sha256": "635ff48b649fffe0ca3f8fa2000429ca0c237a1e24524566ae895e03bd263b16",
+      "bytes": 7324,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_path_progress.py",
       "sha256": "dcc97d62cc1306a42f83e88772efbe0d943cf29c6ea8b8a6e5c314ff19d959c6",
       "bytes": 6501,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_predictive_tracking.py",
+      "sha256": "acf595c3d6ea23ea804475868341fb63eb51f6aee3a379fadcfdd611bb0107a1",
+      "bytes": 7044,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_public_control_profile.py",
+      "sha256": "11dc0fd95726cca83bcc7934489660c321164894efb330b95dd1eb48cb12dab0",
+      "bytes": 2283,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_single_docking_route.py",
+      "sha256": "8ecf5ae30f7e5deb846d4375ec44dd9bb156fcd62f18715ac0bcdd91189dac81",
+      "bytes": 4911,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_tracking_continuity.py",
+      "sha256": "ff6d0e57dc6f6aa620ac0c8caeda3d25d8faa98d1505ec6b3b575782430fba2d",
+      "bytes": 5306,
       "symlink": false
     },
     {
@@ -843,8 +939,8 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/wave_docking.py",
-      "sha256": "a00b56c69ac4b7fdaf5fe2bde9662e409abff8aa727ec06ab5e4234275283112",
-      "bytes": 13095,
+      "sha256": "e2a2d06f9e40c6cd586405bdbd9d7dcb12a77848bea159812b553784c43d5b51",
+      "bytes": 19046,
       "symlink": false
     },
     {
@@ -885,8 +981,8 @@
     },
     {
       "path": "launch/vessel_stereo_inertial_slam.launch.py",
-      "sha256": "c0422cafe9fa86720356136e5a9353d7ba93b0681581ee14ffab9f2baee1e699",
-      "bytes": 14192,
+      "sha256": "9eb2edf8ed327e83bf6f4f7c171a75f6b3d171a95883ea5a68d4b80cbe1d325f",
+      "bytes": 14405,
       "symlink": false
     },
     {
@@ -1575,8 +1671,8 @@
     },
     {
       "path": "run_demo.sh",
-      "sha256": "6416878734eb82c000dab1ab615ef9f24de11de246987c38402013a2a815525a",
-      "bytes": 1785,
+      "sha256": "078a2f83326cbfb59015d047d2d8d9e74400440127596267a9d078bc1843ce5e",
+      "bytes": 2399,
       "symlink": false
     },
     {
@@ -1917,8 +2013,8 @@
     },
     {
       "path": "tools/vessel_slam_localisation.py",
-      "sha256": "5526f8444c975b78e1bceb9f5bbe04d0aebccccb21397a811ee656779bbd14e2",
-      "bytes": 2930,
+      "sha256": "d623e076f232a2a4ff3c0f482dac51419cda13825e6f5ffc7e49fc0dba94f315",
+      "bytes": 3882,
       "symlink": false
     },
     {
@@ -1956,15 +2052,6 @@
       "sha256": "caf2abd0463af9113ee461bc21b3aff302e9cfb37bd60409c9caeb5dce2a5f8a",
       "bytes": 3508,
       "symlink": false
-    },
-    {
-      "path": "FILES.txt",
-      "sha256": "644a59768b0d05f114d3463522fa8efdd09492d2d22342f6a161b2850ac40156",
-      "bytes": 15087,
-      "symlink": false
     }
-  ],
-  "upstream_assets_bundled": false,
-  "model_weights_bundled": false,
-  "instructor_environment_bundled": false
+  ]
 }

@@ -100,8 +100,11 @@ def test_follower_has_real_lateral_and_standstill_yaw_demands():
     assert np.allclose(v[:2],0) and v[2]>0
 
 
-def test_ros_drive_and_coordinator_ownership(tmp_path):
+def test_ros_drive_and_coordinator_ownership(tmp_path, monkeypatch):
     import rclpy
+    import gps_imu_quay_approach
+    # Test this checkout even when another docking_sim is in the ROS overlay.
+    monkeypatch.setattr(gps_imu_quay_approach, 'get_package_share_directory', lambda _: str(ROOT))
     from drive_node import FreeDrive
     cfg=json.loads((ROOT/'config/full_mock_slam_internal_docking.json').read_text())
     cfg.update(json.loads((ROOT/'config/vessel_post_pair_docking.json').read_text()))

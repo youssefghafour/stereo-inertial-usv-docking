@@ -16,6 +16,7 @@ from nav_msgs.msg import Path as RosPath
 from full_mock_docking_geometry import goal_metrics
 from post_pair_progress import outside_distance
 from free_motion import free_plan, validate_remaining_route
+from single_docking_route import plan_complete_route
 from drift_recovery import recovery_decision
 from decoupled_stereo import plain
 import numpy as np
@@ -71,6 +72,19 @@ class FreeDocking(previous.WaveDocking):
     def gps_car_like(self):
         if self.halted or self.done or self.start_stamp is None or self.now()-self.start_stamp<self.cfg.get('departure_settle_s',0):
             return self.publish([1500.]*4)
+        if self.cfg.get('gps_end_at_selection_distance', False):
+            # Latch the 7 m crossing on the control clock, not on delayed RGB.
+            # Mapping remains active; a missing target/route cannot extend GPS guidance.
+            self.goal_selection_ready({'source': self.now()})
+            if getattr(self, 'goal_selection_opened_s', None) is not None:
+                if not getattr(self, 'gps_handover_logged', False):
+                    self.gps_handover_logged = True
+                    self.evidence.write('gps_control_ended', stamp_s=self.now(),
+                        crossing_stamp_s=self.goal_selection_opened_s,
+                        selection_distance_m=self.cfg['goal_selection_distance_m'],
+                        reason='selection_distance_reached',
+                        next_pose_source='/localization/odometry')
+                return self.publish([1500.]*4)
         self.intent('gps',goal=list(self.goal)[::-1],speed=self.ac['gps_cruise_speed_mps'])
 
     def goal_selection_ready(self, data):
@@ -144,12 +158,87 @@ class FreeDocking(previous.WaveDocking):
         gap = target.get('coarse_gap') if target else None
         entrance = None if gap is None else {key: gap[key] for key in
             ('entrance_centre', 'inward_centreline')}
-        self.intent('path',speed=speed,quay_entrance=entrance)
+        self.intent('path',speed=speed,quay_entrance=entrance,
+                    stop_pose=list(self.goal_pose) if self.phase=='INTERNAL_DOCKING' else None)
+
+    def retain_complete_route(self):
+        saved = getattr(self, 'complete_docking_route', None)
+        if not self.cfg.get('single_docking_route', False) or saved is None:
+            return False
+        # Reuse the exact same read-only path through phase and gate changes.
+        self.path = saved['plan']
+        self.path_goal_epoch = self.goal_epoch
+        self.reference_routes[self.goal_epoch] = self.path['path']
+        self.recovery_by_epoch[self.goal_epoch] = False
+        return True
+
+    def transition(self, phase, now):
+        super().transition(phase, now)
+        # The inherited ENTRY_MAPPING transition retires its pre-dock-only
+        # path. This profile already has the complete route, so restore it.
+        with self.lock:
+            self.retain_complete_route()
+
+    def retain_entry_path(self, now):
+        """Latch the accepted final route near the quay; caller owns self.lock."""
+        if (not self.cfg.get('freeze_entry_path_near_quay', False) or
+                self.phase != 'INTERNAL_DOCKING' or self.path is None or self.pose is None):
+            return False
+        frozen = getattr(self, 'frozen_entry_route', None)
+        if frozen is not None:
+            same_goal = np.allclose(frozen['goal'], self.goal_pose, atol=1e-6, rtol=0)
+            if same_goal and frozen['berth_id'] == self.landmarks.locked_id:
+                # Gate crossing changes the phase epoch, not the final endpoint.
+                self.path_goal_epoch = self.goal_epoch
+                self.reference_routes.setdefault(self.goal_epoch, self.path['path'])
+                self.recovery_by_epoch[self.goal_epoch] = False
+                return True
+            self.frozen_entry_route = None
+        if (self.path.get('recovery_active', False) or
+                not np.allclose(self.path['path'][-1], self.goal_pose, atol=1e-6, rtol=0)):
+            return False  # A temporary recovery route is not the complete entry path.
+        target = self.landmarks.target()
+        gap = target.get('coarse_gap') if target else None
+        if gap is None:
+            return False
+        distance = outside_distance(self.pose, gap)
+        if distance > self.cfg['wave_control']['free_motion']['near_quay_distance_m']:
+            return False
+        self.path = copy.deepcopy(self.path)
+        self.path['path'].setflags(write=False)
+        self.frozen_entry_route = dict(berth_id=self.landmarks.locked_id,
+            goal=list(self.goal_pose), generation=self.path_generation)
+        self.path_goal_epoch = self.goal_epoch
+        self.recovery_by_epoch[self.goal_epoch] = False
+        self.evidence.write('entry_path_frozen', stamp_s=now,
+            entrance_plane_distance_m=distance, path=self.path['path'],
+            **self.frozen_entry_route)
+        return True
+
+    def schedule_plan(self, now):
+        with self.lock:
+            if self.retain_complete_route() or self.retain_entry_path(now):
+                return
+        return super().schedule_plan(now)
+
+    def skip_frozen_path_job(self, job):
+        """Drop queued/in-flight replacements without changing route or PWM."""
+        complete = self.retain_complete_route()
+        if not complete and not self.retain_entry_path(self.now()):
+            return False
+        self.replan_completions += 1
+        self.evidence.write('replan', phase=self.phase, request=job['request'],
+            goal_epoch=job['epoch'], accepted=False, retained=True,
+            reason='complete_docking_route_locked' if complete else 'entry_path_frozen',
+            path_generation=self.path_generation)
+        return True
 
     def planning_job(self,job):
         if job['kind']!='path':return super().planning_job(job)
         began=time.monotonic()
         with self.lock:
+            if self.skip_frozen_path_job(job):
+                return
             reference=self.reference_routes.get(job['epoch'])
             recovering=self.recovery_by_epoch.get(job['epoch'],False)
             cross_velocity=self.latest_drift.get('reference_cross_velocity_mps',0.) if job['epoch']==self.goal_epoch else 0.
@@ -164,18 +253,25 @@ class FreeDocking(previous.WaveDocking):
                 self.cfg['wave_control']['free_motion']['drift'])
             if recovering:goal=rejoin
         validation = None
-        if (previous_plan is not None and
+        geometry = route_audit = None
+        complete_mode = self.cfg.get('single_docking_route', False)
+        if complete_mode:
+            plan, geometry, route_audit = plan_complete_route(job, self.pc, self.mc, self.cfg)
+        if (not complete_mode and previous_plan is not None and
                 previous_plan.get('recovery_active', False) == recovering and
                 np.allclose(previous_plan['path'][-1], goal, atol=1e-6, rtol=0)):
             validation = validate_remaining_route(previous_plan, job['start'], job['snapshot'],
                 self.pc, self.mc, job['planner_cfg'], progress_index)
         keep_current = validation is not None and validation['valid']
-        plan = (previous_plan if keep_current else
-                free_plan(job['start'],goal,job['snapshot'],self.pc,self.mc,job['planner_cfg']))
+        if not complete_mode:
+            plan = (previous_plan if keep_current else
+                    free_plan(job['start'],goal,job['snapshot'],self.pc,self.mc,job['planner_cfg']))
         if plan is not None:
             plan.update(recovery_active=bool(recovering),recovery_goal=list(goal) if recovering else None)
         accepted=retained=False
         with self.lock:
+            if self.skip_frozen_path_job(job):
+                return
             self.replan_completions+=1
             if (plan is not None and job['request']>self.last_plan_committed and job['epoch']==self.goal_epoch
                     and job['target']['berth_id']==self.landmarks.locked_id and not self.done and self.phase!='GOAL_HOLD'
@@ -188,6 +284,17 @@ class FreeDocking(previous.WaveDocking):
                     self.path_generation+=1;self.path=plan
                     self.path_goal_epoch=job['epoch'];self.path_index=self.segment_index=0;self.accepted_plans+=1
                     self.direction_sequences.append(plan['direction_sequence']);accepted=True
+                    if complete_mode:
+                        self.path = copy.deepcopy(plan)
+                        self.path['path'].setflags(write=False)
+                        self.geometry = copy.deepcopy(geometry)
+                        self.landmarks.refine(self.geometry)
+                        self.complete_docking_route = dict(plan=self.path,
+                            geometry=copy.deepcopy(geometry), berth_id=self.landmarks.locked_id)
+                        self.evidence.write('complete_docking_route_locked', stamp_s=self.now(),
+                            path_generation=self.path_generation, berth_id=self.landmarks.locked_id,
+                            path=self.path['path'], stage_poses=plan['stage_poses'],
+                            geometry=self.geometry, diagnostics=route_audit)
                 if job['epoch'] not in self.reference_routes:
                     frozen=plan['path'].copy();frozen.setflags(write=False)
                     self.reference_routes[job['epoch']]=frozen
@@ -206,6 +313,7 @@ class FreeDocking(previous.WaveDocking):
         self.evidence.write('replan',phase=self.phase,route_leg=job['leg'],request=job['request'],accepted=accepted,
             goal_epoch=job['epoch'],map_generation=job['snapshot']['generation'],plan=plan,duration_s=time.monotonic()-began,
             recovery=recovery_audit,retained=retained,remaining_route_validation=validation,
+            complete_route_diagnostics=route_audit,
             reason='kept_valid_remaining_route' if retained else (None if plan else 'no_full_hull_free_motion_route'))
         if accepted:
             msg=RosPath();msg.header.frame_id='map';msg.header.stamp=self.get_clock().now().to_msg()

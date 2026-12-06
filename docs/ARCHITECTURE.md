@@ -1,8 +1,8 @@
 # Current pipeline
 
 1. The generated custom-site scene and upstream Selene vehicle run in Stonefish.
-   GPS/IMU drive the coarse approach; mapping activates at 10 m and initial target
-   selection is gated until 7 m from the configured coarse GPS reference.
+   GPS/IMU drive the coarse approach; mapping activates at 15 m. GPS guidance
+   ends and initial target selection opens at 7 m from the coarse GPS reference.
 2. Native left/right colour images and CameraInfo are synchronised by source
    stamp. The run profile uses 1920×1440 at 20 Hz, baseline 0.12 m, and camera
    mounting 0.23 m above the vehicle datum; the earlier 640×480 profile is retained.
@@ -19,10 +19,13 @@
 6. The RF-DETR post model identifies individual structures. Pairs are projected
    into the observed map, checked geometrically and locked as a persistent entrance.
    The stored entrance survives temporary disappearance from the camera.
-7. Local path planning, independent drive publication and wave drift compensation
-   guide approach and entry. The drift estimate is filtered planar motion feedback,
-   not prediction of wave hydrodynamics. The latest variant allows sway/yaw and
-   bounded signed motion; earlier car-like planning modules remain available.
+7. One complete observed-map route is locked through approach and entry. Independent
+   drive publication uses two-second predictive cross-track control and fixed
+   diagonal thruster steering, with the existing force/PWM limits. Prediction uses
+   recent motion and model residuals, not wave hydrodynamics. During VO loss, fresh
+   EKF poses can use the last map correction; this provides command continuity,
+   not guaranteed localisation accuracy. Sway/yaw and bounded signed motion are
+   available; earlier car-like planning modules remain unchanged.
 8. A separate evaluator records Stonefish truth and contacts. It does not publish
    navigation pose or TF. GPS initial anchoring/overlap is distinct from SLAM pose
    estimation after the handoff.
@@ -41,8 +44,10 @@
 - `patches/`: our diffs against linked upstream revisions, applied at setup.
 - `results/`: selected preserved comparison evidence; raw bags/databases are omitted.
 
-This export changes packaging, filenames and dependency paths. The map metadata
+The original export changed packaging, filenames and dependency paths. The map metadata
 serializer also writes unavailable/nonfinite diagnostic timestamps as JSON null,
 so a missing entry timestamp cannot truncate PNG sidecar generation. It does not
 alter map cells, pose estimates or motion settings. Previously saved evidence is
-not rewritten in the working project.
+not rewritten in the working project. The later controller/continuity update is
+documented separately in [Predictive control](PREDICTIVE_CONTROL.md), including
+its offline-only qualification and remaining tracking-loss limitation.

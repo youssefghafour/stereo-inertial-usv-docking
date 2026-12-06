@@ -75,3 +75,32 @@ def test_missing_GPS_cannot_select_a_new_goal(selection):
     node.schedule_association({'source': 100.})
     assert submitted == []
     assert events[0]['kind'] == 'goal_selection_wait'
+
+
+def test_gps_ends_at_7m_even_while_selection_or_planning_is_pending(selection):
+    node, events, _ = selection
+    node.cfg['gps_end_at_selection_distance'] = True
+    node.halted = node.done = False
+    node.start_stamp = 1.
+    node.goal = [8., 2.5]
+    node.ac = {'gps_cruise_speed_mps': .35}
+    commands = []
+    node.intent = lambda mode, **kw: commands.append(mode)
+    node.publish = lambda pwm: commands.append(list(pwm))
+    node.position = [8., 17.5]  # Mapping starts here; GPS still drives.
+    node.gps_car_like()
+    assert commands[-1] == 'gps'
+    node.position = [8., 9.51]
+    node.gps_car_like()
+    assert commands[-1] == 'gps'
+    node.position = [8., 9.5]
+    node.gps_car_like()
+    assert commands[-1] == [1500.] * 4
+    node.position = [8., 10.5]  # Waves cannot switch guidance back to GPS.
+    node.clock = 101.
+    node.gps_car_like()
+    assert commands[-1] == [1500.] * 4
+    assert sum(e['kind'] == 'gps_control_ended' for e in events) == 1
+    node.schedule_association({'source': 99.9})
+    assert not node.goal_selection_ready({'source': 99.9})
+    assert node.goal_selection_ready({'source': 101.})

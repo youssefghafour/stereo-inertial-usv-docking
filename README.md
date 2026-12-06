@@ -2,7 +2,7 @@
 
 ROS 2 Jazzy / Stonefish research project for a small surface vessel in a custom
 quay scene. GPS drives the initial approach. Stereo/IMU localisation and observed
-mapping activate at 10 m; individual quay posts are selected at approximately
+mapping activate at 15 m; GPS guidance ends and individual quay posts are selected at approximately
 7 m, paired, and their midpoint becomes the persistent entrance target. Local
 planning and thruster control then attempt the pre-dock and internal approach.
 
@@ -63,6 +63,7 @@ bash run_demo.sh 25 5000
 bash run_demo.sh 50 2000
 bash run_demo.sh 50 5000
 bash run_demo.sh 75 2000
+bash run_demo.sh 75 5000
 ```
 
 Run these separately. Each invocation creates a new directory under
@@ -71,15 +72,26 @@ window. Ctrl+C requests clean shutdown. Previous results are never overwritten.
 The legacy command also works:
 
 ```bash
-bash experiments/wave_docking_recovery_50/run_slam_matrix.sh 50 2000
+bash experiments/wave_docking_recovery_50/run_slam_matrix.sh 50 2000 --force-cap-n 15
 ```
 
 The exported profile keeps the current 15 N per-motor command cap, 0.30 m/s local
-cruise request and 0.10 m/s request within 1.5 m of the entrance, 0.10 real-time
+cruise request, 0.20 m/s request within 1.5 m of the entrance, and 0.10 m/s request
+within 0.50 m of the final stop, 0.10 real-time
 factor, and 300 simulated-second limit. These are commands, not guaranteed speeds;
 a full run may take about 50 wall-clock minutes. It uses azimuth control with
 surge, sway and yaw; earlier car-like planner modules are retained as inherited
-research code. No controller or SLAM gains were tuned for this export.
+research code. The matrix profile now uses a two-second predictive cross-track
+controller and fixed diagonal thruster steering during local control, retaining
+the existing velocity-PI gains and force/PWM limits.
+
+One complete route is locked before local control and retained through entry.
+During visual-odometry loss, the controller continues at the normal requested
+speed using new EKF poses with the last available map correction. This does not
+repair lost visual tracking or prevent inertial drift. See
+[control changes, tracking-loss behaviour and offline evidence](docs/PREDICTIVE_CONTROL.md).
+The update is offline-qualified; live improvement has not yet been established.
+Optional `--force-cap-n 40` selects a separate 40 N cap; the default remains 15 N.
 
 Wave percentages are labels for Stonefish `ocean_state` values 0, 0.5, 1.0 and 1.5
 on the tested 0–2 scale, with amplitude multiplier 0.76. They are **not wave heights

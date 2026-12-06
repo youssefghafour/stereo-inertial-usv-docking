@@ -213,7 +213,8 @@ def start(context):
                  parameters=[get('fusion_config')],
                  remappings=[('odometry/filtered', '/selene/slam/odom')]),
             ExecuteProcess(cmd=[sys.executable, get('localisation_script'),
-                                '--ros-args', '-p', 'use_sim_time:=true'], output='screen'),
+                                '--ros-args', '-p', 'use_sim_time:=true', '-p',
+                                'continue_with_last_map_correction:='+get('continue_with_last_map_correction')], output='screen'),
         ]
     # An estimator failure must stop an unattended motion test too.
     for required in required_processes:
@@ -296,6 +297,7 @@ def generate_launch_description():
             DeclareLaunchArgument('imu_stereo_script', default_value=str(share / 'tools/vessel_slam_imu_stereo.py')),
             DeclareLaunchArgument('fusion_config', default_value=str(share / 'config/vessel_stereo_imu_fusion.yaml')),
             DeclareLaunchArgument('localisation_script', default_value=str(share / 'tools/vessel_slam_localisation.py')),
+            DeclareLaunchArgument('continue_with_last_map_correction', default_value='false'),
             DeclareLaunchArgument('database_path', default_value=''),
             DeclareLaunchArgument(
                 'slam_config', default_value=str(share / 'config/vessel_stereo_slam.yaml')

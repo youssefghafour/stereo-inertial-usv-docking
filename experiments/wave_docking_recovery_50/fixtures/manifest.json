@@ -1,0 +1,24 @@
+{
+  "description": "Exact recorded snapshots for offline startup regression tests; independent of validation folder location.",
+  "files": {
+    "single_docking_route/docking.json": {
+      "source": "recorded_runs/waves_50_f2m_2000_map15m_goal7m_20261206_172805_18403/docking.json",
+      "sha256": "6072650af32b9b1614711636e1f0fc3b0daf277e284ff2b9947adf6b89847270"
+    },
+    "single_docking_route/accumulated_at_berth_lock.json": {
+      "source": "recorded_runs/waves_50_f2m_2000_map15m_goal7m_20261206_172805_18403/maps/accumulated_at_berth_lock.json",
+      "sha256": "8f4b4a573b35db738c79460716a65601070465a2cd18a2d8c6476b4989de31c7"
+    },
+    "single_docking_route/accumulated_at_berth_lock.npz": {
+      "source": "recorded_runs/waves_50_f2m_2000_map15m_goal7m_20261206_172805_18403/maps/accumulated_at_berth_lock.npz",
+      "sha256": "f74803808c65db5a616632eed7e95dc0bd9c132b02c9f1ecefe224b2b9a258b4"
+    },
+    "predictive_motion.json": {
+      "source": "recorded_runs/waves_50_f2m_2000_map15m_goal7m_fixedroute/docking.json",
+      "source_key": "wave_control.free_motion",
+      "source_sha256": "9438c078cc30c413b730b595bd51a0cdfd66c77f7cbd53ef8974fc408bcb2878",
+      "sha256": "18ddb88c32bfa94881ed4ba814194e9d986fecc5280ba64b031081730b771e2e"
+    }
+  },
+  "public_export_note": "Machine-specific model paths neutralised in the configuration fixture; numerical map and geometry preserved."
+}

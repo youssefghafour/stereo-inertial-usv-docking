@@ -28,6 +28,10 @@ class AzimuthDrive:
         for i, (x, y) in enumerate(self.xy):
             self.vector_matrix[:, 2*i:2*i+2] = [[1, 0], [0, 1], [-y, x]]
         self.vector_inverse = np.linalg.pinv(self.vector_matrix)
+        # Non-parallel axes provide surge, sway and yaw without servo chasing.
+        diagonal = np.arctan2(-np.sign(self.xy[:, 0]*self.xy[:, 1]), np.ones(4))
+        self.diagonal_angles = (-diagonal-self.mount) % (2*math.pi)
+        self.fixed_azimuth_active = False
 
     def matrix(self, angles):
         theta = -(self.mount + np.asarray(angles))
@@ -41,6 +45,9 @@ class AzimuthDrive:
         vectors = (self.vector_inverse @ wrench).reshape(4, 2)
         desired = angles.copy()
         for i, vector in enumerate(vectors):
+            if self.fixed_azimuth_active:
+                desired[i] = self.diagonal_angles[i]
+                continue
             if np.linalg.norm(vector) < 1e-8:
                 continue
             angle = (-math.atan2(vector[1], vector[0])-self.mount[i]) % (2*math.pi)
@@ -77,7 +84,9 @@ class AzimuthDrive:
         return pwm, servos, dict(neutral=False, requested_velocity=desired.tolist(),
             measured_velocity=measured.tolist(), requested_wrench=wanted.tolist(),
             delivered_wrench=delivered.tolist(), forces=forces.tolist(), integral=self.integral.tolist(),
-            feedforward_wrench=bias.tolist())
+            feedforward_wrench=bias.tolist(),
+            allocation_mode='fixed_diagonal' if self.fixed_azimuth_active else 'steer_to_wrench',
+            steering_error_deg=np.degrees(wrap(np.asarray(servos)-angles)).tolist())
 
 
 def sample_segment(a, b, step, radius):

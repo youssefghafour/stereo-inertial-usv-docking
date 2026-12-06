@@ -1,0 +1,7 @@
+................sss..................................................... [ 47%]
+...................................................................s.... [ 94%]
+........                                                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [3] tests/test_vessel_semantic_features.py:196: Set SELENE_FEATURE_ROS_TEST_BINARY to the compiled conversion probe
+SKIPPED [1] experiments/wave_docking/test_mobile_water.py:71: Download Mobile WaSR-T with setup_dependencies.sh
+148 passed, 4 skipped in 7.82s

@@ -197,6 +197,8 @@ def main():
         launch('slam',['ros2','launch','docking_sim','vessel_stereo_inertial_slam.launch.py',
             'start_simulation:=false','stereo_imu_fusion:=true','imu_stereo_filter:=true','semantic_depth:=true',
             'semantic_vo:=true',
+            f'continue_with_last_map_correction:={str(cfg.get("continue_with_last_map_correction", False)).lower()}',
+            f'localisation_script:={ROOT}/tools/vessel_slam_localisation.py',
             f'start_semantic_node:={str("semantic" not in procs).lower()}',
             f'semantic_script:={HERE}/wave_semantic.py',f'semantic_python:={sys.executable}',
             f'semantic_config:={out}/semantic.json',f'semantic_evidence:={out}/perception',
