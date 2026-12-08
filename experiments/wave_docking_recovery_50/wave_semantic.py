@@ -53,7 +53,7 @@ def panel(path,left,result):
     fig,axes=plt.subplots(1,3,figsize=(12,4))
     axes[0].imshow(cv2.cvtColor(left,cv2.COLOR_BGR2RGB));axes[0].set_title('Left RGB')
     axes[1].imshow(result['classes'],vmin=0,vmax=2);axes[1].set_title('Mobile WaSR-T')
-    axes[2].imshow(result['metric'],vmin=.5,vmax=20);axes[2].set_title('Measured stereo metres; no DA-V2')
+    axes[2].imshow(result['metric'],vmin=.5,vmax=20);axes[2].set_title('Valid stereo depth')
     for ax in axes:ax.axis('off')
     fig.tight_layout();fig.savefig(path,dpi=100);plt.close(fig)
 
