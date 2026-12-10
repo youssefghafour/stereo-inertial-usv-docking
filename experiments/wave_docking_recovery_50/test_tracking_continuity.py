@@ -110,6 +110,30 @@ def fake_drive():
     return node
 
 
+def test_distance_dependent_vo_pause_resumes_and_never_rearms_inside_quay():
+    node = fake_drive()
+    node.cfg.update(pause_for_vo_loss_before_entry=True, stored_map_entry_distance_m=2.)
+    node.intent['quay_entrance'] = dict(entrance_centre=[5., 0.], inward_centreline=[1., 0.])
+    route = node.plan.copy()
+    # Tracking, loss, recovery outside 2 m; then loss inside, then outward drift.
+    for t, x, lost, pause in [(100, 1., False, False), (101, 1.1, True, True),
+                              (102, 1.1, False, False), (103, 3.1, True, False),
+                              (104, 2.5, True, False)]:
+        node.get_clock = lambda: SimpleNamespace(now=lambda: SimpleNamespace(nanoseconds=t*10**9))
+        node.imu_stamp = float(t)
+        node.pose = dict(stamp=float(t), xy=[x, 0.], yaw=0., velocity=[0., 0.])
+        node.vo_lost = lost
+        node.tick()
+        row = json.loads(node.log.getvalue().splitlines()[-1])
+        assert row['tracking']['visual_tracking_pause'] == pause
+        assert row['neutral'] == pause
+        if pause:
+            assert row['pwm'] == [1500.]*4
+        else:
+            assert any(abs(p-1500.) > 1 for p in row['pwm'])
+        np.testing.assert_array_equal(node.plan, route)
+
+
 def test_vo_loss_changes_neither_requested_speed_nor_path_or_motor_command():
     continuous, dropout = fake_drive(), fake_drive()
     original = dropout.plan.copy()

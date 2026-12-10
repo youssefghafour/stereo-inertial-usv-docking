@@ -1,0 +1,9 @@
+Public export offline verification, 2026-12-11. No simulator started.
+
+Focused controller, localisation, path progress and preparation checks:
+................s................                                        [100%]
+32 passed, 1 skipped in 3.42s
+
+Remaining launcher preflight checks:
+...................................................................      [100%]
+67 passed in 7.90s

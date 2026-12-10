@@ -45,11 +45,18 @@ def measured_callback(name):
 
 
 class FreeDrive(Approach):
+    stsmc = None
+    vo_loss_ignored_near_quay = False
+    paused_for_vo_loss = False
+
     def __init__(self, output, cfg):
         super().__init__()
         self.output, self.cfg = output, cfg
         self.motion_cfg = cfg['wave_control']['free_motion']
         self.drive = AzimuthDrive(ROOT/'data/vehicle_assets/drones/selene.scn', self.motion_cfg)
+        if self.motion_cfg.get('tracking_controller') == 'stsmc':
+            from stsmc import SuperTwisting
+            self.stsmc = SuperTwisting(self.motion_cfg['stsmc'])
         self.drift = make_drift(self.motion_cfg)
         self.reference = None
         self.reference_epoch = None
@@ -120,7 +127,7 @@ class FreeDrive(Approach):
             self.angles = [values[n] % (2*math.pi) for n in names]
 
     def vo_status(self, msg):
-        """Diagnostic only: VO loss never changes route, target, speed or PWM."""
+        """Record status; tick applies the selected distance-dependent pause policy."""
         stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         if self.vo_stamp is not None and stamp <= self.vo_stamp:
             return
@@ -128,9 +135,35 @@ class FreeDrive(Approach):
         if lost != self.vo_lost:
             self.log.write(json.dumps(dict(kind='visual_tracking', stamp_s=stamp,
                 lost=lost, inliers=int(msg.inliers), route_generation=self.intent.get('path_generation'),
-                pose_source='/localization/odometry', speed_policy='unchanged',
+                pose_source='/localization/odometry',
+                speed_policy=('pause_outside_2m_continue_inside' if self.cfg.get('pause_for_vo_loss_before_entry') else 'unchanged'),
                 mode='IMU_EKF_propagation' if lost else 'visual_tracking'))+'\n')
         self.vo_stamp, self.vo_lost = stamp, lost
+
+    def visual_pause(self, mode, now):
+        distance = None
+        if self.cfg.get('pause_for_vo_loss_before_entry') and mode == 'path':
+            self.vo_loss_ignored_near_quay |= bool(self.intent.get('stored_map_navigation', False))
+            entrance = self.intent.get('quay_entrance')
+            if self.pose is not None and entrance is not None:
+                inward = np.asarray(entrance['inward_centreline'], float)
+                norm = np.linalg.norm(inward)
+                if np.isfinite(norm) and norm > 1e-9:
+                    distance = float((np.asarray(entrance['entrance_centre'])-self.pose['xy']) @ inward/norm)
+                    self.vo_loss_ignored_near_quay |= bool(math.isfinite(distance) and
+                        distance <= self.cfg.get('stored_map_entry_distance_m', 2.))
+            pause = not self.vo_loss_ignored_near_quay and self.vo_lost is not False
+        else:
+            pause = False  # GPS and profiles without this policy retain their behavior.
+        if pause != self.paused_for_vo_loss:
+            self.log.write(json.dumps(dict(kind='visual_tracking_pause', stamp_s=now,
+                active=pause, vo_lost=self.vo_lost, entrance_plane_distance_m=distance,
+                close_range_latched=self.vo_loss_ignored_near_quay,
+                route_generation=self.intent.get('path_generation'),
+                reason=('waiting_for_visual_tracking' if pause else
+                        'stored_map_entry' if self.vo_loss_ignored_near_quay else 'tracking_recovered_or_mode_changed')))+'\n')
+        self.paused_for_vo_loss = pause
+        return pause
 
     def receive(self, msg):
         began = time.monotonic()
@@ -140,8 +173,9 @@ class FreeDrive(Approach):
         if 'path' in value:
             new_plan = np.array(value['path'], dtype=float)
             same_route = (self.plan is not None and
-                          value.get('goal_epoch') == self.intent.get('goal_epoch') and
                           np.array_equal(new_plan, self.plan))
+            # A stage/goal-epoch change on the identical complete route must
+            # not rewind progress to an already-passed pre-dock junction.
             self.plan = new_plan
             if not same_route:
                 self.index = (0 if self.pose is None else route_target(self.plan,
@@ -179,6 +213,7 @@ class FreeDrive(Approach):
         desired, measured = np.zeros(3), np.array([0.,0.,self.rate])
         neutral, limit, tracking = True, self.cfg.get('motion_overrides', {}).get('maximum_force_per_thruster_n', 3.), {}
         source = None
+        stsmc_in_zone = False
         imu_enu_yaw = math.pi/2-(self.yaw-self.heading)
         if mode == 'gps' and not self.halted:
             fresh = 0 <= now-self.gps_stamp < .5 and 0 <= now-self.imu_stamp < .5
@@ -195,28 +230,49 @@ class FreeDrive(Approach):
                 source = self.gps_stamp
                 neutral, limit = False, self.cfg.get('motion_overrides', {}).get('gps_maximum_force_per_thruster_n', 5.)
         elif mode == 'path' and not self.halted and self.pose is not None and self.plan is not None:
+            stsmc_in_zone = self.stsmc is not None and self.stsmc.active_for(
+                [*self.pose['xy'], self.pose['yaw']], self.intent.get('quay_entrance'))
             path_motion = motion_limits(self.motion_cfg, self.intent.get('recovery_active', False))
             speed, speed_audit = approach_speed(self.intent['speed'], self.pose['xy'],
                 self.intent.get('quay_entrance'), self.motion_cfg, self.intent.get('stop_pose'))
-            desired, self.index, tracking = guidance(self.plan,
-                [*self.pose['xy'], self.pose['yaw']], self.index, speed, path_motion)
+            if stsmc_in_zone:
+                desired, self.index, tracking = self.stsmc.reference(self.plan,
+                    [*self.pose['xy'], self.pose['yaw']], self.index, speed, path_motion,
+                    self.intent.get('quay_entrance'), now)
+            else:
+                desired, self.index, tracking = guidance(self.plan,
+                    [*self.pose['xy'], self.pose['yaw']], self.index, speed, path_motion)
             if speed_audit is not None:
-                tracking.update(speed_audit)
-            measured[:2] = self.drift.velocity_update(self.pose['velocity'], self.pose['yaw'], self.pose['stamp'], 'slam_map')
+                tracking.update({k: v for k, v in speed_audit.items() if k not in tracking})
+            measured[:2] = (self.pose['velocity'] if stsmc_in_zone else
+                self.drift.velocity_update(self.pose['velocity'], self.pose['yaw'], self.pose['stamp'], 'slam_map'))
             source = self.pose['stamp']
-            if self.reference is not None:
+            if self.reference is not None and not stsmc_in_zone:
                 desired, drift = self.drift.correct(desired, [*self.pose['xy'], self.pose['yaw']],
                     self.plan, self.reference, self.intent.get('recovery_active', False), self.motion_cfg,
                     path_index=self.index)
                 tracking.update(drift)
             neutral = False
+        if self.visual_pause(mode, now):
+            desired[:] = 0.
+            neutral = True
+        if mode == 'path':
+            tracking.update(visual_tracking_pause=self.paused_for_vo_loss,
+                            vo_loss_ignored_near_quay=self.vo_loss_ignored_near_quay)
         bias = self.drift.feedforward(imu_enu_yaw)
         if neutral and hasattr(self.drift, 'previous_request'):
             self.drift.previous_request = np.zeros(2)
         self.drive.fixed_azimuth_active = (mode == 'path' and
             self.motion_cfg.get('allocation_mode') == 'fixed_diagonal')
-        pwm, angles, audit = self.drive.step(desired, measured, self.angles, now, limit, neutral, bias)
-        if not neutral:
+        stsmc_active = stsmc_in_zone and not neutral
+        if stsmc_active:
+            pwm, angles, audit = self.stsmc.step(self.drive, desired, measured,
+                self.pose['yaw'], self.angles, now, limit, bias)
+        else:
+            if self.stsmc is not None:
+                self.stsmc.reset()
+            pwm, angles, audit = self.drive.step(desired, measured, self.angles, now, limit, neutral, bias)
+        if not neutral and not stsmc_active:
             self.drift.observe_correction(audit['delivered_wrench'], imu_enu_yaw, source, mode,
                 steady=abs(self.rate)<.04 and np.linalg.norm(desired[:2]-measured[:2])<.12 and abs(desired[1])<.05)
         self.commanded_angles = angles
@@ -235,6 +291,7 @@ class FreeDrive(Approach):
             pose=self.pose, pose_covariance_diagonal=self.pose_covariance_diagonal,
             pose_age_s=None if self.pose is None else now-self.pose['stamp'],
             vo_lost=self.vo_lost, vo_source_stamp_s=self.vo_stamp,
+            vo_source_age_s=None if self.vo_stamp is None else now-self.vo_stamp,
             imu_age_s=now-self.imu_stamp, tracking=tracking, **audit)
         self.last_publish = ended
         log_start = time.monotonic()
@@ -249,7 +306,7 @@ class FreeDrive(Approach):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();cfg=json.loads((args.output/'docking.json').read_text())
-    rclpy.init(args=['--ros-args','-p','use_sim_time:=true','-r','__node:=selene_free_motion_drive',
+    rclpy.init(args=['--ros-args','-p','use_sim_time:=true','-r','__node:=vessel_free_motion_drive',
         '-r','/selene/approach/stop:=/selene/free_motion/drive_stop'],signal_handler_options=SignalHandlerOptions.NO)
     node=FreeDrive(args.output,cfg)
     def stop(*_): raise KeyboardInterrupt()

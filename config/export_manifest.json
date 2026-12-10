@@ -15,8 +15,8 @@
     },
     {
       "path": "FILES.txt",
-      "sha256": "644a59768b0d05f114d3463522fa8efdd09492d2d22342f6a161b2850ac40156",
-      "bytes": 15087,
+      "sha256": "6412b82730baadbaf6d88c5a7a4cb1bc9201cbe4a0299f0389764ea5d925cf6a",
+      "bytes": 16354,
       "symlink": false
     },
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "0182fba8c2874923e197070b1666e7bd3c3f8ccb8a88a00976006e99b5d57127",
-      "bytes": 6036,
+      "sha256": "d8bc5d4d172558c3cb7e40b528df2219d9e31455c14773081a51c702a79db4a8",
+      "bytes": 6985,
       "symlink": false
     },
     {
@@ -347,6 +347,12 @@
       "path": "docs/source_origins.json",
       "sha256": "392801e7fe4bd574f7391004dea98073eb3ad6b1a02466e074391fa0ac5bce13",
       "bytes": 31306,
+      "symlink": false
+    },
+    {
+      "path": "docs/stsmc_export_tests.txt",
+      "sha256": "a0d1c0a5a42c3ae195bd7ed58c7b2c334df23ea84a965cb22c5a1eda2b5eb711",
+      "bytes": 390,
       "symlink": false
     },
     {
@@ -746,6 +752,12 @@
       "symlink": false
     },
     {
+      "path": "experiments/wave_docking_recovery_50/STSMC.md",
+      "sha256": "b7e973b18dc0c773f87c507669452390544acf373afca8b3798bc0eac7319453",
+      "bytes": 5880,
+      "symlink": false
+    },
+    {
       "path": "experiments/wave_docking_recovery_50/close_range_stereo.json",
       "sha256": "220caaa239fe6a6527acf569cc7f206fa36ba5634bef4af03959378065d966a6",
       "bytes": 414,
@@ -759,8 +771,8 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/drive_node.py",
-      "sha256": "84449149a6f96c7c4bc0ff3c81c7f31a7c4958e460ca477e3b0063c3c3141037",
-      "bytes": 13822,
+      "sha256": "80522d87a640a6751c37cec4c2045412f5573632facbfdf16cb21401f6d64b9b",
+      "bytes": 17195,
       "symlink": false
     },
     {
@@ -867,8 +879,8 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/slam_matrix.py",
-      "sha256": "ed493669fe29d9e09221832154caa796fa7282a6c1243ceba4d5279bd50c5270",
-      "bytes": 4663,
+      "sha256": "ef0ca56efa14aff8b9da5430880561e1093b0220bc231808b83bda3b592e267f",
+      "bytes": 11035,
       "symlink": false
     },
     {
@@ -878,9 +890,27 @@
       "symlink": false
     },
     {
+      "path": "experiments/wave_docking_recovery_50/stsmc.json",
+      "sha256": "a324158eec49dfc53089f5e851979f33c4a13acbf6c174bc3660d5422f30dce6",
+      "bytes": 329,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/stsmc.py",
+      "sha256": "3378f94ceff12d53703598f7149537b616f30b0f2b035e8d20150ef267a27bb4",
+      "bytes": 9237,
+      "symlink": false
+    },
+    {
       "path": "experiments/wave_docking_recovery_50/summarize_run.py",
       "sha256": "3780b5f0d29d416ad671cc88d695ee8d24b0a5354b8a58e6d74b2f14693136b5",
       "bytes": 6543,
+      "symlink": false
+    },
+    {
+      "path": "experiments/wave_docking_recovery_50/test_entry_localisation.py",
+      "sha256": "fb39ab379dd881e2a6b1c76a6e6d234b64cb080159fe5dd75f4456c832c251e2",
+      "bytes": 3053,
       "symlink": false
     },
     {
@@ -903,8 +933,8 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_path_progress.py",
-      "sha256": "dcc97d62cc1306a42f83e88772efbe0d943cf29c6ea8b8a6e5c314ff19d959c6",
-      "bytes": 6501,
+      "sha256": "10f94fa0b8f94a452bd874025168876cc318f377a724c8577493c410b831fac6",
+      "bytes": 6792,
       "symlink": false
     },
     {
@@ -915,8 +945,8 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/test_public_control_profile.py",
-      "sha256": "11dc0fd95726cca83bcc7934489660c321164894efb330b95dd1eb48cb12dab0",
-      "bytes": 2283,
+      "sha256": "16652f4efc6e2e96c7e8805522d87155ac84d569ae7101643e150150ba77d81b",
+      "bytes": 2285,
       "symlink": false
     },
     {
@@ -926,9 +956,15 @@
       "symlink": false
     },
     {
+      "path": "experiments/wave_docking_recovery_50/test_stsmc.py",
+      "sha256": "e4f65c73f4ff88bd5c4fda182ff9ef8bd72618c10528e8629e006c4e42f18062",
+      "bytes": 10495,
+      "symlink": false
+    },
+    {
       "path": "experiments/wave_docking_recovery_50/test_tracking_continuity.py",
-      "sha256": "ff6d0e57dc6f6aa620ac0c8caeda3d25d8faa98d1505ec6b3b575782430fba2d",
-      "bytes": 5306,
+      "sha256": "28bf1ee3fc4d2dbd0b1a22fb0815c264963970c5ffc91a1952604ac387843b2c",
+      "bytes": 6539,
       "symlink": false
     },
     {
@@ -939,14 +975,14 @@
     },
     {
       "path": "experiments/wave_docking_recovery_50/wave_docking.py",
-      "sha256": "e2a2d06f9e40c6cd586405bdbd9d7dcb12a77848bea159812b553784c43d5b51",
-      "bytes": 19046,
+      "sha256": "e678723f4437acaf7b1f90ad5ddabeffa798c5ab67d16681c2c45eef9824899e",
+      "bytes": 23281,
       "symlink": false
     },
     {
       "path": "experiments/wave_docking_recovery_50/wave_semantic.py",
-      "sha256": "185674281063f983f750e3a544e00999cef6eb7245e3d9d224243b8709830d28",
-      "bytes": 2656,
+      "sha256": "264c390e1ca005fc908f4d36f6fdd4f8060de6abe9b7f5e06caa28c374a20016",
+      "bytes": 4094,
       "symlink": false
     },
     {
@@ -1671,8 +1707,8 @@
     },
     {
       "path": "run_demo.sh",
-      "sha256": "078a2f83326cbfb59015d047d2d8d9e74400440127596267a9d078bc1843ce5e",
-      "bytes": 2399,
+      "sha256": "eb623eaf5a2280dbba4f3ceae1fc76c194969ae37416370f1d2026b2c4f72b9a",
+      "bytes": 2080,
       "symlink": false
     },
     {

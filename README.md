@@ -125,3 +125,21 @@ Upstream source, upstream vehicle assets, raw recordings and model weights are
 not committed. The instructor's Ålesund environment is not included. Authored
 filenames were neutralised; the upstream `selene/...` ROS topics and frame IDs are
 preserved for compatibility.
+
+## Optional decoupled 3-DOF STSMC (December 2026)
+
+```bash
+bash run_demo.sh 50 5000 --force-cap-n 40 --correction-cap-n 5 --force-tau-s 4 --controller stsmc
+```
+
+Within 4 m of the entrance, independent berth-longitudinal, lateral and yaw
+super-twisting loops replace legacy tracking. The heading reference stays aligned
+with the locked berth; sway is commanded directly. The mode latches once entered.
+Approach speed is capped at 0.10 m/s in this mode. The matrix profile places the
+mean water surface 15 cm below the quay underside; waves change the instantaneous gap.
+Stereo/IMU visual correction continues while the terminal docking map is frozen.
+Goal-stage transitions preserve progress on an unchanged route.
+
+This is regularized super-twisting control, not a demonstrated predefined-time or
+1–2 cm accuracy guarantee. No new live validation accompanies this update.
+See [controller details](experiments/wave_docking_recovery_50/STSMC.md).

@@ -14,6 +14,8 @@ from mobile_water import MobileWater
 import cv2
 import torch
 import yaml
+from std_msgs.msg import Bool
+from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 
 
 class MeasuredDepth(SemanticDepth):
@@ -35,6 +37,36 @@ class MeasuredDepth(SemanticDepth):
 
 
 class MeasuredStereo(previous.WaveSemanticStereo):
+    def __init__(self):
+        self.stored_map_navigation = False
+        super().__init__()
+        if self.config.get('stored_map_entry_handover', False):
+            self.create_subscription(Bool, '/selene/slam/stored_map_entry', self.handover,
+                QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                           durability=DurabilityPolicy.TRANSIENT_LOCAL))
+
+    def handover(self, msg):
+        if not msg.data or self.stored_map_navigation:
+            return
+        self.stored_map_navigation = True
+        with self.enhanced_lock:
+            self.enhanced_ready = None
+        self.get_logger().info('Stored-map entry: docking map updates paused; '
+                               'Mobile WaSR-T feature selection and stereo/IMU odometry continue')
+
+    def receive(self, message):
+        return super().receive(message)
+
+    def process(self):
+        # Keep semantic feature selection and F2M input alive. A retained map
+        # cannot replace motion observations; stopping VO caused EKF drift.
+        return super().process()
+
+    def publish_metric(self, message, output, publisher, masked):
+        # Only mapping/detection RGBD output is frozen, never the VO stereo output.
+        if not self.stored_map_navigation:
+            return super().publish_metric(message, output, publisher, masked)
+
     def enhance(self,job):
         # Existing asynchronous slot forwards the same measured stereo to RTAB-Map.
         # It performs no monocular inference and introduces no inferred depth.

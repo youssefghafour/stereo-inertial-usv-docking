@@ -87,6 +87,10 @@ def test_identical_route_message_does_not_reset_progress():
     assert node.index == 90
     FreeDrive.receive(node, SimpleNamespace(data=json.dumps(dict(sequence=1, goal_epoch=2, path=[[0, 0, 0]]))))
     assert node.index == 90 and len(node.plan) == len(path)
+    # Gate crossing changes the goal epoch, not the route. Do not re-project
+    # from its beginning (which can select a passed pre-dock junction).
+    FreeDrive.receive(node, SimpleNamespace(data=json.dumps(dict(sequence=3, goal_epoch=3, path=path.tolist()))))
+    assert node.index == 90
 
 
 def fixture():

@@ -1,0 +1,12 @@
+{
+  "lambda_cruise_per_s": [0.6, 0.6, 0.8],
+  "lambda_final_per_s": [1.2, 1.2, 1.6],
+  "k1": [36.0, 36.0, 14.0],
+  "k2": [14.0, 14.0, 5.0],
+  "boundary_layer": [0.005, 0.005, 0.008],
+  "final_distance_m": 4.0,
+  "final_speed_mps": 0.10,
+  "mode_blend_s": 0.5,
+  "maximum_integrator_step_s": 0.1,
+  "allocation_tolerance": 0.02
+}

@@ -16,8 +16,8 @@ def test_profile_preserves_estimation_and_sets_continuity_and_predictive_control
     assert cfg['continue_with_last_map_correction']
     assert motion['allocation_mode'] == 'fixed_diagonal'
     assert motion['predictive_tracking'] == matrix.PREDICTIVE_DEFAULTS
-    assert motion['near_quay_speed_mps'] == .2
-    assert motion['final_stop_distance_m'] == .5 and motion['final_stop_speed_mps'] == .1
+    assert motion['near_quay_speed_mps'] == .25
+    assert motion['final_stop_distance_m'] == .5 and motion['final_stop_speed_mps'] == .25
     for overrides in (cfg['motion_overrides'],cfg['wave_control']['motion_overrides']):
         assert overrides['maximum_force_per_thruster_n'] == cap
         assert overrides['gps_maximum_force_per_thruster_n'] == cap

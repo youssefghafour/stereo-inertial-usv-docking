@@ -10,7 +10,8 @@ import time
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'wave_docking'))
 import wave_docking as previous
-from std_msgs.msg import String
+from std_msgs.msg import Bool, String
+from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Path as RosPath
 from full_mock_docking_geometry import goal_metrics
@@ -22,18 +23,87 @@ from decoupled_stereo import plain
 import numpy as np
 
 
+def stored_map_entry_distance(pose, geometry, reference):
+    if reference == 'internal_dock_pose':
+        # Planar SLAM boat-centre distance to the fixed stopping point, not the wall.
+        return math.dist(pose['position'][:2], geometry['internal_dock_pose'][:2])
+    if reference == 'entrance_plane':
+        return outside_distance(pose, geometry)  # Preserve older saved configurations.
+    raise ValueError('Unknown stored-map handover distance reference')
+
+
 class FreeDocking(previous.WaveDocking):
+    # Optional handover defaults to inactive, including constructor-free replay/test objects.
+    # Assignments in __init__ and at handover remain instance-local.
+    stored_map_navigation = False
+
+    def metric_geometry(self, rgb, depth, k, pose):
+        if self.cfg.get('semantic_geometry_without_absolute_height', False):
+            from semantic_geometry import metric_observation
+            return metric_observation(rgb, depth, k, pose, self.pc)
+        return super().metric_geometry(rgb, depth, k, pose)
+
     def __init__(self,*args):
         self.intent_pub=None
+        self.stored_map_navigation = False
         super().__init__(*args)
         self.destroy_publisher(self.tp);self.destroy_publisher(self.sp)
         self.intent_pub=self.create_publisher(String,'/selene/free_motion/intent',1)
+        self.stored_map_pub = self.create_publisher(Bool, '/selene/slam/stored_map_entry',
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                       durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.intent_sequence=0;self.last_intent_key=None;self.last_intent_wall=0.
         self.reference_routes={};self.recovery_by_epoch={};self.latest_drift={}
         self.latest_path_progress={}
         self.create_subscription(String,'/selene/free_motion/telemetry',self.drive_feedback,1)
         self.evidence.write('separate_free_motion_drive',actuator_publishers_removed=True,
                             pose_source='Stereo/IMU SLAM',ground_truth_input=False)
+
+    def tick(self):
+        with self.lock:
+            limit = self.cfg.get('stored_map_entry_distance_m')
+            saved = getattr(self, 'complete_docking_route', None)
+            if (not self.stored_map_navigation and limit is not None and saved is not None
+                    and self.pose is not None and self.phase in ('PRE_DOCK_ALIGNMENT',
+                        'ENTRY_MAPPING', 'ENTRANCE_GEOMETRY_REFINEMENT',
+                        'INTERNAL_ENTRY_PLANNING', 'INTERNAL_DOCKING')):
+                reference = self.cfg.get('stored_map_entry_reference', 'entrance_plane')
+                distance = stored_map_entry_distance(self.pose, saved['geometry'], reference)
+                if math.isfinite(distance) and distance <= limit:
+                    self.stored_map_navigation = True  # Never re-enable on wave drift outward.
+                    self.geometry = copy.deepcopy(saved['geometry'])
+                    self.retain_complete_route()
+                    self.stored_map_pub.publish(Bool(data=True))
+                    self.evidence.write('stored_map_entry_handover', stamp_s=self.now(),
+                        distance_m=distance, distance_reference=reference, threshold_m=limit,
+                        entrance_plane_distance_m=outside_distance(self.pose, saved['geometry']),
+                        pose=copy.deepcopy(self.pose), berth_id=saved['berth_id'],
+                        map_generation=self.local_map.generation,
+                        path_generation=self.path_generation,
+                        internal_goal=self.geometry['internal_dock_pose'],
+                        pose_source='continuing stereo/IMU EKF with retained map correction',
+                        semantic_input_paused=False, fresh_visual_corrections=True,
+                        docking_map_updates_paused=True)
+            if (self.stored_map_navigation and self.phase == 'ENTRY_MAPPING'
+                    and self.now()-self.entry_start >= self.cfg['entry_mapping_hold_s']):
+                # The complete route already contains accepted entry geometry and goal.
+                # Do not wait for new semantic observations after deliberately pausing them.
+                self.transition('ENTRANCE_GEOMETRY_REFINEMENT', self.now())
+        return super().tick()
+
+    def metric(self, msg):
+        if not self.stored_map_navigation:
+            return super().metric(msg)
+
+    def graph_update(self, msg):
+        with self.lock:
+            if not self.stored_map_navigation:
+                return super().graph_update(msg)
+
+    def on_depth_snapshot(self, data):
+        with self.lock:
+            if not self.stored_map_navigation:
+                return super().on_depth_snapshot(data)
 
     def drive_feedback(self,msg):
         value=json.loads(msg.data)
@@ -61,7 +131,8 @@ class FreeDocking(previous.WaveDocking):
                 fields['reference_path']=self.reference_routes.get(self.goal_epoch,self.path['path']).tolist()
         self.intent_sequence+=1
         self.intent_pub.publish(String(data=json.dumps(dict(mode=mode,sequence=self.intent_sequence,
-            phase=self.phase,path_generation=self.path_generation,goal_epoch=self.goal_epoch,**fields))))
+            phase=self.phase,path_generation=self.path_generation,goal_epoch=self.goal_epoch,
+            stored_map_navigation=self.stored_map_navigation,**fields))))
         self.last_intent_key=key;self.last_intent_wall=time.monotonic()
 
     def publish(self,pwm):
@@ -116,6 +187,8 @@ class FreeDocking(previous.WaveDocking):
 
     def schedule_association(self,data):
         with self.lock:
+            if self.stored_map_navigation:
+                return
             if not self.goal_selection_ready(data):
                 return
         # Keep the locked map landmark; avoid expensive detector work every frame.
@@ -125,6 +198,8 @@ class FreeDocking(previous.WaveDocking):
         return super().schedule_association(data)
 
     def detection_job(self, job):
+        if self.stored_map_navigation:
+            return
         # The inherited landmark writer deep-copies the capture pose. A shallow
         # dict() leaves its nested interpolation audit as an uncopyable
         # MappingProxyType. Thaw only worker-local pose metadata; keep the
