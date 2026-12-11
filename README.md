@@ -37,7 +37,7 @@ bash scripts/build.sh
 Dependencies are fetched at documented revisions outside this repository. Vehicle
 meshes/materials are copied into ignored `data/vehicle_assets/`; neural dependencies
 and downloaded weights go to `~/.cache/usv-docking`. Our patches are applied during
-setup. See [third-party attribution](THIRD_PARTY.md).
+setup.
 
 Supply the separately distributed **custom RF-DETR Large post detector**:
 
@@ -48,7 +48,7 @@ bash run_demo.sh --check-only
 ```
 
 The trained detector is required and is not bundled. A stock detector or the old
-YOLO berth-box model is not interchangeable with it. See [model instructions](models/README.md).
+YOLO berth-box model is not interchangeable with it.
 The earlier Depth Anything V2/eWaSR prototypes remain documented; the active
 matrix runs use Mobile WaSR-T and measured stereo, with Depth Anything disabled.
 
@@ -88,8 +88,7 @@ the existing velocity-PI gains and force/PWM limits.
 One complete route is locked before local control and retained through entry.
 During visual-odometry loss, the controller continues at the normal requested
 speed using new EKF poses with the last available map correction. This does not
-repair lost visual tracking or prevent inertial drift. See
-[control changes, tracking-loss behaviour and offline evidence](docs/PREDICTIVE_CONTROL.md).
+repair lost visual tracking or prevent inertial drift.
 The update is offline-qualified; live improvement has not yet been established.
 Optional `--force-cap-n 40` selects a separate 40 N cap; the default remains 15 N.
 
@@ -103,7 +102,6 @@ A run writes reports, numerical maps, PNG maps, trajectories, command/state logs
 SLAM databases and evaluator evidence. Unknown cells are grey, free cells white,
 and occupied cells black. The close-range entry submap is saved separately.
 
-Selected existing evidence from `validation/0` is in [results](results/README.md).
 The calm-water result recorded a completed ten-second goal HOLD. The included
 wave runs did not establish completed docking/HOLD. Goal tracking errors must not
 be confused with localisation error against ground truth.
@@ -116,9 +114,6 @@ be confused with localisation error against ground truth.
 bash scripts/test.sh      # offline tests only; no simulation
 ```
 
-[Architecture and limitations](docs/ARCHITECTURE.md) explain frame conventions,
-models, inherited code and evidence. [Export validation](docs/EXPORT_VALIDATION.md)
-records checks performed on this publication copy.
 
 This is simulation research, not production autonomy or sim-to-real validation.
 Upstream source, upstream vehicle assets, raw recordings and model weights are
@@ -129,17 +124,12 @@ preserved for compatibility.
 ## Optional decoupled 3-DOF STSMC (December 2026)
 
 ```bash
-bash run_demo.sh 50 5000 --force-cap-n 40 --correction-cap-n 5 --force-tau-s 4 --controller stsmc
+bash run_demo.sh 50 5000 --force-cap-n 15 --correction-cap-n 4 --force-tau-s 4 --controller stsmc
 ```
 
 Within 4 m of the entrance, independent berth-longitudinal, lateral and yaw
 super-twisting loops replace legacy tracking. The heading reference stays aligned
 with the locked berth; sway is commanded directly. The mode latches once entered.
-Approach speed is capped at 0.10 m/s in this mode. The matrix profile places the
-mean water surface 15 cm below the quay underside; waves change the instantaneous gap.
-Stereo/IMU visual correction continues while the terminal docking map is frozen.
-Goal-stage transitions preserve progress on an unchanged route.
-
-This is regularized super-twisting control, not a demonstrated predefined-time or
-1–2 cm accuracy guarantee. No new live validation accompanies this update.
-See [controller details](experiments/wave_docking_recovery_50/STSMC.md).
+Approach speed is capped at 0.10 m/s in this mode. Stereo/IMU visual correction
+continues while the terminal docking map is frozen. Goal-stage transitions preserve
+progress on an unchanged route.
