@@ -121,7 +121,7 @@ not committed. The instructor's Ålesund environment is not included. Authored
 filenames were neutralised; the upstream `selene/...` ROS topics and frame IDs are
 preserved for compatibility.
 
-## Optional decoupled 3-DOF STSMC (December 2026)
+## Decoupled 3-DOF STSMC
 
 ```bash
 bash run_demo.sh 50 5000 --force-cap-n 15 --correction-cap-n 4 --force-tau-s 4 --controller stsmc
